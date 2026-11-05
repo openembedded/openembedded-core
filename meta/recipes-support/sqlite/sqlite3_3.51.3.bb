@@ -20,4 +20,6 @@ SRC_URI += "\
 	file://CVE-2026-119372.patch \
 	file://CVE-2026-119378.patch \
 	file://CVE-2026-119376.patch \
+	file://CVE-2026-119371-dependent.patch \
+	file://CVE-2026-119371.patch \
 "
