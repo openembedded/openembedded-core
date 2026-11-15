@@ -13,7 +13,7 @@ SRC_URI = "git://gitlab.freedesktop.org/gstreamer/gstreamer.git;protocol=https;b
            file://gst-player.desktop \
            "
 
-SRCREV = "070125524a8422e29d3b69a372ed4f62fd343ffa"
+SRCREV = "3ced45da096032bdac8e0922faa492a079c3180e"
 
 S = "${UNPACKDIR}/${BP}/subprojects/gst-examples"
 
