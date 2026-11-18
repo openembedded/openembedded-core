@@ -44,4 +44,5 @@ SRC_URI = "\
      file://CVE-2026-18220.patch \
      file://CVE-2026-3441_CVE-2026-3442.patch \
      file://CVE-2026-91781.patch \
+     file://CVE-2026-90828.patch \
 "
