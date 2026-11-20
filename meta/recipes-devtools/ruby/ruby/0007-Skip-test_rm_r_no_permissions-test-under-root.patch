@@ -1,4 +1,4 @@
-From cc5e563f0fa5212e4a624b954fbc97cc6d8900d4 Mon Sep 17 00:00:00 2001
+From 42ef19cec8a34847538bfc62d37e842837025337 Mon Sep 17 00:00:00 2001
 From: Jiaying Song <jiaying.song.cn@windriver.com>
 Date: Mon, 25 Aug 2025 16:31:18 +0800
 Subject: [PATCH] Skip test_rm_r_no_permissions test under root
@@ -25,6 +25,3 @@ index 481f913..a2ed414 100644
  
      mkdir 'tmpdatadir'
      touch 'tmpdatadir/tmpdata'
--- 
-2.34.1
-
