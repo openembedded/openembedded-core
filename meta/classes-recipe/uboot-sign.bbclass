@@ -121,6 +121,28 @@ UBOOT_FIT_TEE_IMAGE ?= "tee-raw.bin"
 # User specific settings
 UBOOT_FIT_USER_SETTINGS ?= ""
 
+# Additional images for the U-Boot fitImage, as a space separated list of
+# image node names, like FIT_LOADABLES for the kernel FIT image. Each one is
+# described by varflags named after its node, e.g.:
+#
+#   UBOOT_FIT_LOADABLES = "fw"
+#   UBOOT_FIT_LOADABLE_FILENAME[fw] = "fw.bin"
+#   UBOOT_FIT_LOADABLE_LOADADDRESS[fw] = "0x80400000"
+#   UBOOT_FIT_LOADABLE_ENTRYPOINT[fw] = "0x80400000"
+#   UBOOT_FIT_LOADABLE_TYPE[fw] = "firmware"
+#   UBOOT_FIT_LOADABLE_ARCH[fw] = "arm64"
+#   UBOOT_FIT_LOADABLE_OS[fw] = "elf"
+#   UBOOT_FIT_LOADABLE_COMPRESSION[fw] = "none"
+#   UBOOT_FIT_LOADABLE_DESCRIPTION[fw] = "Firmware image"
+#
+# FILENAME and LOADADDRESS are required. FILENAME is absolute or relative to
+# the U-Boot build directory, as the images are packed from there rather than
+# from DEPLOY_DIR_IMAGE. ENTRYPOINT and OS are left out if not set, TYPE
+# defaults to "firmware", ARCH to ${UBOOT_ARCH}, COMPRESSION to "none" and
+# DESCRIPTION to "<name> loadable". The nodes get the same hash and signature
+# nodes as the class's own.
+UBOOT_FIT_LOADABLES ?= ""
+
 # U-Boot fitImage configuration description
 UBOOT_FIT_CONF_DESC ?= "Boot with signed U-Boot FIT"
 
@@ -131,6 +153,10 @@ UBOOT_FIT_CONF_FIRMWARE ?= ""
 # Unit name containing a list of users additional binaries to be loaded.
 # It is a comma-separated list of strings.
 UBOOT_FIT_CONF_USER_LOADABLES ?= ''
+
+# Images from UBOOT_FIT_LOADABLES loaded by the configuration, after its own,
+# as a space separated list of node names
+UBOOT_FIT_CONF_LOADABLES ?= ""
 
 UBOOT_FIT_UBOOT_LOADADDRESS ?= "${UBOOT_LOADADDRESS}"
 UBOOT_FIT_UBOOT_ENTRYPOINT ?= "${UBOOT_ENTRYPOINT}"
@@ -413,6 +439,65 @@ EOF
 EOF
 }
 
+# Create a ITS image node for an image from UBOOT_FIT_LOADABLES, given its
+# name, file, load address, entry point, type, arch, os, compression and
+# description
+uboot_fitimage_loadable() {
+	if [ -z "$2" ] || [ -z "$3" ] ; then
+		bbfatal "UBOOT_FIT_LOADABLES: $1 needs UBOOT_FIT_LOADABLE_FILENAME[$1] and UBOOT_FIT_LOADABLE_LOADADDRESS[$1]"
+	fi
+
+	cat << EOF >> ${UBOOT_ITS}
+        $1 {
+            description = "$9";
+            data = /incbin/("$2");
+            type = "$5";
+            arch = "$6";
+EOF
+	if [ -n "$7" ] ; then
+		echo "            os = \"$7\";" >> ${UBOOT_ITS}
+	fi
+	echo "            load = <$3>;" >> ${UBOOT_ITS}
+	if [ -n "$4" ] ; then
+		echo "            entry = <$4>;" >> ${UBOOT_ITS}
+	fi
+	echo "            compression = \"$8\";" >> ${UBOOT_ITS}
+
+	uboot_fitimage_image_signing
+
+	cat << EOF >> ${UBOOT_ITS}
+        };
+EOF
+}
+
+# The uboot_fitimage_loadable calls for UBOOT_FIT_LOADABLES. The varflags are
+# read as the task runs, so that a prefunc can still set them.
+def uboot_fitimage_loadables(d):
+    import shlex
+    cmds = []
+    for name in (d.getVar('UBOOT_FIT_LOADABLES') or '').split():
+        def flag(var, default=''):
+            return d.getVarFlag(var, name) or default
+        args = [name,
+                flag('UBOOT_FIT_LOADABLE_FILENAME'),
+                flag('UBOOT_FIT_LOADABLE_LOADADDRESS'),
+                flag('UBOOT_FIT_LOADABLE_ENTRYPOINT'),
+                flag('UBOOT_FIT_LOADABLE_TYPE', 'firmware'),
+                flag('UBOOT_FIT_LOADABLE_ARCH', d.getVar('UBOOT_ARCH')),
+                flag('UBOOT_FIT_LOADABLE_OS'),
+                flag('UBOOT_FIT_LOADABLE_COMPRESSION', 'none'),
+                flag('UBOOT_FIT_LOADABLE_DESCRIPTION', '%s loadable' % name)]
+        cmds.append('uboot_fitimage_loadable ' + ' '.join(shlex.quote(a) for a in args))
+    return '\n'.join(cmds)
+
+# The calls to uboot_fitimage_loadable only appear once the image list is
+# expanded, and the varflags are read through a name
+uboot_fitimage_assemble[vardeps] += "uboot_fitimage_loadable \
+    UBOOT_FIT_LOADABLE_FILENAME UBOOT_FIT_LOADABLE_LOADADDRESS \
+    UBOOT_FIT_LOADABLE_ENTRYPOINT UBOOT_FIT_LOADABLE_TYPE \
+    UBOOT_FIT_LOADABLE_ARCH UBOOT_FIT_LOADABLE_OS \
+    UBOOT_FIT_LOADABLE_COMPRESSION UBOOT_FIT_LOADABLE_DESCRIPTION"
+
 # Create a ITS file for the U-boot FIT, for use when
 # we want to sign it so that the SPL can verify it
 uboot_fitimage_assemble() {
@@ -474,9 +559,22 @@ EOF
 		printf "%b" "${UBOOT_FIT_USER_SETTINGS}" >> ${UBOOT_ITS}
 	fi
 
+	${@uboot_fitimage_loadables(d)}
+
 	if [ -n "${UBOOT_FIT_CONF_USER_LOADABLES}" ] ; then
 		conf_loadables="${conf_loadables}${UBOOT_FIT_CONF_USER_LOADABLES}"
 	fi
+
+	for image in ${UBOOT_FIT_CONF_LOADABLES} ; do
+		case " ${UBOOT_FIT_LOADABLES} " in
+		*" $image "*)
+			conf_loadables="${conf_loadables}, \"$image\""
+			;;
+		*)
+			bbfatal "UBOOT_FIT_CONF_LOADABLES: $image is not in UBOOT_FIT_LOADABLES"
+			;;
+		esac
+	done
 
 	conf_sign_images=""
 	conf_sign_images_sep=""
