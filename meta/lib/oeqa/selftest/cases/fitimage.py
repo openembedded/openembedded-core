@@ -1710,6 +1710,7 @@ class UBootFitImageTests(FitImageTestCase):
             'UBOOT_FIT_CONF_FIRMWARE',
             'UBOOT_FIT_CONF_LOADABLES',
             'UBOOT_FIT_CONF_USER_LOADABLES',
+            'UBOOT_FIT_CONFIGURATIONS',
             'UBOOT_FIT_DESC',
             'UBOOT_FIT_HASH_ALG',
             'UBOOT_FIT_LOADABLES',
@@ -1773,6 +1774,29 @@ class UBootFitImageTests(FitImageTestCase):
             'description': flag('UBOOT_FIT_LOADABLE_DESCRIPTION', '%s loadable' % loadable),
         }
 
+    # The varflags describing each UBOOT_FIT_CONFIGURATIONS entry
+    UBOOT_FIT_CONFIGURATION_FLAGS = [
+        'UBOOT_FIT_CONFIGURATION_DESCRIPTION',
+        'UBOOT_FIT_CONFIGURATION_FIRMWARE',
+        'UBOOT_FIT_CONFIGURATION_LOADABLES',
+    ]
+
+    @staticmethod
+    def _get_uboot_configurations(bb_vars):
+        """Return the configuration node names: the default one, then UBOOT_FIT_CONFIGURATIONS"""
+        return ['conf'] + (bb_vars.get('UBOOT_FIT_CONFIGURATIONS') or '').split()
+
+    @staticmethod
+    def _get_uboot_configuration_settings(bb_vars, configuration):
+        """Return the settings of an UBOOT_FIT_CONFIGURATIONS entry, defaults applied as by the class"""
+        def flag(var, default=None):
+            return (bb_vars.get(var) or {}).get(configuration) or default
+        return {
+            'description': flag('UBOOT_FIT_CONFIGURATION_DESCRIPTION', configuration),
+            'firmware': flag('UBOOT_FIT_CONFIGURATION_FIRMWARE'),
+            'loadables': flag('UBOOT_FIT_CONFIGURATION_LOADABLES', '').split(),
+        }
+
     def _gen_uboot_loadable_dummy_images(self, bb_vars):
         """Generate dummy files for the UBOOT_FIT_LOADABLES images"""
         for loadable in UBootFitImageTests._get_uboot_loadables(bb_vars):
@@ -1821,7 +1845,7 @@ class UBootFitImageTests(FitImageTestCase):
         # if bb_vars['UBOOT_FIT_USER_SETTINGS']:
 
         # configuration nodes
-        configurations = [ 'conf']
+        configurations = UBootFitImageTests._get_uboot_configurations(bb_vars)
 
         spl_sign_enable = bb_vars['SPL_SIGN_ENABLE'] == "1"
         spl_sign_individual = spl_sign_enable and bb_vars['SPL_SIGN_INDIVIDUAL'] == "1"
@@ -1918,6 +1942,20 @@ class UBootFitImageTests(FitImageTestCase):
                 sign_images.append("firmware")
             sign_images += ["loadables", "fdt"]
             its_field_check.append('sign-images = "%s";' % '", "'.join(sign_images))
+        for configuration in UBootFitImageTests._get_uboot_configurations(bb_vars)[1:]:
+            settings = UBootFitImageTests._get_uboot_configuration_settings(bb_vars, configuration)
+            its_field_check += [
+                '%s {' % configuration,
+                'description = "%s";' % settings['description'],
+            ]
+            sign_images = []
+            if settings['firmware']:
+                its_field_check.append('firmware = "%s";' % settings['firmware'])
+                sign_images.append("firmware")
+            its_field_check.append('loadables = "%s";' % '", "'.join(settings['loadables']))
+            sign_images.append("loadables")
+            if bb_vars['SPL_SIGN_ENABLE'] == "1" and bb_vars['SPL_SIGN_CONF'] == "1":
+                its_field_check.append('sign-images = "%s";' % '", "'.join(sign_images))
         return its_field_check
 
     def _get_req_sigvalues_config(self, bb_vars):
@@ -1982,6 +2020,16 @@ class UBootFitImageTests(FitImageTestCase):
             "FDT": "fdt",
             "Loadables": ','.join(loadables),
         }
+        configurations = UBootFitImageTests._get_uboot_configurations(bb_vars)
+        for configuration in configurations[1:]:
+            settings = UBootFitImageTests._get_uboot_configuration_settings(bb_vars, configuration)
+            req_sections[configuration] = {
+                "Description": settings['description'],
+                "Kernel": "unavailable",
+                "Loadables": ','.join(settings['loadables']),
+            }
+            if settings['firmware']:
+                req_sections[configuration]["Firmware"] = settings['firmware']
 
         # Add signing related properties if needed
         uboot_fit_hash_alg = bb_vars['UBOOT_FIT_HASH_ALG']
@@ -1993,7 +2041,7 @@ class UBootFitImageTests(FitImageTestCase):
         num_signatures = 0
         if spl_sign_enable == "1":
             for section in req_sections:
-                if section.startswith('conf'):
+                if section in configurations:
                     if spl_sign_conf == "1":
                         req_sections[section]['Sign algo'] = "%s,%s:%s" % \
                             (uboot_fit_hash_alg, uboot_fit_sign_alg, spl_sign_keyname)
@@ -2039,6 +2087,11 @@ class UBootFitImageTests(FitImageTestCase):
             self._verify_dtb_property(dtc_bindir, spl_dtb_path, key_dtb_path, "algo",
                                       "%s,%s" % (uboot_fit_hash_alg, uboot_fit_sign_alg))
             self._verify_dtb_property(dtc_bindir, spl_dtb_path, key_dtb_path, "key-name-hint", spl_sign_keyname)
+
+            # Check the signature of each configuration with the key in the SPL DTB
+            if bb_vars['SPL_SIGN_CONF'] == "1":
+                for configuration in UBootFitImageTests._get_uboot_configurations(bb_vars):
+                    self._verify_fit_image_signature(uboot_tools_bindir, fitimage_path, spl_dtb_path, configuration)
 
         # Search for the string passed to mkimage in each signed section of the FIT image.
         # Looks like mkimage supports to add a comment but does not support to read it back.
@@ -2359,6 +2412,68 @@ UBOOT_FIT_HASH_ALG = "sha256"
         self._gen_uboot_loadable_dummy_images(bb_vars)
         self._test_fitimage(bb_vars)
         self._check_uboot_loadable_defaults(bb_vars)
+
+    def test_sign_uboot_fit_image_configurations(self):
+        """
+        Summary:     Check if the configurations from UBOOT_FIT_CONFIGURATIONS
+                     are added to the U-Boot FIT image and Image Tree Source
+                     (its) and signed like the default configuration.
+        Expected:    1) U-Boot its and FIT image are built and signed
+                        successfully
+                     2) Each UBOOT_FIT_CONFIGURATIONS entry has a configuration
+                        node after the default one, with the firmware,
+                        loadables and description from its
+                        UBOOT_FIT_CONFIGURATION_* varflags, the description
+                        defaulting to the node name, and no fdt property
+                     3) Each configuration has a signature node covering its
+                        firmware and loadables
+                     4) Dumping the FIT image shows signatures for all the
+                        configurations, and fit_check_sign verifies each of
+                        them with the key in the SPL DTB
+                     5) SPL_MKIMAGE_SIGN_ARGS is passed to mkimage for each
+                        signed configuration
+        Product:     oe-core
+        Author:      Viswanath Kraleti <viswanath.kraleti@oss.qualcomm.com>
+        """
+        machine = self._get_machine_or_skip()
+        config = """
+# Enable creation and signing of the U-Boot fitImage
+UBOOT_FITIMAGE_ENABLE = "1"
+SPL_SIGN_ENABLE = "1"
+SPL_SIGN_KEYNAME = "spl-configurations-oe-selftest"
+SPL_SIGN_KEYDIR = "${TOPDIR}/signing-keys"
+UBOOT_ENTRYPOINT  = "0x80000000"
+UBOOT_LOADADDRESS = "0x80000000"
+UBOOT_DTB_LOADADDRESS = "0x82000000"
+SPL_MKIMAGE_DTCOPTS = "-I dts -O dtb -p 2000"
+SPL_MKIMAGE_SIGN_ARGS = "-c 'a smart U-Boot configurations comment'"
+UBOOT_EXTLINUX = "0"
+UBOOT_FIT_GENERATE_KEYS = "1"
+UBOOT_FIT_HASH_ALG = "sha256"
+
+# Two more configurations: pre-ddr boots loadable1 and loads loadable2,
+# minimal only loads U-Boot and has no description set
+UBOOT_FIT_CONFIGURATIONS = "pre-ddr minimal"
+UBOOT_FIT_CONFIGURATION_FIRMWARE[pre-ddr] = "loadable1"
+UBOOT_FIT_CONFIGURATION_LOADABLES[pre-ddr] = "loadable2"
+UBOOT_FIT_CONFIGURATION_DESCRIPTION[pre-ddr] = "Boot ahead of the DDR init"
+UBOOT_FIT_CONFIGURATION_LOADABLES[minimal] = "uboot"
+""" + UBootFitImageTests.UBOOT_FIT_LOADABLES_CONFIG
+        config = FitImageTestCase._config_add_machine_settings(config, machine, keys=["UBOOT_MACHINE", "SPL_BINARY", "UBOOT_DTB_BINARY", "UBOOT_ARCH"])
+        config = self._require_machine_capability(config, machine, '_cap_spl_dtb')
+        self.write_config(config)
+        configurations = ['pre-ddr', 'minimal']
+        flags = {flag: ['loadable1', 'loadable2'] for flag in UBootFitImageTests.UBOOT_FIT_LOADABLE_FLAGS}
+        flags.update({flag: configurations for flag in UBootFitImageTests.UBOOT_FIT_CONFIGURATION_FLAGS})
+        bb_vars = self._fit_get_bb_vars(flags=flags)
+        self._gen_uboot_loadable_dummy_images(bb_vars)
+        self._test_fitimage(bb_vars)
+
+        # The additional configurations load no device tree
+        fitimage_path = os.path.join(bb_vars['DEPLOY_DIR_IMAGE'], "u-boot-fitImage-%s" % bb_vars['MACHINE'])
+        dtc_bindir = FitImageTestCase._setup_native('dtc-native')
+        for configuration in configurations:
+            self._verify_dtb_property(dtc_bindir, fitimage_path, '/configurations/%s' % configuration, 'fdt', None, absent=True)
 
     def test_sign_cascaded_uboot_fit_image(self):
         """

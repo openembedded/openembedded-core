@@ -158,6 +158,19 @@ UBOOT_FIT_CONF_USER_LOADABLES ?= ''
 # as a space separated list of node names
 UBOOT_FIT_CONF_LOADABLES ?= ""
 
+# Additional configurations for the U-Boot fitImage, written after the
+# default one, as a space separated list of configuration node names. Each
+# one is described by varflags named after its node:
+#   UBOOT_FIT_CONFIGURATION_LOADABLES[name]  images it loads, as a space
+#                                            separated list of image node
+#                                            names (required)
+#   UBOOT_FIT_CONFIGURATION_FIRMWARE[name]   image to boot first, if any
+#   UBOOT_FIT_CONFIGURATION_DESCRIPTION[name]
+#                                            description, the node name if
+#                                            not set
+# They are signed like the default configuration.
+UBOOT_FIT_CONFIGURATIONS ?= ""
+
 UBOOT_FIT_UBOOT_LOADADDRESS ?= "${UBOOT_LOADADDRESS}"
 UBOOT_FIT_UBOOT_ENTRYPOINT ?= "${UBOOT_ENTRYPOINT}"
 
@@ -490,19 +503,107 @@ def uboot_fitimage_loadables(d):
         cmds.append('uboot_fitimage_loadable ' + ' '.join(shlex.quote(a) for a in args))
     return '\n'.join(cmds)
 
-# The calls to uboot_fitimage_loadable only appear once the image list is
+# Create a ITS configuration node, given its name, description, firmware,
+# loadables and fdt image, signed as SPL_SIGN_CONF asks for it
+uboot_fitimage_configuration() {
+	conf_firmware=""
+	conf_fdt=""
+	conf_sign_images="\"loadables\""
+
+	if [ -n "$3" ] ; then
+		conf_firmware="firmware = \"$3\";"
+		conf_sign_images="\"firmware\", ${conf_sign_images}"
+	fi
+
+	if [ -n "$5" ] ; then
+		conf_fdt="fdt = \"$5\";"
+		conf_sign_images="${conf_sign_images}, \"fdt\""
+	fi
+
+	cat << EOF >> ${UBOOT_ITS}
+        $1 {
+            description = "$2";
+            ${conf_firmware}
+            loadables = $4;
+            ${conf_fdt}
+EOF
+
+	if [ "${SPL_SIGN_ENABLE}" = "1" ] && [ "${SPL_SIGN_CONF}" = "1" ] ; then
+		cat << EOF >> ${UBOOT_ITS}
+            signature {
+                algo = "${UBOOT_FIT_HASH_ALG},${UBOOT_FIT_SIGN_ALG}";
+                key-name-hint = "${SPL_SIGN_KEYNAME}";
+                sign-images = ${conf_sign_images};
+            };
+EOF
+	fi
+
+	cat << EOF >> ${UBOOT_ITS}
+        };
+EOF
+}
+
+# Create a ITS configuration node for a configuration from
+# UBOOT_FIT_CONFIGURATIONS, given its name, description, firmware and
+# loadables
+uboot_fitimage_user_configuration() {
+	images="uboot fdt ${UBOOT_FIT_LOADABLES}"
+	if [ "${UBOOT_FIT_TEE}" = "1" ] ; then
+		images="$images tee"
+	fi
+	if [ "${UBOOT_FIT_ARM_TRUSTED_FIRMWARE}" = "1" ] ; then
+		images="$images atf"
+	fi
+
+	if [ -z "$4" ] ; then
+		bbfatal "UBOOT_FIT_CONFIGURATIONS: $1 needs UBOOT_FIT_CONFIGURATION_LOADABLES[$1]"
+	fi
+
+	loadables=""
+	for image in $3 $4 ; do
+		case " $images " in
+		*" $image "*)
+			;;
+		*)
+			bbfatal "UBOOT_FIT_CONFIGURATIONS: $1 has no $image image to load"
+			;;
+		esac
+	done
+	for image in $4 ; do
+		loadables="${loadables}${loadables:+, }\"$image\""
+	done
+
+	uboot_fitimage_configuration "$1" "$2" "$3" "$loadables" ""
+}
+
+# The uboot_fitimage_user_configuration calls for UBOOT_FIT_CONFIGURATIONS
+def uboot_fitimage_user_configurations(d):
+    import shlex
+    cmds = []
+    for name in (d.getVar('UBOOT_FIT_CONFIGURATIONS') or '').split():
+        args = [name,
+                d.getVarFlag('UBOOT_FIT_CONFIGURATION_DESCRIPTION', name) or name,
+                d.getVarFlag('UBOOT_FIT_CONFIGURATION_FIRMWARE', name) or '',
+                ' '.join((d.getVarFlag('UBOOT_FIT_CONFIGURATION_LOADABLES', name) or '').split())]
+        cmds.append('uboot_fitimage_user_configuration ' + ' '.join(shlex.quote(a) for a in args))
+    return '\n'.join(cmds)
+
+# The calls to uboot_fitimage_loadable and
+# uboot_fitimage_user_configuration only appear once the lists are
 # expanded, and the varflags are read through a name
 uboot_fitimage_assemble[vardeps] += "uboot_fitimage_loadable \
+    uboot_fitimage_user_configuration \
     UBOOT_FIT_LOADABLE_FILENAME UBOOT_FIT_LOADABLE_LOADADDRESS \
     UBOOT_FIT_LOADABLE_ENTRYPOINT UBOOT_FIT_LOADABLE_TYPE \
     UBOOT_FIT_LOADABLE_ARCH UBOOT_FIT_LOADABLE_OS \
-    UBOOT_FIT_LOADABLE_COMPRESSION UBOOT_FIT_LOADABLE_DESCRIPTION"
+    UBOOT_FIT_LOADABLE_COMPRESSION UBOOT_FIT_LOADABLE_DESCRIPTION \
+    UBOOT_FIT_CONFIGURATION_LOADABLES UBOOT_FIT_CONFIGURATION_FIRMWARE \
+    UBOOT_FIT_CONFIGURATION_DESCRIPTION"
 
 # Create a ITS file for the U-boot FIT, for use when
 # we want to sign it so that the SPL can verify it
 uboot_fitimage_assemble() {
 	conf_loadables="\"uboot\""
-	conf_firmware=""
 	rm -f ${UBOOT_ITS} ${UBOOT_FITIMAGE_BINARY}
 
 	# First we create the ITS script
@@ -576,45 +677,19 @@ EOF
 		esac
 	done
 
-	conf_sign_images=""
-	conf_sign_images_sep=""
-
-	if [ -n "${UBOOT_FIT_CONF_FIRMWARE}" ] ; then
-		conf_firmware="firmware = \"${UBOOT_FIT_CONF_FIRMWARE}\";"
-		conf_sign_images="${conf_sign_images}${conf_sign_images_sep}\"firmware\""
-		conf_sign_images_sep=", "
-	fi
-
-	if [ -n "${conf_loadables}" ] ; then
-		conf_sign_images="${conf_sign_images}${conf_sign_images_sep}\"loadables\""
-		conf_sign_images_sep=", "
-	fi
-	conf_sign_images="${conf_sign_images}${conf_sign_images_sep}\"fdt\""
-
 	cat << EOF >> ${UBOOT_ITS}
     };
 
     configurations {
         default = "conf";
-        conf {
-            description = "${UBOOT_FIT_CONF_DESC}";
-            ${conf_firmware}
-            loadables = ${conf_loadables};
-            fdt = "fdt";
 EOF
 
-	if [ "${SPL_SIGN_ENABLE}" = "1" ] && [ "${SPL_SIGN_CONF}" = "1" ] ; then
-		cat << EOF >> ${UBOOT_ITS}
-            signature {
-                algo = "${UBOOT_FIT_HASH_ALG},${UBOOT_FIT_SIGN_ALG}";
-                key-name-hint = "${SPL_SIGN_KEYNAME}";
-                sign-images = ${conf_sign_images};
-            };
-EOF
-	fi
+	uboot_fitimage_configuration "conf" "${UBOOT_FIT_CONF_DESC}" \
+		"${UBOOT_FIT_CONF_FIRMWARE}" "${conf_loadables}" "fdt"
+
+	${@uboot_fitimage_user_configurations(d)}
 
 	cat << EOF >> ${UBOOT_ITS}
-        };
     };
 };
 EOF
@@ -663,6 +738,15 @@ EOF
 			${UBOOT_FIT_CHECK_SIGN} \
 				-k "${SPL_DIR}/${SPL_DTB_SIGNED}" \
 				-f ${UBOOT_FITIMAGE_BINARY}
+
+			# fit_check_sign only checks the default configuration
+			# unless told otherwise, so check the others too
+			for conf in ${UBOOT_FIT_CONFIGURATIONS} ; do
+				${UBOOT_FIT_CHECK_SIGN} \
+					-k "${SPL_DIR}/${SPL_DTB_SIGNED}" \
+					-f ${UBOOT_FITIMAGE_BINARY} \
+					-c "$conf"
+			done
 		else
 			# Sign the U-boot FIT image
 			${UBOOT_MKIMAGE_SIGN} \
