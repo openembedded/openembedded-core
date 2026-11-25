@@ -171,6 +171,7 @@
         "summary": "Python interpreter and core modules",
         "rprovides": [
             "fcntl",
+            "mime",
             "pkgutil",
             "stringold"
         ],
@@ -289,6 +290,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/pkgutil.py",
             "${libdir}/python${PYTHON_MAJMIN}/platform.py",
             "${libdir}/python${PYTHON_MAJMIN}/posixpath.py",
+            "${libdir}/python${PYTHON_MAJMIN}/quopri.py",
             "${libdir}/python${PYTHON_MAJMIN}/re",
             "${libdir}/python${PYTHON_MAJMIN}/re/_casefix.py",
             "${libdir}/python${PYTHON_MAJMIN}/re/_compiler.py",
@@ -464,8 +466,7 @@
             "core",
             "datetime",
             "io",
-            "math",
-            "mime"
+            "math"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/email",
@@ -565,8 +566,7 @@
             "datetime",
             "email",
             "io",
-            "math",
-            "mime"
+            "math"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/mailbox.py"
@@ -581,15 +581,6 @@
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_random.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/cmath.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/random.py"
-        ]
-    },
-    "mime": {
-        "summary": "Python MIME handling APIs",
-        "rdepends": [
-            "core"
-        ],
-        "files": [
-            "${libdir}/python${PYTHON_MAJMIN}/quopri.py"
         ]
     },
     "mmap": {
@@ -628,7 +619,6 @@
             "logging",
             "mailbox",
             "math",
-            "mime",
             "mmap",
             "multiprocessing",
             "netclient",
@@ -686,8 +676,7 @@
             "datetime",
             "email",
             "io",
-            "math",
-            "mime"
+            "math"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/ftplib.py",
@@ -935,7 +924,6 @@
             "email",
             "html",
             "io",
-            "mime",
             "netclient",
             "netserver",
             "numbers",
