@@ -178,6 +178,7 @@
         "summary": "Python interpreter and core modules",
         "rprovides": [
             "fcntl",
+            "math",
             "mime",
             "pkgutil",
             "stringold"
@@ -273,10 +274,12 @@
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_math_integer.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_opcode.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_posixsubprocess.*.so",
+            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_random.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_struct.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_typing.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/array.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/binascii.*.so",
+            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/cmath.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/fcntl.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/grp.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/math.*.so",
@@ -307,6 +310,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/posixpath.py",
             "${libdir}/python${PYTHON_MAJMIN}/pyclbr.py",
             "${libdir}/python${PYTHON_MAJMIN}/quopri.py",
+            "${libdir}/python${PYTHON_MAJMIN}/random.py",
             "${libdir}/python${PYTHON_MAJMIN}/re",
             "${libdir}/python${PYTHON_MAJMIN}/re/_casefix.py",
             "${libdir}/python${PYTHON_MAJMIN}/re/_compiler.py",
@@ -370,8 +374,7 @@
         "rdepends": [
             "compression",
             "core",
-            "io",
-            "math"
+            "io"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/ctypes",
@@ -420,7 +423,6 @@
             "io",
             "json",
             "logging",
-            "math",
             "numbers",
             "pprint",
             "shell"
@@ -470,7 +472,6 @@
             "io",
             "json",
             "logging",
-            "math",
             "numbers",
             "pprint",
             "shell",
@@ -485,8 +486,7 @@
         "rdepends": [
             "core",
             "datetime",
-            "io",
-            "math"
+            "io"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/email",
@@ -543,8 +543,7 @@
         "summary": "Python low-level I/O",
         "rdepends": [
             "compression",
-            "core",
-            "math"
+            "core"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/_pyio.py",
@@ -585,22 +584,10 @@
             "core",
             "datetime",
             "email",
-            "io",
-            "math"
+            "io"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/mailbox.py"
-        ]
-    },
-    "math": {
-        "summary": "Python math support",
-        "rdepends": [
-            "core"
-        ],
-        "files": [
-            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_random.*.so",
-            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/cmath.*.so",
-            "${libdir}/python${PYTHON_MAJMIN}/random.py"
         ]
     },
     "mmap": {
@@ -638,7 +625,6 @@
             "json",
             "logging",
             "mailbox",
-            "math",
             "mmap",
             "multiprocessing",
             "netclient",
@@ -677,7 +663,6 @@
             "ctypes",
             "io",
             "json",
-            "math",
             "mmap",
             "netclient",
             "pickle",
@@ -696,8 +681,7 @@
             "crypt",
             "datetime",
             "email",
-            "io",
-            "math"
+            "io"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/ftplib.py",
@@ -829,7 +813,6 @@
         "summary": "Basic statistics module",
         "rdepends": [
             "core",
-            "math",
             "numbers"
         ],
         "files": [
