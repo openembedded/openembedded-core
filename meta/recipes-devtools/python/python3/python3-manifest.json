@@ -113,7 +113,6 @@
         "rdepends": [
             "core",
             "debugger",
-            "io",
             "logging",
             "numbers"
         ],
@@ -178,6 +177,7 @@
         "summary": "Python interpreter and core modules",
         "rprovides": [
             "fcntl",
+            "io",
             "math",
             "mime",
             "pkgutil",
@@ -189,6 +189,13 @@
                 "zipimport"
             ],
             "shutil": [
+                "compression",
+                "bz2",
+                "lzma",
+                "zlib",
+                "zstd"
+            ],
+            "tempfile": [
                 "compression",
                 "bz2",
                 "lzma",
@@ -217,6 +224,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/_opcode_metadata.py",
             "${libdir}/python${PYTHON_MAJMIN}/_py_abc.py",
             "${libdir}/python${PYTHON_MAJMIN}/_py_warnings.py",
+            "${libdir}/python${PYTHON_MAJMIN}/_pyio.py",
             "${libdir}/python${PYTHON_MAJMIN}/_pyrepl",
             "${libdir}/python${PYTHON_MAJMIN}/_pyrepl/pager.py",
             "${libdir}/python${PYTHON_MAJMIN}/_sitebuiltins.py",
@@ -275,6 +283,8 @@
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_opcode.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_posixsubprocess.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_random.*.so",
+            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_socket.*.so",
+            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_ssl.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_struct.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_typing.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/array.*.so",
@@ -286,6 +296,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/parser.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/readline.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/select.*.so",
+            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/termios.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/time.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/unicodedata.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/xreadlines.*.so",
@@ -325,9 +336,11 @@
             "${libdir}/python${PYTHON_MAJMIN}/site-packages/",
             "${libdir}/python${PYTHON_MAJMIN}/site.py",
             "${libdir}/python${PYTHON_MAJMIN}/sitecustomize.py",
+            "${libdir}/python${PYTHON_MAJMIN}/socket.py",
             "${libdir}/python${PYTHON_MAJMIN}/sre_compile.py",
             "${libdir}/python${PYTHON_MAJMIN}/sre_constants.py",
             "${libdir}/python${PYTHON_MAJMIN}/sre_parse.py",
+            "${libdir}/python${PYTHON_MAJMIN}/ssl.py",
             "${libdir}/python${PYTHON_MAJMIN}/stat.py",
             "${libdir}/python${PYTHON_MAJMIN}/string",
             "${libdir}/python${PYTHON_MAJMIN}/stringprep.py",
@@ -338,6 +351,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/sysconfig",
             "${libdir}/python${PYTHON_MAJMIN}/sysconfig.py",
             "${libdir}/python${PYTHON_MAJMIN}/tabnanny.py",
+            "${libdir}/python${PYTHON_MAJMIN}/tempfile.py",
             "${libdir}/python${PYTHON_MAJMIN}/textwrap.py",
             "${libdir}/python${PYTHON_MAJMIN}/this.py",
             "${libdir}/python${PYTHON_MAJMIN}/threading.py",
@@ -373,8 +387,7 @@
         "summary": "Python C types support",
         "rdepends": [
             "compression",
-            "core",
-            "io"
+            "core"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/ctypes",
@@ -420,7 +433,6 @@
             "asyncio",
             "compression",
             "core",
-            "io",
             "json",
             "logging",
             "numbers",
@@ -469,7 +481,6 @@
             "core",
             "debugger",
             "difflib",
-            "io",
             "json",
             "logging",
             "numbers",
@@ -485,8 +496,7 @@
         "summary": "Python email support",
         "rdepends": [
             "core",
-            "datetime",
-            "io"
+            "datetime"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/email",
@@ -539,22 +549,6 @@
             "${libdir}/python${PYTHON_MAJMIN}/colorsys.py"
         ]
     },
-    "io": {
-        "summary": "Python low-level I/O",
-        "rdepends": [
-            "compression",
-            "core"
-        ],
-        "files": [
-            "${libdir}/python${PYTHON_MAJMIN}/_pyio.py",
-            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_socket.*.so",
-            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_ssl.*.so",
-            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/termios.*.so",
-            "${libdir}/python${PYTHON_MAJMIN}/socket.py",
-            "${libdir}/python${PYTHON_MAJMIN}/ssl.py",
-            "${libdir}/python${PYTHON_MAJMIN}/tempfile.py"
-        ]
-    },
     "json": {
         "summary": "Python JSON support",
         "rdepends": [
@@ -569,7 +563,6 @@
         "summary": "Python logging support",
         "rdepends": [
             "core",
-            "io",
             "netserver",
             "pickle",
             "threading"
@@ -583,8 +576,7 @@
         "rdepends": [
             "core",
             "datetime",
-            "email",
-            "io"
+            "email"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/mailbox.py"
@@ -621,7 +613,6 @@
             "html",
             "idle",
             "image",
-            "io",
             "json",
             "logging",
             "mailbox",
@@ -661,7 +652,6 @@
             "core",
             "crypt",
             "ctypes",
-            "io",
             "json",
             "mmap",
             "netclient",
@@ -680,8 +670,7 @@
             "core",
             "crypt",
             "datetime",
-            "email",
-            "io"
+            "email"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/ftplib.py",
@@ -700,8 +689,7 @@
     "netserver": {
         "summary": "Python Internet Protocol servers",
         "rdepends": [
-            "core",
-            "io"
+            "core"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/socketserver.py"
@@ -832,8 +820,7 @@
     "terminal": {
         "summary": "Python terminal controlling support",
         "rdepends": [
-            "core",
-            "io"
+            "core"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/pty.py",
@@ -886,7 +873,6 @@
             "asyncio",
             "core",
             "difflib",
-            "io",
             "logging",
             "numbers",
             "pprint"
@@ -899,8 +885,7 @@
     "unixadmin": {
         "summary": "Python Unix administration support",
         "rdepends": [
-            "core",
-            "io"
+            "core"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/getpass.py"
@@ -938,7 +923,6 @@
             "datetime",
             "email",
             "html",
-            "io",
             "netclient",
             "netserver",
             "numbers",
