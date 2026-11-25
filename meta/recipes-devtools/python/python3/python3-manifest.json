@@ -419,6 +419,7 @@
             "core"
         ],
         "files": [
+            "${libdir}/python${PYTHON_MAJMIN}/_pydatetime.py",
             "${libdir}/python${PYTHON_MAJMIN}/_strptime.py",
             "${libdir}/python${PYTHON_MAJMIN}/calendar.py",
             "${libdir}/python${PYTHON_MAJMIN}/datetime.py"
@@ -448,7 +449,8 @@
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/bdb.py",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_remote_debugging.*.so",
-            "${libdir}/python${PYTHON_MAJMIN}/pdb.py"
+            "${libdir}/python${PYTHON_MAJMIN}/pdb.py",
+            "${libdir}/python${PYTHON_MAJMIN}/sched.py"
         ]
     },
     "dev": {
@@ -671,10 +673,12 @@
     "netclient": {
         "summary": "Python Internet Protocol clients",
         "rdepends": [
+            "compression",
             "core",
             "crypt",
             "datetime",
-            "email"
+            "email",
+            "shell"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/ftplib.py",
@@ -683,11 +687,13 @@
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_hmac.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_uuid.*.so",
             "${libdir}/python${PYTHON_MAJMIN}/mimetypes.py",
+            "${libdir}/python${PYTHON_MAJMIN}/netrc.py",
             "${libdir}/python${PYTHON_MAJMIN}/poplib.py",
             "${libdir}/python${PYTHON_MAJMIN}/secrets.py",
             "${libdir}/python${PYTHON_MAJMIN}/smtplib.py",
             "${libdir}/python${PYTHON_MAJMIN}/urllib",
-            "${libdir}/python${PYTHON_MAJMIN}/uuid.py"
+            "${libdir}/python${PYTHON_MAJMIN}/uuid.py",
+            "${libdir}/python${PYTHON_MAJMIN}/webbrowser.py"
         ]
     },
     "netserver": {
@@ -736,7 +742,8 @@
     "profile": {
         "summary": "Python basic performance profiling support",
         "rdepends": [
-            "core"
+            "core",
+            "pickle"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/cProfile.py",
@@ -744,7 +751,10 @@
             "${libdir}/python${PYTHON_MAJMIN}/profile.py",
             "${libdir}/python${PYTHON_MAJMIN}/profiling",
             "${libdir}/python${PYTHON_MAJMIN}/profiling/tracing",
-            "${libdir}/python${PYTHON_MAJMIN}/pstats.py"
+            "${libdir}/python${PYTHON_MAJMIN}/pstats.py",
+            "${libdir}/python${PYTHON_MAJMIN}/timeit.py",
+            "${libdir}/python${PYTHON_MAJMIN}/trace.py",
+            "${libdir}/python${PYTHON_MAJMIN}/tracemalloc.py"
         ]
     },
     "pydoc": {
