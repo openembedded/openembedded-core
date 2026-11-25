@@ -179,6 +179,7 @@
             "io",
             "math",
             "mime",
+            "misc",
             "numbers",
             "pkgutil",
             "stringold"
