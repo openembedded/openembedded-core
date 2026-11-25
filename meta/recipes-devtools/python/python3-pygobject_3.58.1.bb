@@ -52,7 +52,7 @@ FILES:${PN}-ptest += "${libdir}/${BPN}/gi-tests"
 RDEPENDS:${PN}-ptest += " \
     bash \
     python3-ctypes \
-    python3-misc \
+    python3-pydoc \
     python3-pickle \
     python3-unittest \
 "
