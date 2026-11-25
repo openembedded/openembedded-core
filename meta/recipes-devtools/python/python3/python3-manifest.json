@@ -98,7 +98,13 @@
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/*/test",
             "${libdir}/python${PYTHON_MAJMIN}/*/tests",
+            "${libdir}/python${PYTHON_MAJMIN}/__hello__.py",
+            "${libdir}/python${PYTHON_MAJMIN}/__phello__/",
+            "${libdir}/python${PYTHON_MAJMIN}/antigravity.py",
             "${libdir}/python${PYTHON_MAJMIN}/idlelib/idle_test/",
+            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_test*.so",
+            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_xx*.so",
+            "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/xx*.so",
             "${libdir}/python${PYTHON_MAJMIN}/test"
         ]
     },
