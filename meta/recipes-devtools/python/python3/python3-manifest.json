@@ -638,6 +638,7 @@
             "threading",
             "tkinter",
             "tomllib",
+            "turtle",
             "unittest",
             "unixadmin",
             "venv",
@@ -854,6 +855,17 @@
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/tkinter"
+        ]
+    },
+    "turtle": {
+        "summary": "Turtle graphics",
+        "rdepends": [
+            "core",
+            "tkinter"
+        ],
+        "files": [
+            "${libdir}/python${PYTHON_MAJMIN}/turtledemo/",
+            "${libdir}/python${PYTHON_MAJMIN}/turtle.py"
         ]
     },
     "tomllib": {
