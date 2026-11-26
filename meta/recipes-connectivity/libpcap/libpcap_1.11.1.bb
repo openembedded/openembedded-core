@@ -13,7 +13,7 @@ DEPENDS = "flex-native bison-native"
 SRC_URI = "https://www.tcpdump.org/release/${BP}.tar.xz \
            file://run-ptest \
            "
-SRC_URI[sha256sum] = "9237f5bae9dcf3a91823d9963ec43b7c0e2e3374ef2ad57d92c8cd39530f4723"
+SRC_URI[sha256sum] = "ac3b1ee6c6b3a52f77d530b4b54d08f8adcb9929c2c47ac5bfd3db70e73df6da"
 
 inherit autotools binconfig-disabled pkgconfig ptest
 
@@ -40,7 +40,7 @@ do_configure:prepend () {
 
 do_compile_ptest() {
     oe_runmake -C ${B}/testprogs CFLAGS="${CFLAGS} ${LDFLAGS}" \
-        filtertest translatetest enumeratetest
+        filtertest translatetest enumeratetest fcodetest
 }
 
 do_install_ptest() {
@@ -57,6 +57,7 @@ do_install_ptest() {
     install -m 0755 ${B}/testprogs/filtertest ${D}${PTEST_PATH}/testprogs/
     install -m 0755 ${B}/testprogs/translatetest ${D}${PTEST_PATH}/testprogs/
     install -m 0755 ${B}/testprogs/enumeratetest ${D}${PTEST_PATH}/testprogs/
+    install -m 0755 ${B}/testprogs/fcodetest ${D}${PTEST_PATH}/testprogs/
 
     # Savefiles used by the filter tests (SAVEFILE_DIR is testprogs/../tests).
     cp -r ${S}/tests/* ${D}${PTEST_PATH}/tests/

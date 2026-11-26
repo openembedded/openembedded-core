@@ -5,8 +5,9 @@ cd "$(dirname "$0")/testprogs" || exit 1
 FILTERTEST_BIN="./filtertest"
 TRANSLATETEST_BIN="./translatetest"
 ENUMERATETEST_BIN="./enumeratetest"
+FCODETEST_BIN="./fcodetest"
 CONFIG_H="../config.h"
-export FILTERTEST_BIN TRANSLATETEST_BIN ENUMERATETEST_BIN CONFIG_H
+export FILTERTEST_BIN TRANSLATETEST_BIN ENUMERATETEST_BIN FCODETEST_BIN CONFIG_H
 
 { ./TESTrun --passed --skipped 2>&1 || echo "FAIL: libpcap"; } | sed \
     -e '/^Passed tests:$/,/^$/ s/^    \([^ ][^ ]*\) *: .*/PASS: \1/' \
