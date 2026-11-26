@@ -1,4 +1,4 @@
-From 9f365868765590f37262e56719c692bc9f4b0808 Mon Sep 17 00:00:00 2001
+From bb673c6765b359663b56a6a4f0fedf59e1a486cb Mon Sep 17 00:00:00 2001
 From: Alexander Kanavin <alex.kanavin@gmail.com>
 Date: Wed, 8 Jan 2020 18:22:46 +0100
 Subject: [PATCH] gio/tests/resources.c: comment out a build host-only test

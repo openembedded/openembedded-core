@@ -1,4 +1,4 @@
-From e60b5c7f8cad49d23d42aa383721d6ab8aa7794e Mon Sep 17 00:00:00 2001
+From ee1792913173bbd7e45d51233d7524575056433f Mon Sep 17 00:00:00 2001
 From: Ross Burton <ross.burton@intel.com>
 Date: Fri, 11 Mar 2016 15:35:55 +0000
 Subject: [PATCH] glib-2.0: relocate the GIO module directory for native builds

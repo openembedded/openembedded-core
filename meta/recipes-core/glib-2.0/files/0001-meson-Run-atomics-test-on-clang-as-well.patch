@@ -1,4 +1,4 @@
-From 5ae1bdd68b20143616e6b7db695562a1932a390d Mon Sep 17 00:00:00 2001
+From 848e07eebb615172cf6313ce9ffec4d6e5860fa0 Mon Sep 17 00:00:00 2001
 From: Khem Raj <raj.khem@gmail.com>
 Date: Sat, 12 Oct 2019 17:46:26 -0700
 Subject: [PATCH] meson: Run atomics test on clang as well
@@ -14,7 +14,7 @@ Signed-off-by: Khem Raj <raj.khem@gmail.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/meson.build b/meson.build
-index efa7e89..00a12b6 100644
+index 9f07362..2f081e3 100644
 --- a/meson.build
 +++ b/meson.build
 @@ -2101,7 +2101,7 @@ atomicdefine = '''

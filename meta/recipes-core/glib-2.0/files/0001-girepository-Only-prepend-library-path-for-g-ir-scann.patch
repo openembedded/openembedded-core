@@ -1,4 +1,4 @@
-From dfed9685123057188acba0cf45d213b5e3616683 Mon Sep 17 00:00:00 2001
+From 4f7bb786ffe78798f280016af462f0848b7e3e47 Mon Sep 17 00:00:00 2001
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 Date: Thu, 26 Nov 2026 10:06:40 +0000
 Subject: [PATCH] girepository: Only prepend library path for g-ir-scanner when
@@ -26,7 +26,7 @@ Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
  1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/girepository/introspection/meson.build b/girepository/introspection/meson.build
-index 4dc44aefa..3c1ab055a 100644
+index 387aa13..e78c107 100644
 --- a/girepository/introspection/meson.build
 +++ b/girepository/introspection/meson.build
 @@ -22,9 +22,15 @@ gi_gen_env_variables = environment()

@@ -1,4 +1,4 @@
-From 4b5c716146a03001c0006731f974e578672aeb44 Mon Sep 17 00:00:00 2001
+From 0033fbdc95e9d60ae14b6b4e3f6d73fa8a12418b Mon Sep 17 00:00:00 2001
 From: Alexander Kanavin <alex.kanavin@gmail.com>
 Date: Fri, 15 Feb 2019 11:17:27 +0100
 Subject: [PATCH] Do not prefix executables with $bindir in pkg-config files

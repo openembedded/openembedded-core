@@ -1,4 +1,4 @@
-From e0d4d304b62ea179fed8f9457ed5ff3f04fefd33 Mon Sep 17 00:00:00 2001
+From 15a922f474cb3fb8d0af9330f4de0a678317210c Mon Sep 17 00:00:00 2001
 From: Alexander Kanavin <alex.kanavin@gmail.com>
 Date: Tue, 3 Oct 2017 10:45:55 +0300
 Subject: [PATCH] Do not hardcode python path into various tools
