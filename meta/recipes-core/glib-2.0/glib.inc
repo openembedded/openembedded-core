@@ -236,12 +236,13 @@ SRC_URI += "file://run-ptest \
            file://skip-timeout.patch \
            file://skip-monotonic-time-similar.patch \
            file://0001-tests-gdbus-server-auth-Create-the-long-path-inside-.patch \
+           file://0001-girepository-Only-prepend-library-path-for-g-ir-scann.patch \
            "
 SRC_URI:append:class-native = " file://relocate-modules.patch \
                                 file://0001-meson.build-do-not-enable-pidfd-features-on-native-g.patch \
                               "
 
-SRC_URI[archive.sha256sum] = "17d15cac2af80a33271127408e0abc2748eb297c595c2a26409e81e14e7d1b8f"
+SRC_URI[archive.sha256sum] = "93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396"
 
 # Find any meson cross files in FILESPATH that are relevant for the current
 # build (using siteinfo) and add them to EXTRA_OEMESON.
