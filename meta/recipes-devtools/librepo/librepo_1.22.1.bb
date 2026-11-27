@@ -9,7 +9,7 @@ SRC_URI = "git://github.com/rpm-software-management/librepo.git;branch=master;pr
            file://0002-Do-not-try-to-obtain-PYTHON_INSTALL_DIR-by-running-p.patch \
            "
 
-SRCREV = "d665398754be6fe270d0a70c3db2ea5c3b917e68"
+SRCREV = "dc24c108114e660284ce9938104c5491502d8941"
 
 DEPENDS = "curl glib-2.0 openssl attr gpgme libxml2"
 
