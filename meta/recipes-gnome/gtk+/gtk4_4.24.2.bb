@@ -33,7 +33,7 @@ LIC_FILES_CHKSUM = " \
     file://tests/testgtk.c;endline=25;md5=49d06770681b8322466b52ed19d29fb2 \
 "
 
-SRC_URI[archive.sha256sum] = "e98abe720e16129c8c0f50761dee0a2e9ae2478055e31018f6cf977fcf6513e9"
+SRC_URI[archive.sha256sum] = "05561abc25d1b1400136bf79ab68830cb4b053d1922ae97e551b3f19755bf3cb"
 
 S = "${UNPACKDIR}/${GNOMEBN}-${PV}"
 
@@ -42,6 +42,8 @@ CVE_PRODUCT = "gnome:gtk"
 GNOMEBN = "gtk"
 
 inherit gettext gnomebase gi-docgen update-alternatives gsettings features_check gobject-introspection mime upstream-version-is-even
+
+SRC_URI += "file://0001-gstsink-Fix-building-for-Wayland-only.patch"
 
 # TBD: nativesdk
 # gobject-introspection.bbclass pins introspection off for nativesk. As long as
