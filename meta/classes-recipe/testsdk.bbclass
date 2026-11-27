@@ -21,6 +21,8 @@ TESTSDK_CLASS_NAME ?= "oeqa.sdk.testsdk.TestSDK"
 TESTSDKEXT_CLASS_NAME ?= "oeqa.sdkext.testsdk.TestSDKExt"
 TESTSDK_CASE_DIRS ?= "sdk"
 
+RECIPE_HOSTTOOLS += "ip ping ps scp ssh stty"
+
 def import_and_run(name, d):
     import importlib
 
