@@ -7,7 +7,7 @@ such as freetype)."
 require xorg-lib-common.inc
 
 LICENSE = "BSD-2-Clause AND BSD-4-Clause-UC AND MIT"
-LIC_FILES_CHKSUM = "file://COPYING;md5=a5d1388c9d40be70dbad35fa440443f7"
+LIC_FILES_CHKSUM = "file://COPYING;md5=26bd56a601ea26e1f38a72471dbfa561"
 
 DEPENDS += "freetype xtrans xorgproto libfontenc zlib"
 
@@ -15,7 +15,7 @@ XORG_PN = "libXfont2"
 
 BBCLASSEXTEND = "native"
 
-SRC_URI[sha256sum] = "f042a370666815e7b941e9b7019024755bd1c6c2954afbfa515af378251799e2"
+SRC_URI[sha256sum] = "cef1f4ad9cd69f439bb1ac484bdc8f9d7f8e70215b92d8ca86b96e31513e5f9c"
 
 PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'ipv6', d)}"
 PACKAGECONFIG[ipv6] = "--enable-ipv6,--disable-ipv6,"
