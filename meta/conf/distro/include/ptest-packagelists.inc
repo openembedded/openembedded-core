@@ -117,6 +117,7 @@ PTESTS_FAST = "\
     utfcpp \
     wayland \
     wget \
+    wireplumber \
     xz \
     zlib \
 "
