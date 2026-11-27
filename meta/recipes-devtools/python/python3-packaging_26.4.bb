@@ -1,12 +1,15 @@
 SUMMARY = "Core utilities for Python packages"
+DESCRIPTION = "\
+Reusable core utilities for the Python packaging interoperability \
+specifications: version handling, specifiers, markers, requirements, \
+tags, metadata, lockfiles and other utilities."
 HOMEPAGE = "https://github.com/pypa/packaging"
 LICENSE = "Apache-2.0 OR BSD-2-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=faadaedca9251a90b205c9167578ce91"
 
-SRC_URI[sha256sum] = "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+SRC_URI[sha256sum] = "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
 
-SRC_URI += "file://run-ptest.in \
-            file://reliable-test.patch"
+SRC_URI += "file://run-ptest.in"
 
 inherit pypi python_flit_core ptest
 
