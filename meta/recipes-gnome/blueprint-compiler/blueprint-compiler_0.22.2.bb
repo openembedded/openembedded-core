@@ -3,7 +3,7 @@ HOMEPAGE = "https://gitlab.gnome.org/GNOME/blueprint-compiler"
 LICENSE = "LGPL-3.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=3000208d539ec061b899bce1d9ce9404"
 
-SRC_URI = "git://gitlab.gnome.org/GNOME/blueprint-compiler;protocol=https;nobranch=1;tag=v${PV}"
+SRC_URI = "git://gitlab.gnome.org/GNOME/blueprint-compiler;protocol=https;branch=blueprint-0-22;tag=v${PV}"
 SRCREV = "ed35ac74de0c1bb1f5e852410b97edd1f08904c9"
 
 inherit meson pkgconfig python3-dir gobject-introspection-data
