@@ -14,5 +14,6 @@ BASEVER = "1.8.12"
 PV = "${BASEVER}+git"
 SRC_URI = "git://github.com/picolibc/picolibc.git;protocol=https;branch=main"
 SRCREV = "2ae376c6cdf4fef90ca2388ecf7a07457fa63cff"
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
 
 B = "${WORKDIR}/build"
