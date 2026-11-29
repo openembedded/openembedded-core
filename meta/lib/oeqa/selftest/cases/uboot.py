@@ -6,7 +6,9 @@
 #
 
 import os
+import re
 import textwrap
+import oeqa.utils.ftools as ftools
 
 from oeqa.selftest.case import OESelftestTestCase
 from oeqa.utils.commands import bitbake, runqemu, get_bb_var, get_bb_vars
@@ -117,6 +119,30 @@ QB_DRIVE_TYPE = "/dev/vd"
         ))
 
         self.assertExists(uboot_elf_binary_path)
+
+    def test_uboot_elf_srec_binary(self):
+        """
+        Tests building the U-Boot u-boot-elf.srec file.
+        """
+
+        self.write_config(textwrap.dedent("""
+            UBOOT_MAKE_TARGET = "u-boot-elf.srec"
+            UBOOT_ELF_SREC = "u-boot-elf.srec"
+        """))
+
+        bitbake("u-boot")
+
+        bb_vars = get_bb_vars(["DEPLOYDIR", "UBOOT_ELF_SREC_BINARY"], "u-boot")
+
+        uboot_elf_srec_binary_path = os.path.realpath(os.path.join(
+            bb_vars["DEPLOYDIR"], bb_vars["UBOOT_ELF_SREC_BINARY"]
+        ))
+
+        self.assertExists(uboot_elf_srec_binary_path)
+
+        contents = ftools.read_file(uboot_elf_srec_binary_path)
+        find_in_contents = re.search(r"^S[0-9]", contents)
+        self.assertTrue(find_in_contents, msg = "Generated %s is not an S-record" % uboot_elf_srec_binary_path)
 
     def test_uboot_initial_env_binary(self):
         """
