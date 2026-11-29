@@ -98,6 +98,26 @@ QB_DRIVE_TYPE = "/dev/vd"
             # with KVM enabled
             self.assertTrue("KVM: hypervisor services detected" in output, msg=output)
 
+    def test_uboot_elf_binary(self):
+        """
+        Tests building the U-Boot u-boot.elf file.
+        """
+
+        self.write_config(textwrap.dedent("""
+            UBOOT_MAKE_TARGET = "u-boot.elf"
+            UBOOT_ELF = "u-boot.elf"
+        """))
+
+        bitbake("u-boot")
+
+        bb_vars = get_bb_vars(["DEPLOYDIR", "UBOOT_ELF_BINARY"], "u-boot")
+
+        uboot_elf_binary_path = os.path.realpath(os.path.join(
+            bb_vars["DEPLOYDIR"], bb_vars["UBOOT_ELF_BINARY"]
+        ))
+
+        self.assertExists(uboot_elf_binary_path)
+
     def test_uboot_initial_env_binary(self):
         """
         Tests building the initial U-Boot environment in binary format with
