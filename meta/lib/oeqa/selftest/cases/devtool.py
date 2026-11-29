@@ -290,6 +290,7 @@ class DevtoolTestCase(OESelftestTestCase):
             self.skipTest('This test only works with qemu machines')
         if not runqemu_check_taps():
             self.skipTest('You must set up tap devices with scripts/runqemu-gen-tapdevs before running this test')
+        self.append_config('HOSTTOOLS_NONFATAL += "ssh"\n')
 
     def _test_devtool_add_git_url(self, git_url, version, pn, resulting_src_uri, srcrev=None):
         self.track_for_cleanup(self.workspacedir)
