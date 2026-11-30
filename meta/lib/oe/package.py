@@ -268,6 +268,28 @@ def filedeprunner(pkg, pkgfiles, rpmdeps, pkgdest):
     return (pkg, provides, requires)
 
 
+# The perl_* helpers were written with the help of an AI tool (Claude Code).
+def perl_generator(d, script, files, env=None):
+    """
+    Run perl.prov or perl.req (perl-generators-native) over files and return
+    the dependency names reported, without versions.
+    """
+    script = os.path.join(d.getVar("STAGING_LIBDIR_NATIVE"), "rpm", script)
+    deps = []
+    for i in range(0, len(files), 500):
+        output = subprocess.check_output([script] + files[i:i + 500], text=True, env=env)
+        deps += [line.split(" ", 1)[0] for line in output.splitlines()]
+    return deps
+
+def perl_requires(d, files, env=None):
+    """
+    Return the perl(Module::Name) requirements of files. Same filtering as
+    filedeprunner(), plus perl version requirements and Win32 modules.
+    """
+    return set(dep for dep in perl_generator(d, "perl.req", files, env)
+               if dep.startswith("perl(") and not dep.endswith(".pl)")
+               and not dep.startswith(("perl(:", "perl(VMS::", "perl(Mac::", "perl(Win32")))
+
 def read_shlib_providers(d):
     import re
 
