@@ -10,7 +10,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504"
 
 inherit pypi setuptools3
 
-SRC_URI[sha256sum] = "fb033492c16017963bfa04290c3ffd8e3b7884e1226dfaa6da2b1a07368d8e82"
+SRC_URI[sha256sum] = "970a7858f78a45b1333091984bb2c5a59ef6f661be9cf06c5bea758a69696bcc"
 
 RDEPENDS:${PN} += "\
         binutils \
