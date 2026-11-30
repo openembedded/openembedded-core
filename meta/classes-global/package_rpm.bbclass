@@ -604,6 +604,7 @@ python do_package_rpm () {
     cmd = cmd + " --define '__script_requires %{nil}'"
     cmd = cmd + " --define '__desktop_provides %{nil}'"
     cmd = cmd + " --define '__debuginfo_provides %{nil}'"
+    cmd = cmd + " --define '__perllib_provides %{nil}'"
     cmd = cmd + " --define '__metainfo_provides %{nil}'"
     cmd = cmd + " --define '__ocaml_requires %{nil}'"
     cmd = cmd + " --define '__ocaml_provides %{nil}'"
