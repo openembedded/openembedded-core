@@ -172,6 +172,9 @@ do_install() {
     rm $dir/libperl.so
     ln -sf ../../../../libperl.so.${PERL_LIB_VER} $dir/libperl.so
 
+    # Test script which pulls Test::More into perl-module-unicore
+    rm -f ${D}${libdir}/perl5/${PV}/unicore/TestNorm.pl
+
     # Try to catch Bug #13946
     if [ -e ${D}/${libdir}/perl5/${PV}/Storable.pm ]; then
         bbfatal 'non-arch specific Storable.pm found! See https://bugzilla.yoctoproject.org/show_bug.cgi?id=13946'
