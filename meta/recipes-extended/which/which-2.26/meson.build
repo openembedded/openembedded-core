@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: MIT
 #
-project('which', 'c', version: '2.23')
+project('which', 'c', version: '2.26')
 
 add_project_arguments('-DHAVE_CONFIG_H', language : 'c')
 
