@@ -16,6 +16,7 @@ S = "${UNPACKDIR}/TimeDate-${PV}"
 inherit cpan ptest-perl
 
 RDEPENDS:${PN} += "\
+    perl-module-base \
     perl-module-carp \
     perl-module-exporter \
     perl-module-posix \
