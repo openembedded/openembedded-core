@@ -16,7 +16,7 @@ DEPENDS += "expat libfile-sharedir-install-perl-native"
 SRC_URI = "${CPAN_MIRROR}/authors/id/T/TO/TODDR/XML-Parser-${PV}.tar.gz \
            file://0001-Makefile.PL-make-check_lib-cross-friendly.patch \
            "
-SRC_URI[sha256sum] = "a358fd7c49f5e27717a644a9102bd21dc7fc25a415983279c59b1580e2b62a58"
+SRC_URI[sha256sum] = "d9ff14ec95b1437c28e98767a5999d294f5e37f07447b72c0932d30ab1e74311"
 
 S = "${UNPACKDIR}/XML-Parser-${PV}"
 
@@ -49,11 +49,13 @@ RDEPENDS:${PN} += "\
     libfile-sharedir-perl \
     perl-module-carp \
     perl-module-file-spec \
+    perl-module-overload \
     perl-module-scalar-util \
     perl-module-warnings \
 "
 RDEPENDS:${PN}-ptest += "\
     perl-module-config \
+    perl-module-cwd \
     perl-module-file-temp \
     perl-module-filehandle \
     perl-module-if \
