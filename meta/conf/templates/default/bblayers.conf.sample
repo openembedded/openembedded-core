@@ -2,9 +2,6 @@
 # changes incompatibly
 LCONF_VERSION = "7"
 
-BBPATH = "${TOPDIR}"
-BBFILES ?= ""
-
 BBLAYERS ?= " \
   ##OEROOT##/meta \
   "
