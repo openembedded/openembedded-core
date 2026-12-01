@@ -64,9 +64,6 @@ RDEPENDS:${PN} = "${@["", "busybox-inittab"][(d.getVar('VIRTUAL-RUNTIME_init_man
 
 inherit cml1 systemd update-rc.d ptest
 
-# busybox's unzip test case needs zip command, which busybox itself does not provide
-RDEPENDS:${PN}-ptest = "zip"
-
 # internal helper
 def busybox_cfg(feature, tokens, cnf, rem):
     if type(tokens) == type(""):
@@ -383,6 +380,9 @@ do_install_ptest () {
 	sort ${B}/.config > ${D}${PTEST_PATH}/.config
 	ln -s ${base_bindir}/busybox   ${D}${PTEST_PATH}/busybox
 	sed -i -e 's|LIBC="<libc>"|LIBC=${TCLIBC}|g' ${D}${PTEST_PATH}/run-ptest
+
+	# This can be removed when 0001-testsuite-provide-good-reference-.zip-file is merged upstream
+	install -m644 ${UNPACKDIR}/unzip_good.zip ${D}${PTEST_PATH}/testsuite/
 }
 
 inherit update-alternatives
