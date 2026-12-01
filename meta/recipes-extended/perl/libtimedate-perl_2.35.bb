@@ -22,6 +22,7 @@ RDEPENDS:${PN} += "\
     perl-module-posix \
     perl-module-strict \
     perl-module-time-local \
+    perl-module-utf8 \
 "
 RDEPENDS:${PN}-ptest += "\
     perl-module-extutils-makemaker \
