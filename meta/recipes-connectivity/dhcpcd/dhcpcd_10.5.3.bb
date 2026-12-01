@@ -10,7 +10,6 @@ LICENSE = "BSD-2-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=4dda5beb433a809f2e0aeffbf9da3d91"
 
 SRC_URI = "git://github.com/NetworkConfiguration/dhcpcd;protocol=https;branch=master;tag=v${PV} \
-           file://0001-remove-INCLUDEDIR-to-prevent-build-issues.patch \
            file://0001-20-resolv.conf-improve-the-sitation-of-working-with-.patch \
            file://dhcpcd.service \
            file://dhcpcd@.service \
@@ -48,6 +47,9 @@ EXTRA_OECONF = "--enable-ipv4 \
 
 USERADD_PACKAGES = "${PN}"
 USERADD_PARAM:${PN} = "--system -d ${DBDIR} -M -s /bin/false -U dhcpcd"
+
+# configure adds -I${includedir} to CPPFLAGS, which breaks cross builds
+CONFIGUREOPTS:remove = "--includedir=${includedir}"
 
 # This isn't autoconf but is instead a configure script that tries to look like
 # autoconf, so just run it directly.
