@@ -17,7 +17,7 @@ EXTRA_OEMESON = "-Dyelp_manual=false -Dcheck_runtime_deps=false"
 
 SRC_URI[archive.sha256sum] = "2dfab35ba4568b979590af2a7694714ed964bffff0ae0e22a1b64e8d73ddbae0"
 SRC_URI += "file://0001-Do-not-hardocode-paths-to-perl-python-in-scripts.patch \
-           file://no-clobber.patch \
+           file://0001-autotools-support-don-t-overwrite-newer-files-in-set.patch \
            "
 SRC_URI:append:class-native = " file://pkg-config-native.patch"
 
