@@ -133,7 +133,10 @@ def _crunch_license(licfile):
 def find_license_files(srctree, first_only=False, bottom=""):
     """
     Search srctree for files that look like they could be licenses.
-    If first_only is True, only return the first file found.
+    If first_only is True, only return the first file found. When searching
+    upwards from bottom, return all files from the first directory that has
+    any instead, because a directory can hold several licenses, for example
+    LICENSE for the project and GO_LICENSE for code copied from Go.
     If bottom is not empty, start at bottom and continue upwards to the top.
     """
     licspecs = ['*LICEN[CS]E*', 'COPYING*', '*[Ll]icense*', 'LEGAL*', '[Ll]egal*', '*GPL*', 'README.lic*', 'COPYRIGHT*', '[Cc]opyright*', 'e[dp]l-v10']
@@ -150,11 +153,10 @@ def find_license_files(srctree, first_only=False, bottom=""):
             for name in sorted(files):
                 if name.endswith(skip_extensions):
                     continue
-                for spec in licspecs:
-                    if fnmatch.fnmatch(name, spec):
-                        licfiles.append(os.path.join(srcdir, name))
-                        if first_only:
-                            return licfiles
+                if any(fnmatch.fnmatch(name, spec) for spec in licspecs):
+                    licfiles.append(os.path.join(srcdir, name))
+            if first_only and licfiles:
+                return licfiles
             srcdir = os.path.dirname(srcdir)
         return licfiles
 
