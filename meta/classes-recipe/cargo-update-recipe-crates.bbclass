@@ -64,6 +64,9 @@ python do_update_crates() {
 
     found = False
     for root, dirs, files in os.walk(cargo_lock_src_dir):
+        # os.walk() order depends on the filesystem, sort to get a
+        # reproducible output across hosts
+        dirs.sort()
         # ignore git and patches directories
         if root.startswith(os.path.join(cargo_lock_src_dir, '.pc')):
             continue
