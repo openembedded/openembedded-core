@@ -108,6 +108,7 @@ RDEPENDS:packagegroup-self-hosted-debug = " \
     tcf-agent"
 
 RDEPENDS:packagegroup-self-hosted-extended = "\
+    bsdtar \
     bzip2 \
     chrpath \
     cpio \
@@ -172,7 +173,6 @@ RDEPENDS:packagegroup-self-hosted-extended = "\
     which \
     xinetd \
     xz \
-    zip \
     zlib \
     zstd \
     "
