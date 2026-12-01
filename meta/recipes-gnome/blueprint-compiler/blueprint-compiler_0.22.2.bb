@@ -20,9 +20,6 @@ do_install:append () {
     sed -i -e '1s|^#!.*|#!${USRBINPATH}/env python3|' ${D}${bindir}/blueprint-compiler
 }
 
-PACKAGES += "${PN}-python"
-
-FILES:${PN}-python = "${PYTHON_SITEPACKAGES_DIR}"
-RDEPENDS:${PN}-python = "python3-pygobject"
+RDEPENDS:${PN} = "python3-pygobject"
 
 BBCLASSEXTEND = "native"
