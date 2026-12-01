@@ -237,6 +237,7 @@ SRC_URI += "file://run-ptest \
            file://skip-monotonic-time-similar.patch \
            file://0001-tests-gdbus-server-auth-Create-the-long-path-inside-.patch \
            file://0001-girepository-Only-prepend-library-path-for-g-ir-scann.patch \
+           file://0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch \
            "
 SRC_URI:append:class-native = " file://relocate-modules.patch \
                                 file://0001-meson.build-do-not-enable-pidfd-features-on-native-g.patch \
