@@ -34,6 +34,7 @@ SRC_URI = "https://libarchive.org/downloads/libarchive-${PV}.tar.gz \
            file://0003-archive_read-register_bidder-Allow-ARCHIVE_STATE_HEADER.patch \
            file://0004-Convert-RPM-reader-into-a-proper-format.patch \
            file://0005-Disable-RPM-filter-auto-bidding.patch \
+           file://0006-bsdcpio-allow-one-second-of-mtime-skew-in-the-odc-te.patch \
            "
 UPSTREAM_CHECK_URI = "https://www.libarchive.org/"
 
