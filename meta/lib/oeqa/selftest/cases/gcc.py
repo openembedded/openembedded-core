@@ -3,7 +3,6 @@
 #
 # SPDX-License-Identifier: MIT
 #
-import hashlib
 import subprocess
 import os
 import time
@@ -96,7 +95,7 @@ class GccSelfTestBase(OESelftestTestCase, OEPTestResultTestCase):
 
             # With ControlPersist=yes, never times out on its own, so close it
             # explicitly once all test shards have finished.
-            controlpath = "/tmp/oe-gcc-ssh-" + hashlib.sha1(get_bb_var("B", "gcc-runtime").encode()).hexdigest()[:12]
+            controlpath = get_bb_var("TOOLCHAIN_TEST_SSH_CONTROLPATH", "gcc-runtime")
             try:
                 return self.run_check(*args, ssh=qemu.ip, **kwargs)
             finally:

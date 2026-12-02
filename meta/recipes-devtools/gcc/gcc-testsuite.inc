@@ -5,6 +5,8 @@ TOOLCHAIN_TEST_HOST ??= "localhost"
 TOOLCHAIN_TEST_HOST_USER ??= "root"
 TOOLCHAIN_TEST_HOST_PORT ??= "2222"
 
+TOOLCHAIN_TEST_SSH_CONTROLPATH ??= "/tmp/oe-gcc-ssh-${@__import__('hashlib').sha1(d.getVar('B').encode()).hexdigest()[:12]}"
+
 MAKE_CHECK_BOARDFLAGS ??= ""
 MAKE_CHECK_BOARDARGS ??= "--target_board=${TOOLCHAIN_TEST_TARGET}${MAKE_CHECK_BOARDFLAGS}"
 
@@ -80,7 +82,7 @@ python check_prepare() {
         return "\n".join(content)
 
     def generate_remote_ssh_linux_config(d):
-        import hashlib, os
+        import os
         content = []
         content.append('load_generic_config "unix"')
         content.append('process_multilib_options ""')
@@ -92,7 +94,7 @@ python check_prepare() {
         # Use SSH multiplexing to share one master connection across GCC tests.
         # Keep the master alive until the selftest explicitly closes it.
         # Use a per-build ControlPath to avoid conflicts between builds.
-        controlpath = "/tmp/oe-gcc-ssh-" + hashlib.sha1(d.getVar("B").encode()).hexdigest()[:12]
+        controlpath = d.getVar("TOOLCHAIN_TEST_SSH_CONTROLPATH")
         # remove stale socket left by a previous stopped run of this build
         if os.path.exists(controlpath):
             os.remove(controlpath)
