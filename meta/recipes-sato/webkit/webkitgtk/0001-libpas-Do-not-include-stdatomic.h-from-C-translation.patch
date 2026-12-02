@@ -1,4 +1,4 @@
-From ed10e504c0a627769973d3078548bbd54ed750f9 Mon Sep 17 00:00:00 2001
+From dd939ef6600b629a0de01470fc65f4a324801855 Mon Sep 17 00:00:00 2001
 From: Pablo Saavedra <psaavedra@igalia.com>
 Date: Thu, 17 Sep 2026 12:05:38 +0200
 Subject: [PATCH] Do not include <stdatomic.h> from C++ translation units
