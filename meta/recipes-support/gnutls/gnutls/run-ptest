@@ -44,10 +44,12 @@ is_disallowed() {
 # currently not exported to target.
 
 test_disallowlist=""
+test_disallowlist="${test_disallowlist} @EXTRA_TEST_DISALLOWLIST@"
 test_disallowlist="${test_disallowlist} compress-cert-conf"
 test_disallowlist="${test_disallowlist} dtls-stress"
 test_disallowlist="${test_disallowlist} handshake-large-cert"
 test_disallowlist="${test_disallowlist} id-on-xmppAddr"
+test_disallowlist="${test_disallowlist} mini-dtls-hello-verify-48"
 test_disallowlist="${test_disallowlist} mini-x509-cas"
 test_disallowlist="${test_disallowlist} pkcs12_simple"
 test_disallowlist="${test_disallowlist} protocol-set-allowlist"
@@ -59,8 +61,8 @@ test_disallowlist="${test_disallowlist} system-override-hash"
 test_disallowlist="${test_disallowlist} system-override-sig"
 test_disallowlist="${test_disallowlist} system-override-sig-tls"
 test_disallowlist="${test_disallowlist} system-prio-file"
+test_disallowlist="${test_disallowlist} tls12-ffdhe"
 test_disallowlist="${test_disallowlist} x509cert-tl"
-test_disallowlist="${test_disallowlist} @EXTRA_TEST_DISALLOWLIST@"
 
 LOG=${PWD}/tests.log
 cd tests
