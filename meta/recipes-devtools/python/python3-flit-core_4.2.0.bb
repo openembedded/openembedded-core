@@ -14,7 +14,6 @@ inherit pypi python_flit_core
 
 # Need to install by hand as there's a dependency loop
 DEPENDS:remove:class-native = " python3-build-native python3-installer-native"
-DEPENDS:append:class-native = " unzip-native"
 
 do_compile:class-native () {
     python_flit_core_do_manual_build
