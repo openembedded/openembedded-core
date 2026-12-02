@@ -109,6 +109,10 @@ while getopts ":yd:npDRSl" OPT; do
 	esac
 done
 
+if [ $verbose = 1 ] ; then
+	set -x
+fi
+
 payload_offset=$(($(grep -na -m1 "^MARKER:$" "$0"|cut -d':' -f1) + 1))
 if [ "$listcontents" = "1" ] ; then
     if [ @SDK_ARCHIVE_TYPE@ = "zip" ]; then
@@ -127,10 +131,6 @@ fi
 titlestr="@SDK_TITLE@ installer version @SDK_VERSION@"
 printf "%s\n" "$titlestr"
 printf "%${#titlestr}s\n" | tr " " "="
-
-if [ $verbose = 1 ] ; then
-	set -x
-fi
 
 @SDK_PRE_INSTALL_COMMAND@
 
