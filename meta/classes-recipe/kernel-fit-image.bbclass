@@ -1,5 +1,6 @@
 
-inherit kernel-artifact-names uboot-config deploy
+inherit kernel-artifact-names deploy
+require conf/uboot.conf
 require conf/image-fitimage.conf
 
 S = "${UNPACKDIR}"
