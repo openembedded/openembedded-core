@@ -51,10 +51,6 @@ INITRAMFS_DEPLOY_DIR_IMAGE ?= "${DEPLOY_DIR_IMAGE}"
 UBOOT_MKIMAGE_KERNEL_TYPE ?= "kernel"
 KERNEL_IMAGEDEST ?= "/boot"
 
-FIT_KERNEL_SIGN_ENABLE ?= "${UBOOT_SIGN_ENABLE}"
-FIT_KERNEL_SIGN_KEYNAME ?= "${UBOOT_SIGN_KEYNAME}"
-FIT_KERNEL_SIGN_KEYDIR ?= "${UBOOT_SIGN_KEYDIR}"
-
 def apply_dtbvendored(d,dtb):
     if d.getVar('KERNEL_DTBVENDORED') != "1":
         mapped_name = os.path.basename(dtb)
@@ -84,7 +80,7 @@ python do_compile() {
         d.getVar("UBOOT_MKIMAGE_SIGN"), d.getVar("UBOOT_MKIMAGE_SIGN_ARGS"),
         d.getVar('FIT_HASH_ALG'), d.getVar('FIT_SIGN_ALG'), d.getVar('FIT_PAD_ALG'),
         d.getVar('FIT_KERNEL_SIGN_KEYNAME'),
-        oe.types.boolean(d.getVar('FIT_SIGN_INDIVIDUAL')), d.getVar('UBOOT_SIGN_IMG_KEYNAME')
+        oe.types.boolean(d.getVar('FIT_SIGN_INDIVIDUAL')), d.getVar('FIT_KERNEL_SIGN_IMG_KEYNAME')
     )
 
     # Prepare a kernel image section.
