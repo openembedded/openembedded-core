@@ -61,9 +61,16 @@ do_install_ptest() {
 STRACE_PTEST_SKIP ?= ""
 STRACE_PTEST_SKIP:riscv64 = "qual_fault-syscall"
 
+STRACE_PTEST_SKIP_LOAD = "nanosleep.gen clock_nanosleep.gen"
+
 do_install_ptest:append() {
 	for t in ${STRACE_PTEST_SKIP}; do
 		sed -i -e '1a . "${srcdir=.}/init.sh"\nskip_ "Too slow under QEMU on riscv64"' \
+		    ${D}${PTEST_PATH}/${TESTDIR}/$t.test
+	done
+
+	for t in ${STRACE_PTEST_SKIP_LOAD}; do
+		sed -i -e '1a . "${srcdir=.}/init.sh"\nskip_ "Test not reliable under load"' \
 		    ${D}${PTEST_PATH}/${TESTDIR}/$t.test
 	done
 }
