@@ -88,9 +88,6 @@ def get_opengl_cmdline_list(switch_name, options, d):
         for option in options.split():
             if bb.utils.contains('PACKAGECONFIG', option, True, False, d):
                 selected_options += [option]
-    if selected_options:
-        return '-D' + switch_name + '=' + ','.join(selected_options)
-    else:
-        return ''
+    return '-D' + switch_name + '=' + ','.join(selected_options)
 
 CVE_PRODUCT += "gst-plugins-base"
