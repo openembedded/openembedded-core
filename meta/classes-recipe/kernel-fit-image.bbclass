@@ -216,6 +216,8 @@ python do_compile() {
     root_node.run_mkimage_sign(fitname)
 }
 do_compile[depends] += "virtual/kernel:do_deploy"
+# Base classes are not detected by the code parser, only called classes are
+do_compile[vardeps] += "oe.fitimage.ItsNode"
 
 do_install() {
     install -d "${D}/${KERNEL_IMAGEDEST}"
