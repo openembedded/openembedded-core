@@ -10,8 +10,6 @@ import shlex
 import subprocess
 import bb
 
-from oeqa.utils.commands import runCmd
-
 class ItsNode:
     INDENT_SIZE = 8
 
