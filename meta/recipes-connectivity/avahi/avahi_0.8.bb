@@ -49,6 +49,7 @@ GITHUB_BASE_URI = "https://github.com/avahi/avahi/releases/"
 SRC_URI[sha256sum] = "060309d7a333d38d951bc27598c677af1796934dbd98e1024e7ad8de798fedda"
 
 CVE_STATUS[CVE-2021-26720] = "not-applicable-platform: Issue only affects Debian/SUSE"
+CVE_STATUS[CVE-2026-58406] = "not-applicable-platform: Requires NetBSD-specific ctype guard-page behavior; not applicable to OpenEmbedded Linux glibc/musl targets"
 
 DEPENDS = "expat libcap libdaemon glib-2.0 glib-2.0-native"
 
