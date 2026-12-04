@@ -155,28 +155,28 @@ PACKAGESPLITFUNCS:append = " set_dynamic_metapkg_rdepends "
 SPA_SUBDIR = "spa-0.2"
 PW_MODULE_SUBDIR = "pipewire-0.3"
 
-remove_unused_installed_files() {
+do_install:append() {
+    if ls ${D}${datadir}/doc/pipewire/html/dir_*html; then
+        sed -i "s,${WORKDIR},,g" ${D}${datadir}/doc/pipewire/html/dir_*html
+    fi
+
     # jack.conf is used by pipewire-jack (not the JACK SPA plugin).
     # Remove it if pipewire-jack is not built to avoid creating the
     # pipewire-jack package.
-    if ${@bb.utils.contains('PACKAGECONFIG', 'pipewire-jack', 'false', 'true', d)}; then
+    if ! ${@bb.utils.contains('PACKAGECONFIG', 'pipewire-jack', 'true', 'false', d)}; then
         rm -f "${D}${datadir}/pipewire/jack.conf"
     fi
 
     # minimal.conf is an example of how to minimally configure the
     # daemon and is not meant to be used for production.
     rm -f "${D}${datadir}/pipewire/minimal.conf"
-}
 
-do_install:append:class-target() {
     # The pipewire-alsa plugin needs the following files in /etc/alsa/conf.d/ to
     # be picked up by alsa.
     install -d ${D}${sysconfdir}/alsa/conf.d
-    ln -sf ${datadir}/alsa/alsa.conf.d/50-pipewire.conf ${D}${sysconfdir}/alsa/conf.d/50-pipewire.conf
-    ln -sf ${datadir}/alsa/alsa.conf.d/99-pipewire-default.conf ${D}${sysconfdir}/alsa/conf.d/99-pipewire-default.conf
+    ln -rsf ${datadir}/alsa/alsa.conf.d/50-pipewire.conf ${D}${sysconfdir}/alsa/conf.d/50-pipewire.conf
+    ln -rsf ${datadir}/alsa/alsa.conf.d/99-pipewire-default.conf ${D}${sysconfdir}/alsa/conf.d/99-pipewire-default.conf
 }
-
-do_install[postfuncs] += "remove_unused_installed_files"
 
 python split_dynamic_packages () {
     # Create packages for each SPA plugin. These plugins are located
@@ -414,9 +414,3 @@ FILES:gstreamer1.0-pipewire = " \
 "
 
 BBCLASSEXTEND = "native nativesdk"
-
-do_install:append() {
-  if ls ${D}${datadir}/doc/pipewire/html/dir_*html; then
-    sed -i "s,${WORKDIR},,g" ${D}${datadir}/doc/pipewire/html/dir_*html
-  fi
-}
