@@ -712,9 +712,9 @@ python () {
         elif path.endswith('.xz') or path.endswith('.txz'):
             d.appendVarFlag('do_unpack', 'depends', ' xz-decompress-native:do_populate_sysroot')
 
-        # .zip should DEPEND on unzip-native for unpacking
+        # .zip should DEPEND on libarchive-native (bsdunzip) for unpacking
         elif path.endswith('.zip') or path.endswith('.jar'):
-            d.appendVarFlag('do_unpack', 'depends', ' unzip-native:do_populate_sysroot')
+            d.appendVarFlag('do_unpack', 'depends', ' libarchive-native:do_populate_sysroot')
 
         # Some rpm files may be compressed internally using xz (for example, rpms from Fedora)
         elif path.endswith('.rpm'):
