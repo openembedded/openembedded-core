@@ -27,6 +27,8 @@ SRC_URI = "https://sourceware.org/pub/valgrind/valgrind-${PV}.tar.bz2 \
            file://0001-tests-arm-Use-O-instead-of-O0.patch \
            file://0001-getdents_filter.c-workaround-off64_t-not-defined-in-.patch \
            file://0001-Bug-5277723-configure.ac-do-not-fail-the-arm64-test-.patch \
+           file://0004-Bug-519254-arm64-decode-RETAA-and-RETAB.patch \
+           file://0005-Bug-519254-arm64-decode-STLUR-and-LDAPUR.patch \
            "
 
 SRC_URI[sha256sum] = "9f7a18d128f05d3a80fea53e6953f34aad7200a425ceaee46099a8a798a7dd9c"
