@@ -43,6 +43,8 @@ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/avahi-${PV}.tar.gz \
            file://CVE-2025-68471.patch \
            file://CVE-2026-34933-1.patch \
            file://CVE-2026-34933-2.patch \
+           file://CVE-2026-59987_p1.patch \
+           file://CVE-2026-59987_p2.patch \
            "
 
 GITHUB_BASE_URI = "https://github.com/avahi/avahi/releases/"
