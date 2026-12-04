@@ -149,9 +149,6 @@ PACKAGECONFIG[vulkan] = "-Dvulkan=enabled,-Dvulkan=disabled,vulkan-headers vulka
 PACKAGECONFIG[webrtc-echo-cancelling] = "-Decho-cancel-webrtc=enabled,-Decho-cancel-webrtc=disabled,webrtc-audio-processing-2"
 PACKAGECONFIG[wireplumber] = ",,,wireplumber,,media-session"
 
-PACKAGESPLITFUNCS:prepend = " split_dynamic_packages "
-PACKAGESPLITFUNCS:append = " set_dynamic_metapkg_rdepends "
-
 SPA_SUBDIR = "spa-0.2"
 PW_MODULE_SUBDIR = "pipewire-0.3"
 
@@ -179,80 +176,20 @@ do_install:append() {
 }
 
 python split_dynamic_packages () {
+    pn = d.getVar('PN')
+
     # Create packages for each SPA plugin. These plugins are located
     # in individual subdirectories, so a recursive search is needed.
     spa_libdir = d.expand('${libdir}/${SPA_SUBDIR}')
-    do_split_packages(d, spa_libdir, r'^libspa-(.*)\.so$', d.expand('${PN}-spa-plugins-%s'), 'PipeWire SPA plugin for %s', extra_depends='', recursive=True)
+    packages = do_split_packages(d, spa_libdir, r'^libspa-(.*)\.so$', d.expand('${PN}-spa-plugins-%s'), 'PipeWire SPA plugin for %s', extra_depends='', recursive=True)
+    d.setVar(f'RRECOMMENDS:{pn}-spa-plugins', ' '.join(packages))
 
     # Create packages for each PipeWire module.
     pw_module_libdir = d.expand('${libdir}/${PW_MODULE_SUBDIR}')
-    do_split_packages(d, pw_module_libdir, r'^libpipewire-module-(.*)\.so$', d.expand('${PN}-modules-%s'), 'PipeWire %s module', extra_depends='', recursive=False)
+    packages = do_split_packages(d, pw_module_libdir, r'^libpipewire-module-(.*)\.so$', d.expand('${PN}-modules-%s'), 'PipeWire %s module', extra_depends='', recursive=False)
+    d.setVar(f'RRECOMMENDS:{pn}-modules', ' '.join(packages))
 }
-
-python set_dynamic_metapkg_rdepends () {
-    import os
-    import oe.utils
-
-    if bb.data.inherits_class('nativesdk', d) or bb.data.inherits_class('native', d):
-        return
-
-    # Go through all generated SPA plugin and PipeWire module packages
-    # (excluding the main package and the -meta package itself) and
-    # add them to the -meta package as RDEPENDS.
-
-    base_pn = d.getVar('PN')
-
-    spa_pn = base_pn + '-spa-plugins'
-    spa_metapkg =  spa_pn + '-meta'
-
-    pw_module_pn = base_pn + '-modules'
-    pw_module_metapkg =  pw_module_pn + '-meta'
-
-    d.setVar('ALLOW_EMPTY:' + spa_metapkg, "1")
-    d.setVar('FILES:' + spa_metapkg, "")
-
-    d.setVar('ALLOW_EMPTY:' + pw_module_metapkg, "1")
-    d.setVar('FILES:' + pw_module_metapkg, "")
-
-    blacklist = [ spa_pn, spa_metapkg, pw_module_pn, pw_module_metapkg ]
-    spa_metapkg_rdepends = []
-    pw_module_metapkg_rdepends = []
-    pkgdest = d.getVar('PKGDEST')
-
-    for pkg in oe.utils.packages_filter_out_system(d):
-        if pkg in blacklist:
-            continue
-
-        is_spa_pkg = pkg.startswith(spa_pn)
-        is_pw_module_pkg = pkg.startswith(pw_module_pn)
-        if not is_spa_pkg and not is_pw_module_pkg:
-            continue
-
-        if pkg in spa_metapkg_rdepends or pkg in pw_module_metapkg_rdepends:
-            continue
-
-        # See if the package is empty by looking at the contents of its
-        # PKGDEST subdirectory. If this subdirectory is empty, then then
-        # package is empty as well. Empty packages do not get added to
-        # the meta package's RDEPENDS.
-        pkgdir = os.path.join(pkgdest, pkg)
-        if os.path.exists(pkgdir):
-            dir_contents = os.listdir(pkgdir) or []
-        else:
-            dir_contents = []
-        is_empty = len(dir_contents) == 0
-        if not is_empty:
-            if is_spa_pkg:
-                spa_metapkg_rdepends.append(pkg)
-            if is_pw_module_pkg:
-                pw_module_metapkg_rdepends.append(pkg)
-
-    d.setVar('RDEPENDS:' + spa_metapkg, ' '.join(spa_metapkg_rdepends))
-    d.setVar('DESCRIPTION:' + spa_metapkg, spa_pn + ' meta package')
-
-    d.setVar('RDEPENDS:' + pw_module_metapkg, ' '.join(pw_module_metapkg_rdepends))
-    d.setVar('DESCRIPTION:' + pw_module_metapkg, pw_module_pn + ' meta package')
-}
+PACKAGESPLITFUNCS:prepend = " split_dynamic_packages "
 
 PACKAGES =+ "\
     libpipewire \
@@ -261,18 +198,15 @@ PACKAGES =+ "\
     ${PN}-alsa \
     ${PN}-jack \
     ${PN}-spa-plugins \
-    ${PN}-spa-plugins-meta \
     ${PN}-spa-tools \
     ${PN}-modules \
-    ${PN}-modules-meta \
     ${PN}-alsa-card-profile \
     ${PN}-v4l2 \
     ${PN}-aes67 \
     gstreamer1.0-pipewire \
 "
 
-PACKAGES_DYNAMIC = "^${PN}-spa-plugins.* ^${PN}-modules.*"
-PACKAGES_DYNAMIC:class-native = ""
+PACKAGES_DYNAMIC = "^${PN}-spa-plugins-.* ^${PN}-modules-.*"
 
 SYSTEMD_SERVICE:${PN} = "${@bb.utils.contains('PACKAGECONFIG', 'systemd-system-service', 'pipewire.service', '', d)}"
 CONFFILES:${PN} += "${datadir}/pipewire/pipewire.conf"
@@ -285,9 +219,9 @@ FILES:${PN} = " \
     ${bindir}/pipewire-vulkan \
 "
 
-RRECOMMENDS:${PN}:append:class-target = " \
-	pipewire-modules-meta \
-	pipewire-spa-plugins-meta \
+RRECOMMENDS:${PN} += " \
+	pipewire-modules \
+	pipewire-spa-plugins \
 "
 
 FILES:${PN}-dev += " \
@@ -366,9 +300,10 @@ FILES:${PN}-jack = "\
     ${libdir}/${PW_MODULE_SUBDIR}/jack/libjack*.so.* \
 "
 
-# Dynamic SPA plugin packages (see set_dynamic_metapkg_rdepends).
+# Dynamic SPA plugin meta-package
+DESCRIPTION:${PN}-spa-plugins = "Pipewire SPA plugin meta-package"
 FILES:${PN}-spa-plugins = ""
-RRECOMMENDS:${PN}-spa-plugins += "${PN}-spa-plugins-meta"
+ALLOW_EMPTY:${PN}-spa-plugins = "1"
 
 FILES:${PN}-spa-plugins-bluez5 += " \
     ${datadir}/${SPA_SUBDIR}/bluez5/* \
@@ -378,9 +313,10 @@ FILES:${PN}-spa-tools = " \
     ${bindir}/spa-* \
 "
 
-# Dynamic PipeWire module packages (see set_dynamic_metapkg_rdepends).
+# Dynamic PipeWire module meta-package
+DESCRIPTION:${PN}-modules = "Pipewire modules meta-package"
 FILES:${PN}-modules = ""
-RRECOMMENDS:${PN}-modules += "${PN}-modules-meta"
+ALLOW_EMPTY:${PN}-modules = "1"
 
 CONFFILES:${PN}-modules-rt = "${datadir}/pipewire/client-rt.conf"
 FILES:${PN}-modules-rt += " \
