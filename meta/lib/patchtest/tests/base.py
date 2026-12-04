@@ -132,6 +132,7 @@ class Metadata(Base):
     @classmethod
     def setUpClassLocal(cls):
         cls.tinfoil = cls.setup_tinfoil()
+        cls.recipe_data = {}
 
         # get info about added/modified/remove recipes
         cls.added, cls.modified, cls.removed = cls.get_metadata_stats(cls.patchset)
@@ -139,6 +140,13 @@ class Metadata(Base):
     @classmethod
     def tearDownClassLocal(cls):
         cls.tinfoil.shutdown()
+
+    @classmethod
+    def parse_recipe(cls, pn):
+        """Parse a recipe, reusing the result for every test that needs it"""
+        if pn not in cls.recipe_data:
+            cls.recipe_data[pn] = cls.tinfoil.parse_recipe(pn)
+        return cls.recipe_data[pn]
 
     @classmethod
     def setup_tinfoil(cls, config_only=False):
