@@ -3,12 +3,9 @@ HOMEPAGE = "https://gitlab.com/rossburton/python-unittest-automake-output"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=f6f16008d9fb7349f06609329f1ab93b"
 
-SRC_URI = "git://gitlab.com/rossburton/python-unittest-automake-output;protocol=https;branch=main;tag=${PV} \
-           file://0001-pytest-use-hookimpl-trylast-True-instead-of-mark.try.patch \
-           file://0002-pyproject.toml-allow-building-with-flit_core-4.patch \
-           "
+SRC_URI = "git://gitlab.com/rossburton/python-unittest-automake-output;protocol=https;branch=main;tag=${PV}"
 
-SRCREV = "4d64324a8910ad28b3157f902c35f19fcb479bc0"
+SRCREV = "b04271fdc536fb0fdc8000769123dbddbd9a76cf"
 
 inherit python_flit_core
 
