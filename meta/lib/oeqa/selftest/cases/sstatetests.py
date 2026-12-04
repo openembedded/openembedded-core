@@ -886,7 +886,6 @@ expected_sametmp_output, expected_difftmp_output)
 'makedevs-native:do_configure',
 'pigz-native:do_configure',
 'update-rc.d-native:do_configure',
-'unzip-native:do_configure',
 'gnu-config-native:do_configure')
 
         expected_output = ["Task {} couldn't be used from the cache because:".format(t) for t in change_bbtasks] + [
