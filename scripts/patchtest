@@ -209,9 +209,9 @@ def main():
             break
 
         if os.path.getsize(patch) == 0:
-            logger.error('patchtest: patch is empty')
-            signal.signal(signal.SIGINT, previous_sigint)
-            return 1
+            logger.error('patchtest: patch %s is empty' % patch)
+            ret = 1
+            continue
 
         logger.info('Testing patch %s' % patch)
 
