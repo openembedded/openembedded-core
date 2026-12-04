@@ -72,9 +72,11 @@ def getResult(patch, mergepatch, logfile=None):
                     commit=PatchtestParser.basecommit,
                     branch=PatchtestParser.basebranch,
                 )
-            except:
-                logger.error(traceback.print_exc())
+            except Exception:
+                traceback.print_exc()
+                logger.error('patchtest: failed to set up the repo')
                 self.repo_error = True
+                self.test_error = True
                 self.stop()
                 return
 
