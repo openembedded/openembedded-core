@@ -453,7 +453,7 @@ python extend_recipe_sysroot() {
     installed = []
     for dep in configuredeps:
         c = setscenedeps[dep][0]
-        if mytaskname in ["do_sdk_depends", "do_populate_sdk_ext"] and c.endswith("-initial"):
+        if mytaskname in ["do_sdk_depends", "do_populate_sdk_ext"] and c.endswith(("-initial", "-initial-native")):
             bb.note("Skipping initial setscene dependency %s for installation into the sysroot" % c)
             continue
         installed.append(c)
