@@ -47,7 +47,7 @@ ERROR_QA ?= "\
 
 # Add usrmerge QA check based on distro feature
 ERROR_QA:append = " ${@bb.utils.filter('DISTRO_FEATURES', 'usrmerge', d)}"
-WARN_QA:append:layer-core = " missing-metadata missing-maintainer"
+WARN_QA:append:layer-oe-core = " missing-metadata missing-maintainer"
 
 FAKEROOT_QA = "host-user-contaminated"
 FAKEROOT_QA[doc] = "QA tests which need to run under fakeroot. If any \
