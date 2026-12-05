@@ -241,18 +241,10 @@ def read_debugsources(file_path):
     Read zstd file from pkgdata to extract sources
     '''
     import itertools
-    # Decompress the .zst file
+    import subprocess
+    # Decompress the .zst file with the zstd host tool
     cfiles = set()
-    try:
-        import zstandard as zstd
-        with open(file_path, 'rb') as fh:
-            with zstd.ZstdDecompressor().stream_reader(fh) as reader:
-                decompressed_bytes = reader.read()
-    except ImportError:
-        # zstd is a Yocto host tool: use it if the python module is missing
-        import subprocess
-        decompressed_bytes = subprocess.run(["zstd", "-dc", file_path],
-                                            check=True, capture_output=True).stdout
+    decompressed_bytes = subprocess.check_output(["zstd", "-dc", file_path])
     json_data = json.loads(decompressed_bytes)
     # We need to remove one level from the debug sources
     for source_list in json_data.values():
