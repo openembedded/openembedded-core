@@ -40,6 +40,7 @@ SRC_URI[sha256sum] = "3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286
 LIC_FILES_CHKSUM = "file://COPYING;md5=e77fe93202736b47c07035910f47974a"
 
 CVE_PRODUCT = "libsndfile"
+CVE_STATUS[CVE-2022-33064] = "disputed: UBSan false positive, cue accesses stay within the psf_cues_alloc() allocation, see https://github.com/libsndfile/libsndfile/issues/832"
 
 S = "${UNPACKDIR}/libsndfile-${PV}"
 
