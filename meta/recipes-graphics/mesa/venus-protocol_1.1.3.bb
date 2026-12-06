@@ -12,7 +12,9 @@ LICENSE = "MIT AND (Apache-2.0 OR MIT)"
 LIC_FILES_CHKSUM = "file://meson.build;beginline=1;endline=2;md5=7e736041c5167e57165490a93689761e \
                     file://xmls/vk.xml;beginline=4;endline=5;md5=6784716613b13820761ca251591ef4e1"
 
-SRC_URI = "git://gitlab.freedesktop.org/virgl/venus-protocol.git;protocol=https;branch=main;tag=v${PV}"
+SRC_URI = "git://gitlab.freedesktop.org/virgl/venus-protocol.git;protocol=https;branch=main;tag=v${PV} \
+           file://0001-templates-Initialize-ret-before-passing-it-to-vn_size.patch \
+           "
 SRCREV = "ca19b6358d7cc491bc3e4de76f04c6700876a8fa"
 
 DEPENDS = "python3-mako-native"
