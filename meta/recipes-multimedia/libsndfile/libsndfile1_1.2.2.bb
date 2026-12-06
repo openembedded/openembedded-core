@@ -9,7 +9,15 @@ LICENSE = "LGPL-2.1-only"
 
 SRC_URI = "${GITHUB_BASE_URI}/download/${PV}/libsndfile-${PV}.tar.xz \
            file://noopus.patch \
-           file://cve-2022-33065.patch \
+           file://CVE-2022-33065-01.patch \
+           file://CVE-2022-33065-02.patch \
+           file://CVE-2022-33065-03.patch \
+           file://CVE-2022-33065-04.patch \
+           file://CVE-2022-33065-05.patch \
+           file://CVE-2022-33065-06.patch \
+           file://CVE-2022-33065-07.patch \
+           file://CVE-2022-33065-08.patch \
+           file://CVE-2022-33065-09.patch \
            file://CVE-2024-50612.patch \
            file://0001-Include-stdbool.h-instead-of-redefining-bool-true-an.patch \
            file://CVE-2025-56226-01.patch \
