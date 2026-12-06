@@ -105,4 +105,4 @@ CVE_STATUS[CVE-2025-45582] = "disputed"
 
 # A test uses cmp to compare two 8GB files. Busybox's cmp does the job usually, but it is much slower than
 # diffutils' cmp, and the test times out when there is a high load on the host machine.
-RDEPENDS:${PN}-ptest += "diffutils"
+RDEPENDS:${PN}-ptest += "coreutils diffutils xz"
