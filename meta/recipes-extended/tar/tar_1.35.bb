@@ -15,6 +15,8 @@ SRC_URI = "${GNU_MIRROR}/tar/tar-${PV}.tar.xz \
            file://CVE-2026-5704-dependent_p2.patch \
            file://CVE-2026-5704.patch \
            file://CVE-2026-5704-regression.patch \
+           file://CVE-2026-5704-regression_p2.patch \
+           file://CVE-2026-5704-regression_p3.patch \
            file://0001-Avoid-acl_-prefix-for-functions.patch \
            "
 
