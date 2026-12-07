@@ -4,7 +4,7 @@ CMS data and related objects more easy. It provides a highlevel interface to \
 the implemented protocols and presents the data in a consistent way. The \
 library does not rely on another cryptographic library but provides \
 hooks for easy integration with Libgcrypt. "
-HOMEPAGE = "http://www.gnupg.org/related_software/libksba/"
+HOMEPAGE = "https://www.gnupg.org/software/libksba/index.html"
 LICENSE = "GPL-3.0-or-later AND (GPL-2.0-or-later OR LGPL-3.0-or-later)"
 LICENSE:${PN} = "GPL-2.0-or-later OR LGPL-3.0-or-later"
 LICENSE:${PN}-doc = "GPL-3.0-or-later"
@@ -28,7 +28,7 @@ SRC_URI = "${GNUPG_MIRROR}/${BPN}/${BPN}-${PV}.tar.bz2 \
            file://run-ptest \
            "
 
-SRC_URI[sha256sum] = "c2f84393011827219ae117131dba8e7684c2bed0961eed11b0642c2acba440b5"
+SRC_URI[sha256sum] = "9afdd398b4a076735e1e7fd29c7f6e7670b6c382aee2d3a55aa937b283f43e5b"
 
 do_configure:prepend () {
 	# Else these could be used in preference to those in aclocal-copy
