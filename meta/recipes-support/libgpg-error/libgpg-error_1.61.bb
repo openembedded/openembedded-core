@@ -27,8 +27,6 @@ inherit autotools binconfig-disabled pkgconfig gettext multilib_header multilib_
 
 require recipes-support/gnupg/drop-unknown-suffix.inc
 
-RDEPENDS:${PN}-ptest:append = " make bash"
-
 MULTILIB_SCRIPTS = "${PN}-dev:${bindir}/gpgrt-config"
 
 CPPFLAGS += "-P"
@@ -39,13 +37,12 @@ do_install:append() {
 	oe_multilib_header gpg-error.h gpgrt.h
 }
 
-do_compile_ptest() {
-    oe_runmake -C tests buildtest-TESTS
-}
-
 do_install_ptest() {
-    install ${B}/tests/t-*[!\.o] ${D}${PTEST_PATH}
-    install ${B}/tests/Makefile ${D}${PTEST_PATH}
+    tests="$(makefile-getvar ${B}/tests/Makefile TESTS)"
+    for t in $tests; do
+        install ${B}/tests/$t ${D}${PTEST_PATH}
+    done
+    sed -i -e "s/@TESTS@/$tests/" ${D}${PTEST_PATH}/run-ptest
 }
 
 FILES:${PN}-dev += "${bindir}/gpg-error"
