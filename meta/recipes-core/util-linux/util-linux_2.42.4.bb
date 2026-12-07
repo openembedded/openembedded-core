@@ -387,8 +387,9 @@ ALTERNATIVE_LINK_NAME[wall.1] = "${mandir}/man1/wall.1"
 BBCLASSEXTEND = "native nativesdk"
 
 PTEST_BINDIR = "1"
+
 do_compile_ptest() {
-    oe_runmake buildtest-TESTS
+    oe_runmake $(makefile-getvar ${B}/Makefile check_PROGRAMS)
 }
 
 do_install_ptest() {
