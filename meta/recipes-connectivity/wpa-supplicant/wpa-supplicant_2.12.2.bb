@@ -15,7 +15,7 @@ SRC_URI = "http://w1.fi/releases/wpa_supplicant-${PV}.tar.gz \
            file://wpa_supplicant.conf-sane \
            file://99_wpa_supplicant \
            "
-SRC_URI[sha256sum] = "0685fa6cdc89e22e0c90d94f6ae90b12c8f52dbfc41178d61336950e3c8d23da"
+SRC_URI[sha256sum] = "69355cba5418b1beefbb0ab1dee8516ad863b19abab942b22535b6cd113012c5"
 
 S = "${UNPACKDIR}/wpa_supplicant-${PV}"
 
