@@ -1683,6 +1683,48 @@ class DevtoolUpdateTests(DevtoolBase):
         self.assertExists(local_file, 'File makedevs.c not created')
         self.assertExists(patchfile, 'File new_local not created')
 
+    def test_devtool_update_recipe_cml1_config_fragment(self):
+        """Check that a menuconfig fragment of a cml1 recipe is added to the layer"""
+        testrecipe = 'busybox'
+        recipefile = get_bb_var('FILE', testrecipe)
+        # Run "make menuconfig" replacement without a terminal: it disables CONFIG_YES
+        self.append_config('OE_TERMINAL = "custom"\n'
+                           'OE_TERMINAL_CUSTOMCMD = "{command}"\n'
+                           'KCONFIG_CONFIG_COMMAND:pn-%s = \'--version >/dev/null; '
+                           'sed -i "s/^CONFIG_YES=y/# CONFIG_YES is not set/" .config\'\n' % testrecipe)
+        self.track_for_cleanup(self.workspacedir)
+        self.add_command_to_tearDown('bitbake -c clean %s' % testrecipe)
+        self.add_command_to_tearDown('bitbake-layers remove-layer */workspace')
+        templayerdir = tempfile.mkdtemp(prefix='devtoolqa')
+        self.track_for_cleanup(templayerdir)
+        self._create_temp_layer(templayerdir, True, 'templayer')
+
+        srctree = os.path.join(self.workspacedir, 'sources', testrecipe)
+        runCmd('devtool modify %s' % testrecipe)
+
+        runCmd('echo "# devtool test" >> README', cwd=srctree)
+        runCmd('git commit -a -m "Add test comment"', cwd=srctree)
+
+        runCmd('devtool menuconfig %s' % testrecipe)
+        bitbake('%s -c diffconfig' % testrecipe)
+
+        runCmd('devtool update-recipe %s -a %s' % (testrecipe, templayerdir))
+        self._check_repo_status(os.path.dirname(recipefile), [])
+        splitpath = os.path.dirname(recipefile).split(os.sep)
+        appenddir = os.path.join(templayerdir, splitpath[-2], splitpath[-1])
+        # meta-poky also appends busybox, so _check_bbappend() can't be used
+        appends = glob.glob(os.path.join(appenddir, '%s_*.bbappend' % testrecipe))
+        self.assertEqual(len(appends), 1, 'bbappend not created in test layer')
+        bbappendfile = appends[0]
+        self.assertExists(os.path.join(appenddir, testrecipe, '0001-Add-test-comment.patch'),
+                          'Patch for the source change not created')
+        fragment = os.path.join(appenddir, testrecipe, 'fragment.cfg')
+        self.assertExists(fragment, 'fragment.cfg not created in the layer')
+        with open(fragment) as f:
+            self.assertEqual(f.read().strip(), '# CONFIG_YES is not set')
+        with open(bbappendfile) as f:
+            self.assertIn('file://fragment.cfg', f.read())
+
     def test_devtool_update_recipe_with_gitignore(self):
         # First, modify the recipe
         testrecipe = 'devtool-test-ignored'
