@@ -149,10 +149,6 @@ def _write_append(rc, srctreebase, srctree, same_dir, no_same_dir, revs, copied,
     af = os.path.join(appendpath, '%s.bbappend' % brf)
     with open(af, 'w') as f:
         f.write('FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"\n\n')
-        # Local files can be modified/tracked in separate subdir under srctree
-        # Mostly useful for packages with S != WORKDIR
-        f.write('FILESPATH:prepend := "%s:"\n' %
-                os.path.join(srctreebase, 'oe-local-files'))
         f.write('# srctreebase: %s\n' % srctreebase)
         f.write('inherit externalsrc\n')
         f.write(('# NOTE: We use pn- overrides here to avoid affecting'
@@ -279,7 +275,7 @@ def _extract_new_source(newpv, srctree, no_patch, srcrev, srcbranch, branch, kee
 
         # Delete all sources so we ensure no stray files are left over
         for item in os.listdir(srctree):
-            if item in ['.git', 'oe-local-files']:
+            if item == '.git':
                 continue
             itempath = os.path.join(srctree, item)
             if os.path.islink(itempath):

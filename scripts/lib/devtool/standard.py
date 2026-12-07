@@ -377,21 +377,6 @@ def _copy_file(src, dst, dry_run_outdir=None, base_outdir=None):
             bb.utils.mkdirhier(dst_d)
         shutil.copy(src, dst)
 
-def _git_ls_tree(repodir, treeish='HEAD', recursive=False):
-    """List contents of a git treeish"""
-    import bb.process
-    cmd = ['git', 'ls-tree', '-z', treeish]
-    if recursive:
-        cmd.append('-r')
-    out, _ = bb.process.run(cmd, cwd=repodir)
-    ret = {}
-    if out:
-        for line in out.split('\0'):
-            if line:
-                split = line.split(None, 4)
-                ret[split[3]] = split[0:3]
-    return ret
-
 def _git_modified(repodir):
     """List the difference between HEAD and the index"""
     import bb.process
@@ -403,23 +388,6 @@ def _git_modified(repodir):
             if line and not line.startswith('??'):
                 ret.append(line[3:])
     return ret
-
-
-def _git_exclude_path(srctree, path):
-    """Return pathspec (list of paths) that excludes certain path"""
-    # NOTE: "Filtering out" files/paths in this way is not entirely reliable -
-    # we don't catch files that are deleted, for example. A more reliable way
-    # to implement this would be to use "negative pathspecs" which were
-    # introduced in Git v1.9.0. Revisit this when/if the required Git version
-    # becomes greater than that.
-    path = os.path.normpath(path)
-    recurse = True if len(path.split(os.path.sep)) > 1 else False
-    git_files = list(_git_ls_tree(srctree, 'HEAD', recurse).keys())
-    if path in git_files:
-        git_files.remove(path)
-        return git_files
-    else:
-        return ['.']
 
 def _ls_tree(directory):
     """Recursive listing of files in a directory"""
@@ -934,10 +902,6 @@ def modify(args, config, basepath, workspace):
                 f.write('SRC_URI:append = " %s"\n\n' % ' '.join(src_uri_append))
 
             f.write('FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"\n')
-            # Local files can be modified/tracked in separate subdir under srctree
-            # Mostly useful for packages with S != WORKDIR
-            f.write('FILESPATH:prepend := "%s:"\n' %
-                    os.path.join(srctreebase, 'oe-local-files'))
             f.write('# srctreebase: %s\n' % srctreebase)
 
             f.write('\ninherit externalsrc\n')
@@ -1329,9 +1293,8 @@ def _export_patches(srctree, rd, start_revs, destdir, changed_revs=None):
                             oe.recipeutils.get_recipe_patches(rd))
     logger.debug('Existing patches: %s' % existing_patches)
 
-    # Generate patches from Git, exclude local files directory
-    patch_pathspec = _git_exclude_path(srctree, 'oe-local-files')
-    new_patches = GitApplyTree.extractPatches(srctree, start_revs, destdir, patch_pathspec)
+    # Generate patches from Git
+    new_patches = GitApplyTree.extractPatches(srctree, start_revs, destdir)
     for patch_path in new_patches:
         new_patch = os.path.basename(patch_path)
         dirpath = os.path.dirname(patch_path)
