@@ -79,6 +79,7 @@ SRC_URI = "${BASEURI} \
 	   file://0028-CVE-2026-115456.patch \
 	   file://0029-CVE-2026-114691.patch \
 	   file://0030-CVE-2026-115455.patch \
+	   file://0031-arm-Limit-NEON-vector-misalignment-handling-to-vecto.patch \
 "
 
 UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
