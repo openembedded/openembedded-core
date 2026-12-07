@@ -22,7 +22,6 @@ SRC_URI = "https://www.gnupg.org/ftp/gcrypt/gnutls/v${SHRT_VER}/gnutls-${PV}.tar
            file://arm_eabi.patch \
            file://0001-Creating-.hmac-file-should-be-excuted-in-target-envi.patch \
            file://run-ptest \
-           file://Add-ptest-support.patch \
            "
 
 SRC_URI[sha256sum] = "7e2d258071f5db9620aa7ff34259331d004f7beafa3eb18560cfaf60acfbf02a"
@@ -69,7 +68,14 @@ do_configure:prepend() {
 }
 
 do_compile_ptest() {
-    oe_runmake -C tests buildtest-TESTS
+    oe_runmake -C tests $(makefile-getvar ${B}/tests/Makefile check_PROGRAMS)
+}
+
+do_install_ptest() {
+    install -d ${D}${PTEST_PATH}/tests
+    for t in $(makefile-getvar ${B}/tests/Makefile check_PROGRAMS); do
+        install ${B}/tests/$t ${D}${PTEST_PATH}/tests
+    done
 }
 
 do_install:append:class-target() {
