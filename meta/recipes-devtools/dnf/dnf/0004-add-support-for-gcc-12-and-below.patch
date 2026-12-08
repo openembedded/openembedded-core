@@ -1,4 +1,4 @@
-From 2305a8fcd6aec81676c684cb06b9d4a676af3bd3 Mon Sep 17 00:00:00 2001
+From 0e0a2dfdfacf78615ab5c0707295be61c5b22c3c Mon Sep 17 00:00:00 2001
 From: Adam Duskett <adam.duskett@amarulasolutions.com>
 Date: Thu, 15 Oct 2026 11:58:24 +0200
 Subject: [PATCH] add support for gcc 12 and below
@@ -26,7 +26,7 @@ Signed-off-by: Adam Duskett <adam.duskett@amarulasolutions.com>
  5 files changed, 31 insertions(+), 1 deletion(-)
 
 diff --git a/libdnf5-cli/session.cpp b/libdnf5-cli/session.cpp
-index b2fa196..c5fc02f 100644
+index b2fa196c..c5fc02f7 100644
 --- a/libdnf5-cli/session.cpp
 +++ b/libdnf5-cli/session.cpp
 @@ -22,6 +22,7 @@
@@ -57,7 +57,7 @@ index b2fa196..c5fc02f 100644
                      throw libdnf5::cli::ArgumentParserError(
                          M_("Invalid date passed: \"{}\". Dates in \"YYYY-MM-DD\" format are expected"), value);
 diff --git a/libdnf5/CMakeLists.txt b/libdnf5/CMakeLists.txt
-index 359e39e..315a83b 100644
+index 359e39e5..315a83b2 100644
 --- a/libdnf5/CMakeLists.txt
 +++ b/libdnf5/CMakeLists.txt
 @@ -11,6 +11,9 @@ if (NOT WITH_MODULEMD)
@@ -84,7 +84,7 @@ index 359e39e..315a83b 100644
  target_link_libraries(libdnf5 PUBLIC stdc++)
  
 diff --git a/libdnf5/base/goal_elements.cpp b/libdnf5/base/goal_elements.cpp
-index e5d4a4b..757a6f2 100644
+index e5d4a4b2..757a6f2e 100644
 --- a/libdnf5/base/goal_elements.cpp
 +++ b/libdnf5/base/goal_elements.cpp
 @@ -17,7 +17,7 @@
@@ -97,7 +97,7 @@ index e5d4a4b..757a6f2 100644
  
  #include "libdnf5/common/exception.hpp"
 diff --git a/libdnf5/conf/config_main.cpp b/libdnf5/conf/config_main.cpp
-index a169af4..8f0c8fe 100644
+index 1ff8b5c9..90ae835f 100644
 --- a/libdnf5/conf/config_main.cpp
 +++ b/libdnf5/conf/config_main.cpp
 @@ -37,9 +37,17 @@
@@ -119,7 +119,7 @@ index a169af4..8f0c8fe 100644
  
  /// @brief Converts a friendly bandwidth option to bytes
 diff --git a/libdnf5/logger/memory_buffer_logger.cpp b/libdnf5/logger/memory_buffer_logger.cpp
-index 85bf707..89307e9 100644
+index 85bf707a..89307e99 100644
 --- a/libdnf5/logger/memory_buffer_logger.cpp
 +++ b/libdnf5/logger/memory_buffer_logger.cpp
 @@ -20,6 +20,7 @@
@@ -130,6 +130,3 @@ index 85bf707..89307e9 100644
  
  namespace libdnf5 {
  
--- 
-2.56.0
-

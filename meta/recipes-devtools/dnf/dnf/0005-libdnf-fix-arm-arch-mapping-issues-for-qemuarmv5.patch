@@ -1,4 +1,4 @@
-From 8580e30c9692548d7e3da88e03c08d985402fae2 Mon Sep 17 00:00:00 2001
+From ab7365e2903bebad4e7ae45a37a4f7bff7e23dde Mon Sep 17 00:00:00 2001
 From: Adam Duskett <adam.duskett@amarulasolutions.com>
 Date: Thu, 15 Oct 2026 11:58:49 +0200
 Subject: [PATCH] libdnf: fix arm arch mapping issues for qemuarmv5
@@ -12,18 +12,16 @@ it, we don't need it.
 
 Upstream-Status: Inappropriate [oe-core specific]
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-
-Rebased for 5.4.6.0
 Signed-off-by: Adam Duskett <adam.duskett@amarulasolutions.com>
 ---
- libdnf5/utils/system.cpp | 24 ------------------------
+ libdnf5/rpm/arch.cpp | 24 ------------------------
  1 file changed, 24 deletions(-)
 
-diff --git a/libdnf5/utils/system.cpp b/libdnf5/utils/system.cpp
-index ecdc57e..35d8801 100644
---- a/libdnf5/utils/system.cpp
-+++ b/libdnf5/utils/system.cpp
-@@ -52,30 +52,6 @@ std::string detect_arch() {
+diff --git a/libdnf5/rpm/arch.cpp b/libdnf5/rpm/arch.cpp
+index fb7dc82f..7482b426 100644
+--- a/libdnf5/rpm/arch.cpp
++++ b/libdnf5/rpm/arch.cpp
+@@ -50,30 +50,6 @@ std::string detect_arch() {
          throw RuntimeError(M_("Failed to execute uname()"));
      }
  
@@ -54,6 +52,3 @@ index ecdc57e..35d8801 100644
      return un.machine;
  }
  
--- 
-2.56.0
-

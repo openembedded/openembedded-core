@@ -31,15 +31,13 @@ DEPENDS = "\
     util-linux \
 "
 
-SRC_URI = "\
-    git://github.com/rpm-software-management/dnf5.git;protocol=https;branch=main;tag=${PV} \
-    file://0002-cmake-set-CMP0190-to-OLD.patch \
-    file://0003-Do-not-hardcode-system_cachedir.patch \
-    file://0004-add-support-for-gcc-12-and-below.patch \
-    file://0005-libdnf-fix-arm-arch-mapping-issues-for-qemuarmv5.patch \
-    file://0001-Do-not-hardcode-etc-bash-completion-directory.patch \
-"
-SRCREV = "01329a46d840894d9fac207f06ed5bc37e752612"
+SRC_URI = "git://github.com/rpm-software-management/dnf5.git;protocol=https;branch=main;tag=${PV} \
+           file://0002-cmake-set-CMP0190-to-OLD.patch \
+           file://0003-Do-not-hardcode-system_cachedir.patch \
+           file://0004-add-support-for-gcc-12-and-below.patch \
+           file://0005-libdnf-fix-arm-arch-mapping-issues-for-qemuarmv5.patch \
+           "
+SRCREV = "d196cc836b83eb86b3b344f035df042a9d1100cd"
 
 inherit bash-completion cmake gettext pkgconfig siteinfo systemd
 inherit_defer ${@bb.utils.contains('PACKAGECONFIG', 'python3', 'python3targetconfig', '', d)}

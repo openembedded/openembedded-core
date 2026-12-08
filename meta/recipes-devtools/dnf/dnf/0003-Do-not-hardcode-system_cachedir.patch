@@ -1,4 +1,4 @@
-From 921f6357dcba131d11366ac11249e1a9b2649cd8 Mon Sep 17 00:00:00 2001
+From 8d0f96885f1cc4b6bf5e46ce322a0becadb14a96 Mon Sep 17 00:00:00 2001
 From: Adam Duskett <adam.duskett@amarulasolutions.com>
 Date: Thu, 15 Oct 2026 11:55:10 +0200
 Subject: [PATCH] Do not hardcode system_cachedir
@@ -19,7 +19,7 @@ Signed-off-by: Adam Duskett <adam.duskett@amarulasolutions.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/libdnf5/conf/config_main.cpp b/libdnf5/conf/config_main.cpp
-index 2d808ec..a169af4 100644
+index dfdf7f6a..1ff8b5c9 100644
 --- a/libdnf5/conf/config_main.cpp
 +++ b/libdnf5/conf/config_main.cpp
 @@ -244,7 +244,7 @@ class ConfigMain::Impl {
@@ -31,6 +31,3 @@ index 2d808ec..a169af4 100644
      OptionBool fastestmirror{false};
      OptionStringAppendList excludeenvs{std::vector<std::string>{}};
      OptionStringAppendList excludegroups{std::vector<std::string>{}};
--- 
-2.56.0
-
