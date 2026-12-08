@@ -275,3 +275,52 @@ UKI_FILENAME = "uki-selftest-%s.efi"
         self.assertIn(uuid.UUID(device['hwids'][0]).bytes_le, hwids)
         self.assertIn(device['name'].encode() + b'\0', hwids)
         self.assertIn(device['compatible'].encode() + b'\0', hwids)
+
+    @skipIfNotArch(['x86_64', 'aarch64'])
+    def test_uki_without_initramfs_and_cmdline(self):
+        """The initramfs and the command line are optional"""
+        sections, _ = self.build_uki('minimal',
+                                     'INITRAMFS_IMAGE:pn-core-image-minimal = ""\n'
+                                     'UKI_CMDLINE = ""\n')
+        self.assertNotIn('.initrd', sections)
+        self.assertNotIn('.cmdline', sections)
+
+    @skipIfNotArch(['x86_64', 'aarch64'])
+    def test_uki_initramfs_fstypes(self):
+        """With several INITRAMFS_FSTYPES, the UKI holds the first one"""
+        fstypes = 'INITRAMFS_FSTYPES:pn-%s = "cpio.xz cpio.gz"\n'
+        sections, bb_vars = self.build_uki('initramfs-fstypes',
+                                           fstypes % 'core-image-minimal' +
+                                           fstypes % 'core-image-initramfs-boot')
+        initramfs = os.path.join(bb_vars['DEPLOY_DIR_IMAGE'],
+                                 'core-image-initramfs-boot-%s.cpio.xz' % bb_vars['MACHINE'])
+        self.assertEqual(sections['.initrd']['sha256'], self.sha256(initramfs))
+
+    @skipIfNotArch(['x86_64', 'aarch64'])
+    def test_uki_kernel_version(self):
+        """KERNEL_VERSION sets the kernel release of the UKI"""
+        sections, _ = self.build_uki('kernel-version',
+                                     'KERNEL_VERSION:pn-core-image-minimal = "0.0.0-uki-selftest"\n')
+        self.assertEqual(sections['.uname']['text'], '0.0.0-uki-selftest')
+
+    @skipIfNotArch(['x86_64', 'aarch64'])
+    def test_uki_ukify_config(self):
+        """UKI_CONFIG_FILE settings apply where uki.bbclass passes no such option, UKIFY_CMD can add options"""
+        dtb_a, dtb_b, _ = self.devicetree_fixtures()
+        fallback_dtb = self.fixture('fallback.dtb', 'fallback devicetree placeholder\n')
+        hwids_dir, _ = self.hwids_fixture()
+        config = self.fixture('uki.conf', '[UKI]\nCmdline=uki-selftest\nDeviceTree=%s\nHWIDs=%s\n'
+                              % (fallback_dtb, hwids_dir))
+        sections, _ = self.build_uki('ukify-config',
+                                     'UKI_CONFIG_FILE = "%s"\n' % config +
+                                     'UKI_CMDLINE = ""\n'
+                                     'UKI_DEVICETREE = "uki-selftest-a.dtb uki-selftest-b.dtb"\n'
+                                     'UKIFY_CMD = "ukify build --section=.oetest:uki-selftest"\n')
+        self.assertEqual(sections['.cmdline']['text'], 'uki-selftest')
+        # with several devicetrees, the one of the configuration is the fallback
+        self.assertEqual(sections['.dtb']['sha256'], self.sha256(fallback_dtb))
+        self.assertEqual([dtb['sha256'] for dtb in sections.get('.dtbauto', [])],
+                         [self.sha256(dtb_a), self.sha256(dtb_b)])
+        # HWIDs= does not apply: uki.bbclass always passes UKI_HWIDS, empty here
+        self.assertNotIn('.hwids', sections)
+        self.assertEqual(sections['.oetest']['sha256'], hashlib.sha256(b'uki-selftest').hexdigest())
