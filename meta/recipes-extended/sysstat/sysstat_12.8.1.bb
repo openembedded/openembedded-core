@@ -7,7 +7,6 @@ SECTION = "console/utils"
 SRC_URI = "git://github.com/sysstat/sysstat.git;protocol=https;branch=master;tag=v${PV} \
            file://99_sysstat \
            file://sysstat.service \
-           file://0001-configure.in-remove-check-for-chkconfig.patch \
           "
 
 LIC_FILES_CHKSUM = "file://COPYING;md5=a23a74b3f4caf9616230789d94217acb"
