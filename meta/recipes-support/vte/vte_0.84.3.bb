@@ -20,7 +20,7 @@ inherit gnomebase gi-docgen features_check upstream-version-is-even gobject-intr
 SRC_URI += "file://0001-Add-W_EXITCODE-macro-for-non-glibc-systems.patch \
 "
 
-SRC_URI[archive.sha256sum] = "aca1caa8478aebcdbb1d67897fb3511eb7601debae6810e16a15b6fa25f31ac8"
+SRC_URI[archive.sha256sum] = "eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980a660deb70f985d"
 
 ANY_OF_DISTRO_FEATURES = "${GTK3DISTROFEATURES}"
 
