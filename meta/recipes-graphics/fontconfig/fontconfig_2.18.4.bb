@@ -20,9 +20,7 @@ SECTION = "libs"
 
 DEPENDS = "expat freetype zlib gperf-native util-linux"
 
-SRC_URI = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/${PV}/fontconfig-${PV}.tar.xz \
-           file://revert-static-pkgconfig.patch \
-           "
+SRC_URI = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/${PV}/fontconfig-${PV}.tar.xz"
 SRC_URI[sha256sum] = "95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc43b81b2794bee3"
 
 UPSTREAM_CHECK_URI = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/tags"
