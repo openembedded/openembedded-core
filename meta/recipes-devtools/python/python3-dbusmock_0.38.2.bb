@@ -4,7 +4,7 @@ HOMEPAGE = "https://pypi.org/project/python-dbusmock/"
 LICENSE = "GPL-3.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=e6a600fd5e1d9cbde2d983680233ad02"
 
-SRC_URI[sha256sum] = "221b65e1c2e48de9fd11bf7e8c165adaf91648f49a11f390d086a498386f2984"
+SRC_URI[sha256sum] = "f98644bd0fab8cc542156fdc45b7f72f6c32cd59df2df6ef7c2ea5cf503b400e"
 
 PYPI_PACKAGE = "python-dbusmock"
 
