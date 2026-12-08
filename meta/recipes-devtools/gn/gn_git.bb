@@ -51,5 +51,3 @@ do_install() {
 BBCLASSEXTEND = "native"
 
 COMPATIBLE_HOST = "^(?!riscv32).*"
-
-CFLAGS:append:toolchain-gcc = " -Wno-error=maybe-uninitialized"
