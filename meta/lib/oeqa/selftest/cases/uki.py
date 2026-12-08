@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import subprocess
+import uuid
 
 from oeqa.selftest.case import OESelftestTestCase
 from oeqa.utils.commands import bitbake, runqemu, get_bb_var, get_bb_vars, runCmd
@@ -167,7 +168,7 @@ INITRAMFS_IMAGE:pn-core-image-minimal = "core-image-initramfs-boot"
 UKI_FILENAME = "uki-selftest-%s.efi"
 """ % name + config
 
-    def build_uki(self, name, config=""):
+    def build_uki(self, name, config="", inspect_args=()):
         """Build the UKI with config and return its sections and the image variables"""
         self.write_config(self.uki_config(name, config))
         bitbake('core-image-minimal -c uki')
@@ -178,7 +179,7 @@ UKI_FILENAME = "uki-selftest-%s.efi"
         bindir = bb_vars['STAGING_BINDIR_NATIVE']
         # ukify needs pefile, from the native python
         result = runCmd([os.path.join(bindir, 'nativepython3'), os.path.join(bindir, 'ukify'),
-                         'inspect', uki, '--all', '--json=short'],
+                         'inspect', uki, '--all', '--json=short', *inspect_args],
                         stderr=subprocess.PIPE)
         return json.loads(result.output), bb_vars
 
@@ -189,6 +190,30 @@ UKI_FILENAME = "uki-selftest-%s.efi"
         with open(path, 'w') as f:
             f.write(content)
         return path
+
+    def devicetree_fixtures(self):
+        """Write two devicetrees and an overlay in the deploy directory, where uki.bbclass looks for them"""
+        deploy_dir = get_bb_var('DEPLOY_DIR_IMAGE')
+        os.makedirs(deploy_dir, exist_ok=True)
+        paths = []
+        for name in ('uki-selftest-a.dtb', 'uki-selftest-b.dtb', 'uki-selftest-c.dtbo'):
+            path = os.path.join(deploy_dir, name)
+            with open(path, 'w') as f:
+                f.write('%s placeholder\n' % name)
+            self.track_for_cleanup(path)
+            paths.append(path)
+        return paths
+
+    def hwids_fixture(self):
+        """Write a directory for UKI_HWIDS and return it with the device it describes"""
+        device = {
+            'type': 'devicetree',
+            'name': 'UKI selftest board',
+            'compatible': 'oe,uki-selftest',
+            'hwids': ['5ef2d13c-6c84-4a91-9a8e-3a3c6e5d1f20'],
+        }
+        self.fixture('hwids/board.json', json.dumps(device))
+        return os.path.join(self.fixtures, 'hwids'), device
 
     @staticmethod
     def sha256(path):
@@ -217,3 +242,36 @@ UKI_FILENAME = "uki-selftest-%s.efi"
         os_release = self.fixture('os-release', content)
         sections, _ = self.build_uki('os-release', 'UKI_OS_RELEASE = "%s"\n' % os_release)
         self.assertEqual(sections['.osrel']['text'], content)
+
+    @skipIfNotArch(['x86_64', 'aarch64'])
+    def test_uki_devicetree(self):
+        """A single devicetree is embedded as .dtb and several as .dtbauto, overlays are left out"""
+        dtb_a, dtb_b, _ = self.devicetree_fixtures()
+
+        # devicetrees are looked up by their base name
+        sections, _ = self.build_uki('devicetree',
+                                     'UKI_DEVICETREE = "vendor/uki-selftest-a.dtb vendor/uki-selftest-c.dtbo"\n')
+        self.assertEqual(sections['.dtb']['sha256'], self.sha256(dtb_a))
+        self.assertNotIn('.dtbauto', sections)
+
+        # UKI_DEVICETREE defaults to KERNEL_DEVICETREE, which can list overlays
+        sections, _ = self.build_uki('devicetree-auto',
+                                     'KERNEL_DEVICETREE:pn-core-image-minimal = "vendor/uki-selftest-a.dtb '
+                                     'vendor/uki-selftest-b.dtb vendor/uki-selftest-c.dtbo"\n')
+        self.assertEqual([dtb['sha256'] for dtb in sections.get('.dtbauto', [])],
+                         [self.sha256(dtb_a), self.sha256(dtb_b)])
+        self.assertNotIn('.dtb', sections)
+
+    @skipIfNotArch(['x86_64', 'aarch64'])
+    def test_uki_hwids(self):
+        """UKI_HWIDS adds the hardware IDs of its directory to the UKI"""
+        hwids_dir, device = self.hwids_fixture()
+        dump = os.path.join(self.fixtures, 'hwids.bin')
+        sections, _ = self.build_uki('hwids', 'UKI_HWIDS = "%s"\n' % hwids_dir,
+                                     ['--section', '.hwids:binary@%s' % dump])
+        self.assertIn('.hwids', sections)
+        with open(dump, 'rb') as f:
+            hwids = f.read()
+        self.assertIn(uuid.UUID(device['hwids'][0]).bytes_le, hwids)
+        self.assertIn(device['name'].encode() + b'\0', hwids)
+        self.assertIn(device['compatible'].encode() + b'\0', hwids)
