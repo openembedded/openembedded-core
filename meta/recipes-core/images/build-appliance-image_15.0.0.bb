@@ -26,9 +26,9 @@ inherit core-image features_check
 
 REQUIRED_DISTRO_FEATURES += "xattr"
 
-SRCREV_bitbake ?= "634f8dede6b9d71b5a6691499fd05a8678b46eae"
-SRCREV_oe-core ?= "c8aed0d65443ee9129b5ef979380900d570a61b5"
-SRCREV_yocto ?= "01f504740bcfa42ff53f4b3341a0dcee275fa6bd"
+SRCREV_bitbake ?= "ee2e1cff02316d5b3a6af56cdf1c7ec15dff2d85"
+SRCREV_oe-core ?= "6964d42bb14e3a097d6071e4a6eae4ab7be88e75"
+SRCREV_yocto ?= "b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
 SRCREV_FORMAT = "bitbake_oe-core_yocto"
 
 SRC_URI = "git://git.openembedded.org/bitbake;name=bitbake;branch=master;destsuffix=bitbake;protocol=https \
