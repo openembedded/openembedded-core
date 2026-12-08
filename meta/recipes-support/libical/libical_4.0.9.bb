@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=6d9294493d031c817783b0400a126c89 \
 SECTION = "libs"
 
 SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/${BP}.tar.gz"
-SRC_URI[sha256sum] = "47c05bc96e41416578cf1803bb2ba3f8d292cb17d5ac2fca539dee922bae8a94"
+SRC_URI[sha256sum] = "7f3769bc420694630b81bd0a49a7031efabaca78d6b797afd276ab8f045b1e58"
 
 inherit cmake pkgconfig gobject-introspection vala github-releases
 
