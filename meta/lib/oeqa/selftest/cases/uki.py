@@ -324,3 +324,20 @@ UKI_FILENAME = "uki-selftest-%s.efi"
         # HWIDs= does not apply: uki.bbclass always passes UKI_HWIDS, empty here
         self.assertNotIn('.hwids', sections)
         self.assertEqual(sections['.oetest']['sha256'], hashlib.sha256(b'uki-selftest').hexdigest())
+
+    @skipIfNotArch(['x86_64', 'aarch64'])
+    def test_uki_missing_inputs(self):
+        """A missing input fails do_uki with an error that names it"""
+        cases = [
+            ('UKI_OS_RELEASE = "/nonexistent/os-release"', r'cannot find os-release /nonexistent/os-release'),
+            ('UKI_HWIDS = "/nonexistent/hwids"', r'cannot find UKI_HWIDS directory /nonexistent/hwids'),
+            ('UKI_DEVICETREE = "uki-selftest-missing.dtb"', r'cannot find \S+/uki-selftest-missing\.dtb'),
+            ('UKI_KERNEL_FILENAME = "uki-selftest-missing-kernel"', r'cannot find \S+/uki-selftest-missing-kernel'),
+            ('UKI_KERNEL_FILENAME = ""', r'UKI_KERNEL_FILENAME not set'),
+        ]
+        for config, error in cases:
+            with self.subTest(config=config):
+                self.write_config(self.uki_config('missing', config + '\n'))
+                result = bitbake('core-image-minimal -c uki', ignore_status=True)
+                self.assertNotEqual(result.status, 0, result.output)
+                self.assertRegex(result.output, error)
