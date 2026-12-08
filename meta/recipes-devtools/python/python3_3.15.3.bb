@@ -20,18 +20,13 @@ SRC_URI = "http://www.python.org/ftp/python/${PV}/Python-${PV}.tar.xz \
            file://0001-Avoid-shebang-overflow-on-python-config.py.patch \
            file://0001-Update-test_sysconfig-for-posix_user-purelib.patch \
            file://0001-prefer-valid-entrypoints.patch \
-           file://0001-3.15-gh-158097-Make-test_staggered_race_with_eager_t.patch \
-           file://0001-3.15-gh-160924-Don-t-run-the-build-Python-with-RUNSH.patch \
-           file://0001-gh-160881-Fix-test_is_python_process_non_python_subp.patch \
-           file://0001-3.15-gh-160704-Restore-C11-C17-static_assert-fallback.patch \
-           file://0001-3.15-gh-154643-Only-use-_Py_STDC_VERSION-when-defined.patch \
            file://no-compile-pyc.patch \
            "
 SRC_URI:append:class-native = " \
            file://0001-Lib-sysconfig.py-use-prefix-value-from-build-configu.patch \
            "
 
-SRC_URI[sha256sum] = "8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de"
+SRC_URI[sha256sum] = "56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8"
 
 # exclude pre-releases for both python 2.x and 3.x
 UPSTREAM_CHECK_REGEX = "[Pp]ython-(?P<pver>\d+(\.\d+)+).tar"
