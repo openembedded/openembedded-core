@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = "file://LICENSES/LGPL-2.1-or-later.txt;md5=4fbd65380cdd255951
 SECTION = "libs"
 
 SRC_URI = "git://github.com/sbabic/libubootenv;protocol=https;branch=master;tag=v${PV}"
-SRCREV = "1e3511ed77f794ee5decc0974d54c8e5af26f64c"
+SRCREV = "cee53dc417462b5ec20a328e55cd860aef70fd25"
 
 inherit cmake lib_package
 
