@@ -10,12 +10,11 @@ DEPENDS = "glib-2.0 glib-2.0-native lua pipewire \
     ${@bb.utils.contains("DISTRO_FEATURES", "gobject-introspection-data", "python3-native python3-lxml-native doxygen-native", "", d)} \
 "
 
-SRCREV = "4ab992fa2931ae2b17ef73508b1370030b7878c3"
-SRC_URI = " \
-    git://gitlab.freedesktop.org/pipewire/wireplumber.git;branch=master;protocol=https;tag=${PV} \
-    file://run-ptest \
-    file://90-OE-disable-session-dbus-dependent-features.lua \
-"
+SRCREV = "98b35b54a20b601b8861c1d780a9de008dadfbf0"
+SRC_URI = "git://gitlab.freedesktop.org/pipewire/wireplumber.git;branch=0.5;protocol=https;tag=${PV} \
+           file://run-ptest \
+           file://90-OE-disable-session-dbus-dependent-features.lua \
+           "
 
 
 inherit meson pkgconfig gobject-introspection systemd bash-completion ptest
