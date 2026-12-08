@@ -1,4 +1,4 @@
-From 1de775180219a57c85a0cdcc62fc6482ef8e581e Mon Sep 17 00:00:00 2001
+From 59bdbbf92ce68c4d6edd4e07375e7f4e03da7e13 Mon Sep 17 00:00:00 2001
 From: Khem Raj <raj.khem@gmail.com>
 Date: Thu, 23 Apr 2015 20:35:32 -0700
 Subject: [PATCH] fontconfig: Fix pkgconfig file generation to not have
