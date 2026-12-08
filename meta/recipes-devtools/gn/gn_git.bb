@@ -8,7 +8,7 @@ UPSTREAM_CHECK_COMMITS = "1"
 
 SRC_URI = "git://gn.googlesource.com/gn;protocol=https;branch=main \
 "
-SRCREV = "311003f8ea3500f8ce87c43ff61aec6f4066dac2"
+SRCREV = "7a47910abe409c182157155f733ce531710787b0"
 PV = "0+git"
 
 BB_GIT_SHALLOW = ""
