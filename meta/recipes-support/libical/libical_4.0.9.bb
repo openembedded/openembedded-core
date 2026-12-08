@@ -19,7 +19,7 @@ DEPENDS += "libical-native"
 
 PACKAGECONFIG ??= "icu glib \
                    ${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'introspection vala', '', d)}"
-PACKAGECONFIG[bdb] = ",-DCMAKE_DISABLE_FIND_PACKAGE_BDB=True,db"
+PACKAGECONFIG[bdb] = ",-DCMAKE_DISABLE_FIND_PACKAGE_BerkeleyDB=True,db"
 PACKAGECONFIG[glib] = "-DLIBICAL_GLIB=True,-DLIBICAL_GLIB=False,glib-2.0-native libxml2-native glib-2.0 libxml2"
 # ICU is used for RSCALE (RFC7529) support
 PACKAGECONFIG[icu] = ",-DCMAKE_DISABLE_FIND_PACKAGE_ICU=True,icu"
