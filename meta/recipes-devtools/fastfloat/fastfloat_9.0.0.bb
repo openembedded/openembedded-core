@@ -9,6 +9,6 @@ LIC_FILES_CHKSUM = " \
 
 SRC_URI = "git://github.com/fastfloat/fast_float.git;protocol=https;branch=main;tag=v${PV}"
 
-SRCREV = "517e6b8e008341fc4ebf80cc709d8b51610a888e"
+SRCREV = "7b546290044a3ad1f44ca7a36f42356048cc4f57"
 
 inherit cmake
