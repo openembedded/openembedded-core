@@ -12,7 +12,7 @@ SRC_URI = "git://github.com/sysstat/sysstat.git;protocol=https;branch=master;tag
 
 LIC_FILES_CHKSUM = "file://COPYING;md5=a23a74b3f4caf9616230789d94217acb"
 
-SRCREV = "ffabe8175aa9a7aa056380c66ed3648e50c1967d"
+SRCREV = "a0929c04249a015a924399e87a3fd06045d81846"
 
 DEPENDS += "base-passwd xz-native"
 
