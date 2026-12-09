@@ -87,7 +87,7 @@ EXTRA_OECMAKE = " \
                  -DPORT=GTK \
                  ${@'-DENABLE_INTROSPECTION=ON' if d.getBool('GI_DATA_ENABLED') else '-DENABLE_INTROSPECTION=OFF'} \
                  ${@'-DENABLE_DOCUMENTATION=ON' if d.getBool('GIDOCGEN_ENABLED') else '-DENABLE_DOCUMENTATION=OFF'} \
-                 ${@oe.utils.vartrue('DEBUG_BUILD', '-DWEBKIT_NO_INLINE_HINTS=ON', '-DWEBKIT_NO_INLINE_HINTS=OFF', d)} \
+                 ${@'-DWEBKIT_NO_INLINE_HINTS=ON' if d.getBool('DEBUG_BUILD') else '-DWEBKIT_NO_INLINE_HINTS=OFF'} \
                  -DENABLE_MINIBROWSER=ON \
                  -DUSE_GTK4=ON \
                  -DCMAKE_EXPORT_COMPILE_COMMANDS=OFF \

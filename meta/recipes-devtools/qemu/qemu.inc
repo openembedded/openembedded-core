@@ -70,7 +70,7 @@ COMPATIBLE_HOST:class-nativesdk = "(aarch64|x86_64|ppc64|ppc64le|riscv64|loongar
 
 # Per https://lists.nongnu.org/archive/html/qemu-devel/2020-09/msg03873.html
 # upstream states qemu doesn't work without optimization
-DEBUG_BUILD = "0"
+DEBUG_BUILD = False
 
 do_install:append() {
     # Prevent QA warnings about installed ${localstatedir}/run
