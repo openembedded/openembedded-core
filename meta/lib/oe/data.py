@@ -42,8 +42,12 @@ def typed_value(key, d):
     else:
         flags = {}
 
+    value = d.getVar(key)
+    if value is None:
+        value = ''
+
     try:
-        return oe.maketype.create(d.getVar(key) or '', var_type, **flags)
+        return oe.maketype.create(value, var_type, **flags)
     except (TypeError, ValueError) as exc:
         bb.msg.fatal("Data", "%s: %s" % (key, str(exc)))
 
@@ -67,7 +71,12 @@ def export2json(d, json_file, expand=True, searchString="",replaceString=""):
 
     for key in keys2export:
         try:
-            data2export[key] = d.getVar(key, expand).replace(searchString,replaceString)
+            value = d.getVar(key, expand)
+            if isinstance(value, bool):
+                # Booleans are written as JSON booleans (AI-generated, Claude Opus 5.5)
+                data2export[key] = value
+            else:
+                data2export[key] = value.replace(searchString,replaceString)
         except bb.data_smart.ExpansionError:
             data2export[key] = ''
         except AttributeError:
