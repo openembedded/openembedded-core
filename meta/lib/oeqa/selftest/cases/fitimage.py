@@ -761,20 +761,20 @@ class KernelFitImageBase(FitImageTestCase):
         # Find the right its file and the final fitImage and check if both files are available
         deploy_dir_image = bb_vars['DEPLOY_DIR_IMAGE']
         initramfs_image = bb_vars['INITRAMFS_IMAGE']
-        initramfs_image_bundle = bb_vars['INITRAMFS_IMAGE_BUNDLE']
+        initramfs_image_bundle = bb.utils.to_boolean(bb_vars['INITRAMFS_IMAGE_BUNDLE'])
         initramfs_image_name = bb_vars['INITRAMFS_IMAGE_NAME']
         kernel_fit_link_name = bb_vars['KERNEL_FIT_LINK_NAME']
-        if not initramfs_image and initramfs_image_bundle != "1":
+        if not initramfs_image and not initramfs_image_bundle:
             fitimage_its_name = "fitImage-its-%s" % kernel_fit_link_name
             fitimage_name = "fitImage"
-        elif initramfs_image and initramfs_image_bundle != "1":
+        elif initramfs_image and not initramfs_image_bundle:
             fitimage_its_name = "fitImage-its-%s-%s" % (initramfs_image_name, kernel_fit_link_name)
             fitimage_name = "fitImage-%s-%s" % (initramfs_image_name, kernel_fit_link_name)
-        elif initramfs_image and initramfs_image_bundle == "1":
+        elif initramfs_image and initramfs_image_bundle:
             fitimage_its_name = "fitImage-its-%s-%s" % (initramfs_image_name, kernel_fit_link_name)
             fitimage_name = "fitImage"  # or fitImage-${KERNEL_IMAGE_LINK_NAME}${KERNEL_IMAGE_BIN_EXT}
         else:
-            self.fail('Invalid configuration: INITRAMFS_IMAGE_BUNDLE = "1" and not INITRAMFS_IMAGE')
+            self.fail('Invalid configuration: INITRAMFS_IMAGE_BUNDLE = True and not INITRAMFS_IMAGE')
         kernel_deploysubdir = bb_vars['KERNEL_DEPLOYSUBDIR']
         if kernel_deploysubdir:
             fitimage_its_path = os.path.realpath(os.path.join(deploy_dir_image, kernel_deploysubdir, fitimage_its_name))
@@ -808,7 +808,7 @@ class KernelFitImageBase(FitImageTestCase):
         fit_sign_individual = bb.utils.to_boolean(bb_vars['FIT_SIGN_INDIVIDUAL'])
         fit_uboot_env = bb_vars['FIT_UBOOT_ENV']
         initramfs_image = bb_vars['INITRAMFS_IMAGE']
-        initramfs_image_bundle = bb_vars['INITRAMFS_IMAGE_BUNDLE']
+        initramfs_image_bundle = bb.utils.to_boolean(bb_vars['INITRAMFS_IMAGE_BUNDLE'])
         loadables = FitImageTestCase._get_loadables(bb_vars)
         uboot_sign_enable = bb.utils.to_boolean(bb_vars.get('FIT_KERNEL_SIGN_ENABLE'))
 
@@ -833,7 +833,7 @@ class KernelFitImageBase(FitImageTestCase):
         else:
             not_images.append('setup-1')
 
-        if initramfs_image and initramfs_image_bundle != "1":
+        if initramfs_image and not initramfs_image_bundle:
             images.append('ramdisk-1')
         else:
             not_images.append('ramdisk-1')
@@ -910,7 +910,7 @@ class KernelFitImageBase(FitImageTestCase):
 
     def _get_req_its_fields(self, bb_vars):
         initramfs_image = bb_vars['INITRAMFS_IMAGE']
-        initramfs_image_bundle = bb_vars['INITRAMFS_IMAGE_BUNDLE']
+        initramfs_image_bundle = bb.utils.to_boolean(bb_vars['INITRAMFS_IMAGE_BUNDLE'])
         uboot_rd_loadaddress = bb_vars.get('UBOOT_RD_LOADADDRESS')
         uboot_rd_entrypoint = bb_vars.get('UBOOT_RD_ENTRYPOINT')
 
@@ -925,7 +925,7 @@ class KernelFitImageBase(FitImageTestCase):
             'load = <' + str(bb_vars['UBOOT_LOADADDRESS']) + '>;',
             'entry = <' + str(bb_vars['UBOOT_ENTRYPOINT']) + '>;',
         ]
-        if initramfs_image and initramfs_image_bundle != "1":
+        if initramfs_image and not initramfs_image_bundle:
             its_field_check.append('type = "ramdisk";')
             if uboot_rd_loadaddress:
                 its_field_check.append("load = <%s>;" % uboot_rd_loadaddress)
@@ -950,11 +950,11 @@ class KernelFitImageBase(FitImageTestCase):
                 # Works only for tests were the symlink is with -alias suffix
                 its_field_check.append('fdt = "fdt-%s";' % dtb.replace('-alias', ''))
 
-            if initramfs_image and initramfs_image_bundle != "1":
+            if initramfs_image and not initramfs_image_bundle:
                 its_field_check.append('ramdisk = "ramdisk-1";')
         else:
             its_field_check.append('kernel = "kernel-1";')
-            if initramfs_image and initramfs_image_bundle != "1":
+            if initramfs_image and not initramfs_image_bundle:
                 its_field_check.append('ramdisk = "ramdisk-1";')
 
         return its_field_check
@@ -967,7 +967,7 @@ class KernelFitImageBase(FitImageTestCase):
         dtb_files, _ = FitImageTestCase._get_dtb_files(bb_vars)
         if dtb_files:
             sign_images += ', "fdt"'
-        if bb_vars['INITRAMFS_IMAGE'] and bb_vars['INITRAMFS_IMAGE_BUNDLE'] != "1":
+        if bb_vars['INITRAMFS_IMAGE'] and not bb.utils.to_boolean(bb_vars['INITRAMFS_IMAGE_BUNDLE']):
             sign_images += ', "ramdisk"'
         if bb_vars['FIT_UBOOT_ENV']:
             sign_images += ', "script"'
@@ -998,7 +998,7 @@ class KernelFitImageBase(FitImageTestCase):
         fit_sign_individual = bb.utils.to_boolean(bb_vars['FIT_SIGN_INDIVIDUAL'])
         fit_uboot_env = bb_vars['FIT_UBOOT_ENV']
         initramfs_image = bb_vars['INITRAMFS_IMAGE']
-        initramfs_image_bundle = bb_vars['INITRAMFS_IMAGE_BUNDLE']
+        initramfs_image_bundle = bb.utils.to_boolean(bb_vars['INITRAMFS_IMAGE_BUNDLE'])
         loadables = FitImageTestCase._get_loadables(bb_vars)
         uboot_sign_enable = bb.utils.to_boolean(bb_vars['FIT_KERNEL_SIGN_ENABLE'])
         uboot_sign_img_keyname = bb_vars['FIT_KERNEL_SIGN_IMG_KEYNAME']
@@ -1024,7 +1024,7 @@ class KernelFitImageBase(FitImageTestCase):
         if bb_vars.get('KERNEL_SETUP_BIN'):
             req_sections['setup-1'] = { "Type": "x86 setup.bin" }
         # Add the initramfs
-        if initramfs_image and initramfs_image_bundle != "1":
+        if initramfs_image and not initramfs_image_bundle:
             req_sections['ramdisk-1'] = {
                 "Type": "RAMDisk Image",
                 "Load Address": bb_vars['UBOOT_RD_LOADADDRESS'],
@@ -1054,7 +1054,7 @@ class KernelFitImageBase(FitImageTestCase):
                         "Kernel": "kernel-1",
                         "FDT": 'fdt-' + real_dtb,
                     }
-                if initramfs_image and initramfs_image_bundle != "1":
+                if initramfs_image and not initramfs_image_bundle:
                     req_sections[conf_name]['Init Ramdisk'] = "ramdisk-1"
                 if loadables:
                     req_sections[conf_name]['Loadables'] = ",".join(loadables)
@@ -1063,7 +1063,7 @@ class KernelFitImageBase(FitImageTestCase):
             req_sections[conf_name] = {
                 "Kernel": "kernel-1"
             }
-            if initramfs_image and initramfs_image_bundle != "1":
+            if initramfs_image and not initramfs_image_bundle:
                 req_sections[conf_name]['Init Ramdisk'] = "ramdisk-1"
             if loadables:
                 req_sections[conf_name]['Loadables'] = ",".join(loadables)
@@ -1436,7 +1436,7 @@ FIT_HASH_ALG = "sha256"
 
         machine = self._get_machine_or_skip()
         config = """
-INITRAMFS_IMAGE_BUNDLE = "1"
+INITRAMFS_IMAGE_BUNDLE = True
 INITRAMFS_IMAGE = "core-image-minimal-initramfs"
 INITRAMFS_SCRIPTS = ""
 UBOOT_SIGN_ENABLE = True
@@ -1592,7 +1592,7 @@ class FitImagePyTests(KernelFitImageBase):
         if bb_vars.get('KERNEL_SETUP_BIN'):
             root_node.fitimage_emit_section_setup("setup-1", bb_vars['KERNEL_SETUP_BIN'])
 
-        if bb_vars.get('INITRAMFS_IMAGE') and bb_vars.get("INITRAMFS_IMAGE_BUNDLE") != "1":
+        if bb_vars.get('INITRAMFS_IMAGE') and not bb.utils.to_boolean(bb_vars.get("INITRAMFS_IMAGE_BUNDLE")):
             root_node.fitimage_emit_section_ramdisk("ramdisk-1", "a-dir/a-initramfs-1",
                 "core-image-minimal-initramfs",
                 bb_vars.get("UBOOT_RD_LOADADDRESS"), bb_vars.get("UBOOT_RD_ENTRYPOINT"))

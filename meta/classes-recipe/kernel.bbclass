@@ -45,7 +45,7 @@ INHIBIT_DEFAULT_DEPS = "1"
 KERNEL_IMAGETYPE ?= "zImage"
 INITRAMFS_IMAGE ?= ""
 INITRAMFS_TASK ?= ""
-INITRAMFS_IMAGE_BUNDLE ?= ""
+INITRAMFS_IMAGE_BUNDLE ?= False
 INITRAMFS_DEPLOY_DIR_IMAGE ?= "${DEPLOY_DIR_IMAGE}"
 INITRAMFS_MULTICONFIG ?= ""
 
@@ -152,7 +152,7 @@ set -e
 """ % (type, type, type))
 
 
-    if d.getVar('INITRAMFS_IMAGE') and bb.utils.to_boolean(d.getVar('INITRAMFS_IMAGE_BUNDLE')):
+    if d.getVar('INITRAMFS_IMAGE') and d.getBool('INITRAMFS_IMAGE_BUNDLE'):
         if d.getVar('INITRAMFS_MULTICONFIG'):
             d.appendVarFlag('do_bundle_initramfs', 'mcdepends', ' mc:${BB_CURRENT_MC}:${INITRAMFS_MULTICONFIG}:${INITRAMFS_IMAGE}:do_image_complete')
         else:
@@ -471,7 +471,7 @@ kernel_do_install() {
 	# bundle_initramfs runs after do_install before do_deploy. do_deploy does what's needed therefore.
 	#
 	for imageType in ${KERNEL_IMAGETYPES} ; do
-		if [ "${INITRAMFS_IMAGE_BUNDLE}" != "1" ] ; then
+		if [ "${@d.getBool('INITRAMFS_IMAGE_BUNDLE')}" != "True" ] ; then
 			install -m 0644 ${KERNEL_OUTPUT_DIR}/$imageType ${D}/${KERNEL_IMAGEDEST}/$imageType-${KERNEL_VERSION}
 		fi
 	done
@@ -824,7 +824,7 @@ kernel_do_deploy() {
 		fi
 	fi
 
-	if [ ! -z "${INITRAMFS_IMAGE}" -a x"${INITRAMFS_IMAGE_BUNDLE}" = x1 ]; then
+	if [ ! -z "${INITRAMFS_IMAGE}" -a "${@d.getBool('INITRAMFS_IMAGE_BUNDLE')}" = "True" ]; then
 		for imageType in ${KERNEL_IMAGETYPES} ; do
 			initramfsBaseName=$imageType-${INITRAMFS_NAME}
 			install -m 0644 ${KERNEL_OUTPUT_DIR}/$imageType.initramfs $deployDir/$initramfsBaseName${KERNEL_IMAGE_BIN_EXT}
