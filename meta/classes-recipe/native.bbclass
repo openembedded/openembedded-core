@@ -117,7 +117,7 @@ PATH:prepend = "${COREBASE}/scripts/native-intercept:"
 # reused if we manipulate the paths.
 SSTATE_SCAN_CMD ?= "${SSTATE_SCAN_CMD_NATIVE}"
 
-INHIBIT_SYSROOT_STRIP ??= ""
+INHIBIT_SYSROOT_STRIP ??= False
 
 python native_virtclass_handler () {
     import re
