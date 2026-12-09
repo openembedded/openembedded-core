@@ -48,7 +48,7 @@ QB_DEFAULT_KERNEL = "none"
 UKI_CMDLINE = "rootwait root=LABEL=root console=${KERNEL_CONSOLE}"
 
 # disable kvm, breaks boot
-QEMU_USE_KVM = ""
+QEMU_USE_KVM = False
 
 IMAGE_CLASSES:remove = 'testimage'
 """ % (image))
@@ -110,7 +110,7 @@ UKI_CMDLINE = "rootwait root=LABEL=root console=${KERNEL_CONSOLE}"
 UKI_DEVICETREE = ""
 
 # disable kvm, breaks boot
-QEMU_USE_KVM = ""
+QEMU_USE_KVM = False
 
 IMAGE_CLASSES:remove = 'testimage'
 """

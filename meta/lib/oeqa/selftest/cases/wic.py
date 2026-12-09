@@ -1681,7 +1681,7 @@ QB_DEFAULT_BIOS = "u-boot.bin"
 QB_DRIVE_TYPE = "/dev/vd"
 
 # disable kvm, breaks boot
-QEMU_USE_KVM = ""
+QEMU_USE_KVM = False
 
 IMAGE_CLASSES:remove = 'testimage'
 """
