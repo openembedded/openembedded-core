@@ -979,7 +979,7 @@ class RecipeModified:
         self.cc = recipe_d.getVar('CC')
         self.cxx = recipe_d.getVar('CXX')
         self.d = recipe_d.getVar('D')
-        self.debug_build = recipe_d.getVar('DEBUG_BUILD')
+        self.debug_build = recipe_d.getBool('DEBUG_BUILD')
         self.fakerootcmd = recipe_d.getVar('FAKEROOTCMD')
         self.fakerootenv = recipe_d.getVar('FAKEROOTENV')
         self.libdir = recipe_d.getVar('libdir')
@@ -1970,10 +1970,10 @@ def ide_setup(args, config, basepath, workspace):
                 ide.setup_modified_recipe(
                     args, recipe_image, recipe_modified)
 
-            if recipe_modified.wants_debug_build and recipe_modified.debug_build != '1':
+            if recipe_modified.wants_debug_build and not recipe_modified.debug_build:
                 logger.warn(
                     'Recipe %s is compiled with release build configuration. '
-                    'You might want to add DEBUG_BUILD = "1" to %s. '
+                    'You might want to add DEBUG_BUILD = True to %s. '
                     'Note that devtool modify --debug-build can do this automatically.',
                     recipe_modified.name, recipe_modified.bbappend)
 

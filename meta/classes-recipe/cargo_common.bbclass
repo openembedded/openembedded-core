@@ -30,7 +30,7 @@ RUSTFLAGS ??= ""
 # The cargo profile to use. Defaults to release or dev based on DEBUG_BUILD, but
 # can be set to any valid profile.
 # https://doc.rust-lang.org/cargo/reference/profiles.html
-CARGO_PROFILE ?= "${@oe.utils.vartrue('DEBUG_BUILD', 'dev', 'release', d)}"
+CARGO_PROFILE ?= "${@'dev' if d.getBool('DEBUG_BUILD') else 'release'}"
 
 # --frozen flag will prevent network access (which is required since only
 # the do_fetch step is authorized to access network)
