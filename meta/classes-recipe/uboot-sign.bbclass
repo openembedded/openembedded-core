@@ -12,7 +12,7 @@
 #
 #   UBOOT_SIGN_KEYDIR = "/keys/directory"
 #   UBOOT_SIGN_KEYNAME = "dev" # key name in keydir (eg. "dev.crt")
-#   UBOOT_SIGN_ENABLE = "1"
+#   UBOOT_SIGN_ENABLE = True
 #
 # As verified boot depends on fitImage generation, following is also required:
 #
@@ -178,7 +178,7 @@ DEPENDS:append = " ${@'kernel-signing-keys-native' if d.getVar('FIT_GENERATE_KEY
 
 python() {
     # We need u-boot-tools-native if we're creating a U-Boot fitImage
-    sign = d.getVar('UBOOT_SIGN_ENABLE') == '1'
+    sign = d.getBool('UBOOT_SIGN_ENABLE')
     if d.getVar('UBOOT_FITIMAGE_ENABLE') == '1' or sign:
         d.appendVar('DEPENDS', " u-boot-tools-native dtc-native")
 }
@@ -195,13 +195,13 @@ concat_dtb() {
 		# where the resulting signed fitImage contains both signed
 		# images and signed configurations. This is redundant. In
 		# order to prevent mix-and-match attack, it is sufficient
-		# to sign configurations. The FIT_SIGN_INDIVIDUAL = "1"
+		# to sign configurations. The FIT_SIGN_INDIVIDUAL = True
 		# support is kept to avoid breakage of existing layers, but
-		# it is highly recommended to avoid FIT_SIGN_INDIVIDUAL = "1",
-		# i.e. set FIT_SIGN_INDIVIDUAL = "0" .
+		# it is highly recommended to avoid FIT_SIGN_INDIVIDUAL = True,
+		# i.e. set FIT_SIGN_INDIVIDUAL = False .
 		# Add the public keys of the kernel FIT signing keys to the
 		# U-Boot DTB. Only the certificates (<keyname>.crt) are needed.
-		if [ "${FIT_SIGN_INDIVIDUAL}" = "1" ] ; then
+		if [ "${@d.getBool('FIT_SIGN_INDIVIDUAL')}" = "True" ] ; then
 			${UBOOT_FDT_ADD_PUBKEY} \
 				-a "${FIT_HASH_ALG},${FIT_SIGN_ALG}" \
 				-k "${UBOOT_SIGN_KEYDIR}" \
@@ -728,7 +728,7 @@ uboot_assemble_fitimage_helper() {
 	type="$1"
 	binary="$2"
 
-	if [ "${UBOOT_SIGN_ENABLE}" = "1" ] && [ -n "${UBOOT_DTB_BINARY}" ] ; then
+	if [ "${@d.getBool('UBOOT_SIGN_ENABLE')}" = "True" ] && [ -n "${UBOOT_DTB_BINARY}" ] ; then
 		concat_dtb "$type" "$binary"
 	fi
 
@@ -772,7 +772,7 @@ addtask uboot_assemble_fitimage before do_install do_deploy after do_compile
 deploy_helper() {
 	type="$1"
 
-	if [ "${UBOOT_SIGN_ENABLE}" = "1" ] && [ -n "${UBOOT_DTB_SIGNED}" ] ; then
+	if [ "${@d.getBool('UBOOT_SIGN_ENABLE')}" = "True" ] && [ -n "${UBOOT_DTB_SIGNED}" ] ; then
 		deploy_dtb $type
 	fi
 
@@ -820,7 +820,7 @@ do_deploy:prepend() {
 		deploy_helper ""
 	fi
 
-	if [ "${UBOOT_SIGN_ENABLE}" = "1" ] && [ -n "${UBOOT_DTB_BINARY}" ] ; then
+	if [ "${@d.getBool('UBOOT_SIGN_ENABLE')}" = "True" ] && [ -n "${UBOOT_DTB_BINARY}" ] ; then
 		ln -sf ${UBOOT_DTB_IMAGE} ${DEPLOYDIR}/${UBOOT_DTB_BINARY}
 		ln -sf ${UBOOT_DTB_IMAGE} ${DEPLOYDIR}/${UBOOT_DTB_SYMLINK}
 		ln -sf ${UBOOT_NODTB_IMAGE} ${DEPLOYDIR}/${UBOOT_NODTB_SYMLINK}

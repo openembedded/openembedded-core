@@ -10,6 +10,7 @@ import shlex
 import logging
 import pprint
 
+import bb.utils
 import oe.fitimage
 
 from bb import BBHandledException
@@ -268,7 +269,7 @@ class FitImageTestCase(OESelftestTestCase):
 
         uboot_sign_keydir = bb_vars['UBOOT_SIGN_KEYDIR']
         sign_keys = [bb_vars['UBOOT_SIGN_KEYNAME']]
-        if bb_vars['FIT_SIGN_INDIVIDUAL'] == "1":
+        if bb.utils.to_boolean(bb_vars['FIT_SIGN_INDIVIDUAL']):
             sign_keys.append(bb_vars['UBOOT_SIGN_IMG_KEYNAME'])
         for sign_key in sign_keys:
             sing_key_path = os.path.join(uboot_sign_keydir, sign_key)
@@ -804,12 +805,12 @@ class KernelFitImageBase(FitImageTestCase):
             ]
         """
         dtb_files, dtb_symlinks = FitImageTestCase._get_dtb_files(bb_vars)
-        fit_sign_individual = bb_vars['FIT_SIGN_INDIVIDUAL']
+        fit_sign_individual = bb.utils.to_boolean(bb_vars['FIT_SIGN_INDIVIDUAL'])
         fit_uboot_env = bb_vars['FIT_UBOOT_ENV']
         initramfs_image = bb_vars['INITRAMFS_IMAGE']
         initramfs_image_bundle = bb_vars['INITRAMFS_IMAGE_BUNDLE']
         loadables = FitImageTestCase._get_loadables(bb_vars)
-        uboot_sign_enable = bb_vars.get('FIT_KERNEL_SIGN_ENABLE')
+        uboot_sign_enable = bb.utils.to_boolean(bb_vars.get('FIT_KERNEL_SIGN_ENABLE'))
 
         # image nodes
         images = ['kernel-1']
@@ -893,10 +894,10 @@ class KernelFitImageBase(FitImageTestCase):
         req_its_paths = []
         for image in images:
             req_its_paths.append(['/', 'images', image, 'hash-1'])
-            if uboot_sign_enable == "1" and fit_sign_individual == "1":
+            if uboot_sign_enable and fit_sign_individual:
                 req_its_paths.append(['/', 'images', image, 'signature-1'])
         for configuration in configurations:
-            if uboot_sign_enable == "1":
+            if uboot_sign_enable:
                 req_its_paths.append(['/', 'configurations', configuration, 'signature-1'])
             else:
                 req_its_paths.append(['/', 'configurations', configuration, 'hash-1'])
@@ -960,7 +961,7 @@ class KernelFitImageBase(FitImageTestCase):
 
     def _get_req_sigvalues_config(self, bb_vars):
         """Generate a dictionary of expected configuration signature nodes"""
-        if bb_vars.get('FIT_KERNEL_SIGN_ENABLE') != "1":
+        if not bb.utils.to_boolean(bb_vars.get('FIT_KERNEL_SIGN_ENABLE')):
             return {}
         sign_images = '"kernel"'
         dtb_files, _ = FitImageTestCase._get_dtb_files(bb_vars)
@@ -981,7 +982,7 @@ class KernelFitImageBase(FitImageTestCase):
 
     def _get_req_sigvalues_image(self, bb_vars):
         """Generate a dictionary of expected image signature nodes"""
-        if bb_vars['FIT_SIGN_INDIVIDUAL'] != "1":
+        if not bb.utils.to_boolean(bb_vars['FIT_SIGN_INDIVIDUAL']):
             return {}
         req_sigvalues_image = {
             'algo': '"%s,%s"' % (bb_vars['FIT_HASH_ALG'], bb_vars['FIT_SIGN_ALG']),
@@ -994,12 +995,12 @@ class KernelFitImageBase(FitImageTestCase):
         dtb_files, dtb_symlinks = FitImageTestCase._get_dtb_files(bb_vars)
         fit_hash_alg = bb_vars['FIT_HASH_ALG']
         fit_sign_alg = bb_vars['FIT_SIGN_ALG']
-        fit_sign_individual = bb_vars['FIT_SIGN_INDIVIDUAL']
+        fit_sign_individual = bb.utils.to_boolean(bb_vars['FIT_SIGN_INDIVIDUAL'])
         fit_uboot_env = bb_vars['FIT_UBOOT_ENV']
         initramfs_image = bb_vars['INITRAMFS_IMAGE']
         initramfs_image_bundle = bb_vars['INITRAMFS_IMAGE_BUNDLE']
         loadables = FitImageTestCase._get_loadables(bb_vars)
-        uboot_sign_enable = bb_vars['FIT_KERNEL_SIGN_ENABLE']
+        uboot_sign_enable = bb.utils.to_boolean(bb_vars['FIT_KERNEL_SIGN_ENABLE'])
         uboot_sign_img_keyname = bb_vars['FIT_KERNEL_SIGN_IMG_KEYNAME']
         uboot_sign_keyname = bb_vars['FIT_KERNEL_SIGN_KEYNAME']
         num_signatures = 0
@@ -1068,12 +1069,12 @@ class KernelFitImageBase(FitImageTestCase):
                 req_sections[conf_name]['Loadables'] = ",".join(loadables)
 
         # Add signing related properties if needed
-        if uboot_sign_enable == "1":
+        if uboot_sign_enable:
             for section in req_sections:
                 if section.startswith(bb_vars['FIT_CONF_PREFIX']):
                     req_sections[section]['Sign algo'] = "%s,%s:%s" % (fit_hash_alg, fit_sign_alg, uboot_sign_keyname)
                     num_signatures += 1
-                elif fit_sign_individual == "1":
+                elif fit_sign_individual:
                     req_sections[section]['Hash algo'] = fit_hash_alg
                     req_sections[section]['Sign algo'] = "%s,%s:%s" % (fit_hash_alg, fit_sign_alg, uboot_sign_img_keyname)
                     num_signatures += 1
@@ -1083,7 +1084,7 @@ class KernelFitImageBase(FitImageTestCase):
 
     def _check_signing(self, bb_vars, sections, req_sections, num_signatures, uboot_tools_bindir, fitimage_path):
         """Verify the signature nodes in the FIT image"""
-        if bb_vars['FIT_KERNEL_SIGN_ENABLE'] == "1":
+        if bb.utils.to_boolean(bb_vars['FIT_KERNEL_SIGN_ENABLE']):
             self.logger.debug("Verifying signatures in the FIT image")
         else:
             self.logger.debug("FIT image is not signed. Signature verification is not needed.")
@@ -1095,7 +1096,7 @@ class KernelFitImageBase(FitImageTestCase):
         uboot_sign_img_keyname = bb_vars['FIT_KERNEL_SIGN_IMG_KEYNAME']
         deploy_dir_image = bb_vars['DEPLOY_DIR_IMAGE']
         kernel_deploysubdir = bb_vars['KERNEL_DEPLOYSUBDIR']
-        fit_sign_individual = bb_vars['FIT_SIGN_INDIVIDUAL']
+        fit_sign_individual = bb.utils.to_boolean(bb_vars['FIT_SIGN_INDIVIDUAL'])
         fit_hash_alg_len = FitImageTestCase.MKIMAGE_HASH_LENGTHS[fit_hash_alg]
         fit_sign_alg_len = FitImageTestCase.MKIMAGE_SIGNATURE_LENGTHS[fit_sign_alg]
         dtb_files, dtb_symlinks = FitImageTestCase._get_dtb_files(bb_vars)
@@ -1108,7 +1109,7 @@ class KernelFitImageBase(FitImageTestCase):
         uboot_dtb_image = bb_vars.get('UBOOT_DTB_IMAGE')
         uboot_dtb_path_default = os.path.join(deploy_dir_image, uboot_dtb_image) if uboot_dtb_image else None
         for section, values in sections.items():
-            # Configuration nodes are always signed with UBOOT_SIGN_KEYNAME (if UBOOT_SIGN_ENABLE = "1")
+            # Configuration nodes are always signed with UBOOT_SIGN_KEYNAME (if UBOOT_SIGN_ENABLE = True)
             if section.startswith(bb_vars['FIT_CONF_PREFIX']):
                 sign_algo = values.get('Sign algo', None)
                 req_sign_algo = "%s,%s:%s" % (fit_hash_alg, fit_sign_alg, uboot_sign_keyname)
@@ -1147,8 +1148,8 @@ class KernelFitImageBase(FitImageTestCase):
                 self.assertEqual(hash_algo, fit_hash_alg)
                 hash_value = values.get('Hash value', None)
                 self.assertEqual(len(hash_value), fit_hash_alg_len, 'Hash value for section %s not expected length' % section)
-                # Optionally, if FIT_SIGN_INDIVIDUAL = 1 also the image nodes have a signature (which is redundant but possible)
-                if fit_sign_individual == "1":
+                # Optionally, if FIT_SIGN_INDIVIDUAL = True also the image nodes have a signature (which is redundant but possible)
+                if fit_sign_individual:
                     sign_algo = values.get('Sign algo', None)
                     req_sign_algo = "%s,%s:%s" % (fit_hash_alg, fit_sign_alg, uboot_sign_img_keyname)
                     self.assertEqual(sign_algo, req_sign_algo, 'Signature algorithm for %s not expected value' % section)
@@ -1297,7 +1298,7 @@ PREFERRED_PROVIDER_virtual/dtb = "test-dtbs-as-ext"
         # Generate a configuration section which gets included into the local.conf file
         config = """
 # Enable creation of fitImage
-UBOOT_SIGN_ENABLE = "1"
+UBOOT_SIGN_ENABLE = True
 UBOOT_SIGN_KEYDIR = "${TOPDIR}/signing-keys"
 UBOOT_SIGN_KEYNAME = "dev"
 UBOOT_MKIMAGE_SIGN_ARGS = "-c 'a smart comment'"
@@ -1346,12 +1347,12 @@ UBOOT_MKIMAGE_SIGN_ARGS = "-c 'a smart comment'"
         # Generate a configuration section which gets included into the local.conf file
         config = """
 # Enable creation of fitImage
-UBOOT_SIGN_ENABLE = "1"
+UBOOT_SIGN_ENABLE = True
 FIT_GENERATE_KEYS = "1"
 UBOOT_SIGN_KEYDIR = "${TOPDIR}/signing-keys"
 UBOOT_SIGN_IMG_KEYNAME = "img-oe-selftest"
 UBOOT_SIGN_KEYNAME = "cfg-oe-selftest"
-FIT_SIGN_INDIVIDUAL = "1"
+FIT_SIGN_INDIVIDUAL = True
 UBOOT_MKIMAGE_SIGN_ARGS = "-c 'a smart comment'"
 """
         config = FitImageTestCase._config_add_machine_settings(config, machine, keys=["KERNEL_DEVICETREE"])
@@ -1385,7 +1386,7 @@ UBOOT_MKIMAGE_SIGN_ARGS = "-c 'a smart comment'"
         config = """
 INITRAMFS_IMAGE = "core-image-minimal-initramfs"
 INITRAMFS_SCRIPTS = ""
-UBOOT_SIGN_ENABLE = "1"
+UBOOT_SIGN_ENABLE = True
 UBOOT_SIGN_KEYNAME = "qemuarmkey"
 UBOOT_SIGN_KEYDIR ?= "${DEPLOY_DIR_IMAGE}"
 UBOOT_ENTRYPOINT  = "0x80000000"
@@ -1438,7 +1439,7 @@ FIT_HASH_ALG = "sha256"
 INITRAMFS_IMAGE_BUNDLE = "1"
 INITRAMFS_IMAGE = "core-image-minimal-initramfs"
 INITRAMFS_SCRIPTS = ""
-UBOOT_SIGN_ENABLE = "1"
+UBOOT_SIGN_ENABLE = True
 UBOOT_SIGN_KEYNAME = "qemuarmkey"
 UBOOT_SIGN_KEYDIR ?= "${DEPLOY_DIR_IMAGE}"
 UBOOT_ENTRYPOINT  = "0x80000000"
@@ -2070,7 +2071,7 @@ class UBootFitImageTests(FitImageTestCase):
         spl_sign_keyname = bb_vars['SPL_SIGN_KEYNAME']
         fit_sign_alg_len = FitImageTestCase.MKIMAGE_SIGNATURE_LENGTHS[uboot_fit_sign_alg]
         for section, values in sections.items():
-            # Configuration nodes are always signed with UBOOT_SIGN_KEYNAME (if UBOOT_SIGN_ENABLE = "1")
+            # Configuration nodes are always signed with UBOOT_SIGN_KEYNAME (if UBOOT_SIGN_ENABLE = True)
             if 'Sign algo' not in req_sections[section]:
                continue
             sign_algo = values.get('Sign algo', None)
@@ -2135,7 +2136,7 @@ class UBootFitImageTests(FitImageTestCase):
         # Check if 1 or 2 signature sections are in the DTB.
         uboot_dtb_path = os.path.join(bb_vars['DEPLOY_DIR_IMAGE'], bb_vars['UBOOT_DTB_IMAGE'])
         algo = "%s,%s" % (bb_vars['FIT_HASH_ALG'], bb_vars['FIT_SIGN_ALG'])
-        if bb_vars['FIT_SIGN_INDIVIDUAL'] == "1":
+        if bb.utils.to_boolean(bb_vars['FIT_SIGN_INDIVIDUAL']):
             uboot_sign_img_keyname = bb_vars['UBOOT_SIGN_IMG_KEYNAME']
             key_dtb_path = "/signature/key-" + uboot_sign_img_keyname
             self._verify_dtb_property(dtc_bindir, uboot_dtb_path, key_dtb_path, "required", "image")
@@ -2517,7 +2518,7 @@ SPL_MKIMAGE_SIGN_ARGS = "-c 'a smart cascaded U-Boot comment'"
 UBOOT_EXTLINUX = "0"
 UBOOT_FIT_GENERATE_KEYS = "1"
 UBOOT_FIT_HASH_ALG = "sha256"
-UBOOT_SIGN_ENABLE = "1"
+UBOOT_SIGN_ENABLE = True
 UBOOT_SIGN_KEYDIR = "${TOPDIR}/signing-keys"
 UBOOT_SIGN_KEYNAME = "cfg-oe-selftest"
 """
@@ -2619,7 +2620,7 @@ UBOOT_FIT_HASH_ALG = "sha256"
         Summary:     Check if the device-tree from U-Boot has two public keys
                      for verifying the kernel FIT image created by the
                      kernel-fit-image.bbclass included.
-                     This test sets: FIT_SIGN_INDIVIDUAL = "1"
+                     This test sets: FIT_SIGN_INDIVIDUAL = True
         Expected:    There must be two signature nodes. One is required for
                      the individual image nodes, the other is required for the
                      verification of the configuration section.
@@ -2627,12 +2628,12 @@ UBOOT_FIT_HASH_ALG = "sha256"
         machine = self._get_machine_or_skip()
         config = """
 # Enable creation of fitImage
-UBOOT_SIGN_ENABLE = "1"
+UBOOT_SIGN_ENABLE = True
 UBOOT_SIGN_KEYDIR = "${TOPDIR}/signing-keys"
 UBOOT_SIGN_KEYNAME = "the-kernel-config-key"
 UBOOT_SIGN_IMG_KEYNAME = "the-kernel-image-key"
 UBOOT_MKIMAGE_DTCOPTS = "-I dts -O dtb -p 2000"
-FIT_SIGN_INDIVIDUAL = "1"
+FIT_SIGN_INDIVIDUAL = True
 """
         config = FitImageTestCase._config_add_machine_settings(config, machine, keys=["UBOOT_MACHINE", "UBOOT_DTB_BINARY", "UBOOT_ARCH"])
         self.write_config(config)
@@ -2657,7 +2658,7 @@ FIT_SIGN_INDIVIDUAL = "1"
         """
         machine = self._get_machine_or_skip()
         config = """
-UBOOT_SIGN_ENABLE = "1"
+UBOOT_SIGN_ENABLE = True
 UBOOT_SIGN_KEYDIR = "${TOPDIR}/signing-keys-crt-only"
 """
         config = FitImageTestCase._config_add_machine_settings(config, machine, keys=["UBOOT_MACHINE", "UBOOT_DTB_BINARY", "UBOOT_ARCH"])
