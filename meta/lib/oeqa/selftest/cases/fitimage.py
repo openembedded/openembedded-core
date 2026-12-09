@@ -25,7 +25,7 @@ class BbVarsMockGenKeys:
             'FIT_KEY_REQ_ARGS': "-batch -new",
             'FIT_KEY_SIGN_PKCS': "-x509",
             'FIT_SIGN_INDIVIDUAL': sign_ind,
-            'FIT_SIGN_NUMBITS': "2048",
+            'FIT_SIGN_NUMBITS': "3072",
             'UBOOT_SIGN_ENABLE': sign_enabled,
             'UBOOT_SIGN_IMG_KEYNAME': img_keyname,
             'UBOOT_SIGN_KEYDIR': keydir,
@@ -61,7 +61,7 @@ class FitImageTestCase(OESelftestTestCase):
     """
 
     MKIMAGE_HASH_LENGTHS = { 'sha256': 64, 'sha384': 96, 'sha512': 128 }
-    MKIMAGE_SIGNATURE_LENGTHS = { 'rsa2048': 512 }
+    MKIMAGE_SIGNATURE_LENGTHS = { 'rsa2048': 512, 'rsa3072' : 768 }
 
     # Machine-specific bitbake variable settings for OE-core machines.
     # Each entry maps a MACHINE name to the bitbake config lines that tests need
@@ -261,7 +261,7 @@ class FitImageTestCase(OESelftestTestCase):
         """
 
         # Define some variables which are usually defined by image-fitimage.conf
-        fit_sign_numbits = bb_vars.get('FIT_SIGN_NUMBITS', "2048")
+        fit_sign_numbits = bb_vars.get('FIT_SIGN_NUMBITS', "3072")
         fit_key_genrsa_args = bb_vars.get('FIT_KEY_GENRSA_ARGS', "-F4")
         fit_key_req_args =  bb_vars.get('FIT_KEY_REQ_ARGS', "-batch -new")
         fit_key_sign_pkcs = bb_vars.get('FIT_KEY_SIGN_PKCS', "-x509")
@@ -1520,9 +1520,9 @@ class FitImagePyTests(KernelFitImageBase):
             'FIT_LINUX_BIN': "linux.bin",
             'FIT_OS': "linux",
             'FIT_PAD_ALG': "pkcs-1.5",
-            'FIT_SIGN_ALG': "rsa2048",
+            'FIT_SIGN_ALG': "rsa3072",
             'FIT_SIGN_INDIVIDUAL': "0",
-            'FIT_SIGN_NUMBITS': "2048",
+            'FIT_SIGN_NUMBITS': "3072",
             'FIT_SUPPORTED_INITRAMFS_FSTYPES': "cpio.lz4 cpio.lzo cpio.lzma cpio.xz cpio.zst cpio.gz ext2.gz cpio",
             'FIT_UBOOT_ENV': "",
             # kernel.bbclass
@@ -2119,12 +2119,12 @@ class UBootFitImageTests(FitImageTestCase):
             signature {
                 key-the-kernel-image-key {
                 required = "image";
-                algo = "sha256,rsa2048";
+                algo = "sha256,rsa3072";
                 ...
             };
             key-the-kernel-config-key {
                 required = "conf";
-                algo = "sha256,rsa2048";
+                algo = "sha256,rsa3072";
                 ...
             };
         };

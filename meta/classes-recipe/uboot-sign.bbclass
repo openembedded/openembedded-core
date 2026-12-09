@@ -83,13 +83,13 @@ UBOOT_FIT_MKIMAGE_EXTRA_OPTS ?= ""
 UBOOT_FIT_HASH_ALG ?= "sha256"
 
 # U-Boot fitImage Signature Algo
-UBOOT_FIT_SIGN_ALG ?= "rsa2048"
+UBOOT_FIT_SIGN_ALG ?= "rsa3072"
 
 # Generate keys for signing U-Boot fitImage
 UBOOT_FIT_GENERATE_KEYS ?= "0"
 
 # Size of private keys in number of bits
-UBOOT_FIT_SIGN_NUMBITS ?= "2048"
+UBOOT_FIT_SIGN_NUMBITS ?= "3072"
 
 # args to openssl genrsa (Default is just the public exponent)
 UBOOT_FIT_KEY_GENRSA_ARGS ?= "-F4"
