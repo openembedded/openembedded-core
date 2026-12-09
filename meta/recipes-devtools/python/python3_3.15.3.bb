@@ -327,8 +327,9 @@ SSTATE_HASHEQUIV_FILEMAP = " \
 PACKAGE_PREPROCESS_FUNCS += "py_package_preprocess"
 
 py_package_preprocess () {
-        # Remove references to buildmachine paths in target Makefile and _sysconfigdata
+        # Remove references to buildmachine paths and ccache in target Makefile and _sysconfigdata
         sed -i -e 's:--sysroot=${STAGING_DIR_TARGET}::g' \
+                -e 's:${CCACHE}${HOST_PREFIX}:${HOST_PREFIX}:g' \
                 -e s:'--with-libtool-sysroot=${STAGING_DIR_TARGET}'::g \
                 -e 's|${DEBUG_PREFIX_MAP}||g' \
                 -e 's:${HOSTTOOLS_DIR}/::g' \
