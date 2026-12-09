@@ -152,9 +152,9 @@ QB_DRIVE_TYPE = "/dev/vd"
         """
 
         self.write_config(textwrap.dedent("""
-            UBOOT_INITIAL_ENV_BINARY = "1"
+            UBOOT_INITIAL_ENV_BINARY = True
             UBOOT_INITIAL_ENV_BINARY_SIZE = "0x4000"
-            UBOOT_INITIAL_ENV_BINARY_REDUND = "1"
+            UBOOT_INITIAL_ENV_BINARY_REDUND = True
         """))
 
         bitbake("u-boot")
@@ -180,9 +180,9 @@ QB_DRIVE_TYPE = "/dev/vd"
             UBOOT_CONFIG = "test"
             UBOOT_CONFIG[test] := "{uboot_machine}"
             UBOOT_MACHINE = ""
-            UBOOT_INITIAL_ENV_BINARY = "1"
+            UBOOT_INITIAL_ENV_BINARY = True
             UBOOT_INITIAL_ENV_BINARY_SIZE = "0x4000"
-            UBOOT_INITIAL_ENV_BINARY_REDUND = "1"
+            UBOOT_INITIAL_ENV_BINARY_REDUND = True
         """))
 
         bitbake("u-boot")
