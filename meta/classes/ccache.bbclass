@@ -71,4 +71,4 @@ python do_cleanccache() {
         bb.note("%s doesn't exist" % ccache_dir)
 }
 addtask cleanall after do_cleanccache
-do_cleanccache[nostamp] = "1"
+do_cleanccache[nostamp] = True

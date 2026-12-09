@@ -167,7 +167,7 @@ do_fetch[dirs] = "${DL_DIR}"
 do_fetch[file-checksums] = "${@bb.fetch.get_checksum_file_list(d)}"
 do_fetch[file-checksums] += " ${@get_lic_checksum_file_list(d)}"
 do_fetch[prefuncs] += "fetcher_hashes_dummyfunc"
-do_fetch[network] = "1"
+do_fetch[network] = True
 do_fetch[umask] = "${OE_SHARED_UMASK}"
 python base_do_fetch() {
 
@@ -441,7 +441,7 @@ base_do_install() {
 }
 
 addtask build after do_populate_sysroot
-do_build[noexec] = "1"
+do_build[noexec] = True
 do_build[recrdeptask] += "do_deploy"
 do_build () {
 	:
@@ -597,12 +597,12 @@ python () {
     if not bb.data.inherits_class('native', d) and not bb.data.inherits_class('cross', d):
         d.appendVarFlag('do_prepare_recipe_sysroot', 'depends', ' virtual/fakeroot-native:do_populate_sysroot')
         d.appendVarFlag('do_install', 'depends', ' virtual/fakeroot-native:do_populate_sysroot')
-        d.setVarFlag('do_install', 'fakeroot', '1')
+        d.setVarFlag('do_install', 'fakeroot', True)
         d.appendVarFlag('do_package', 'depends', ' virtual/fakeroot-native:do_populate_sysroot')
-        d.setVarFlag('do_package', 'fakeroot', '1')
-        d.setVarFlag('do_package_setscene', 'fakeroot', '1')
+        d.setVarFlag('do_package', 'fakeroot', True)
+        d.setVarFlag('do_package_setscene', 'fakeroot', True)
         d.appendVarFlag('do_package_setscene', 'depends', ' virtual/fakeroot-native:do_populate_sysroot')
-        d.setVarFlag('do_devshell', 'fakeroot', '1')
+        d.setVarFlag('do_devshell', 'fakeroot', True)
         d.appendVarFlag('do_devshell', 'depends', ' virtual/fakeroot-native:do_populate_sysroot')
 
     need_machine = d.getVar('COMPATIBLE_MACHINE')
@@ -782,7 +782,7 @@ python do_cleansstate() {
         sstate_clean_cachefiles(d)
 }
 addtask cleanall after do_cleansstate
-do_cleansstate[nostamp] = "1"
+do_cleansstate[nostamp] = True
 
 python do_cleanall() {
     src_uri = (d.getVar('SRC_URI') or "").split()
@@ -795,7 +795,7 @@ python do_cleanall() {
     except bb.fetch.BBFetchException as e:
         bb.fatal(str(e))
 }
-do_cleanall[nostamp] = "1"
+do_cleanall[nostamp] = True
 
 
 EXPORT_FUNCTIONS do_fetch do_unpack do_configure do_compile do_install

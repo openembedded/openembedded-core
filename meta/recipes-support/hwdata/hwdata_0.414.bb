@@ -16,7 +16,7 @@ do_configure() {
     ${S}/configure --datadir=${datadir} --libdir=${libdir}
 }
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 do_install() {
     oe_runmake install DESTDIR=${D}

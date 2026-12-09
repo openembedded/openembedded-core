@@ -70,7 +70,7 @@ python do_menuconfig() {
         bb.build.write_taint('do_compile', d)
 }
 do_menuconfig[depends] += "ncurses-native:do_populate_sysroot"
-do_menuconfig[nostamp] = "1"
+do_menuconfig[nostamp] = True
 do_menuconfig[dirs] = "${KCONFIG_CONFIG_ROOTDIR}"
 addtask menuconfig after do_configure
 
@@ -102,19 +102,19 @@ python do_diffconfig() {
             os.unlink(fragment)
 }
 
-do_diffconfig[nostamp] = "1"
+do_diffconfig[nostamp] = True
 do_diffconfig[dirs] = "${KCONFIG_CONFIG_ROOTDIR}"
 addtask diffconfig
 
 do_showconfig() {
     bbplain "Config file written to ${KCONFIG_CONFIG_ROOTDIR}/.config"
 }
-do_showconfig[nostamp] = "1"
+do_showconfig[nostamp] = True
 addtask showconfig after do_configure
 
 do_savedefconfig() {
     bbplain "Saving defconfig to:\n${KCONFIG_CONFIG_ROOTDIR}/defconfig"
     oe_runmake -C ${KCONFIG_CONFIG_ROOTDIR} savedefconfig
 }
-do_savedefconfig[nostamp] = "1"
+do_savedefconfig[nostamp] = True
 addtask savedefconfig after do_configure

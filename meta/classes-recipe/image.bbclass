@@ -525,7 +525,7 @@ python () {
 
         d.setVar(task, '\n'.join(cmds))
         d.setVarFlag(task, 'func', '1')
-        d.setVarFlag(task, 'fakeroot', '1')
+        d.setVarFlag(task, 'fakeroot', True)
         d.setVarFlag(task, 'imagetype', t)
 
         d.appendVarFlag(task, 'prefuncs', ' ' + debug + ' set_image_size')
@@ -672,15 +672,15 @@ MULTILIB_TEMP_ROOTFS = "${WORKDIR}/multilib"
 
 PSEUDO_INCLUDE_PATHS .= ",${MULTILIB_TEMP_ROOTFS}"
 
-do_fetch[noexec] = "1"
-do_unpack[noexec] = "1"
-do_patch[noexec] = "1"
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
-do_install[noexec] = "1"
+do_fetch[noexec] = True
+do_unpack[noexec] = True
+do_patch[noexec] = True
+do_configure[noexec] = True
+do_compile[noexec] = True
+do_install[noexec] = True
 deltask do_populate_lic
 deltask do_populate_sysroot
-do_package[noexec] = "1"
+do_package[noexec] = True
 deltask do_package_qa
 deltask do_packagedata
 deltask do_package_write_ipk

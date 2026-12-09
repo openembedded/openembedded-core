@@ -279,7 +279,7 @@ python () {
     if d.getVar('PACKAGES') != '':
         deps = ' opkg-utils-native:do_populate_sysroot virtual/fakeroot-native:do_populate_sysroot zstd-native:do_populate_sysroot'
         d.appendVarFlag('do_package_write_ipk', 'depends', deps)
-        d.setVarFlag('do_package_write_ipk', 'fakeroot', "1")
+        d.setVarFlag('do_package_write_ipk', 'fakeroot', True)
 
         # Needed to ensure PKG_xxx renaming of dependency packages works
         d.setVarFlag('do_package_write_ipk', 'deptask', "do_packagedata")

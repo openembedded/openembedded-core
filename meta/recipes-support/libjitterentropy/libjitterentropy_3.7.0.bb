@@ -14,7 +14,7 @@ SRC_URI = "git://github.com/smuellerDD/jitterentropy-library.git;branch=master;p
            "
 SRCREV = "e783cf1c450bce4d72f95c9f9c84546a6094976a"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 # The Makefile builds with -std=c11, which hides clock_gettime() on
 # targets without a cycle counter in jitterentropy-base-user.h (arm, mips,

@@ -155,8 +155,8 @@ python () {
         postfuncs = (d.getVarFlag(task, 'postfuncs') or "").split()
         newpostfuncs = [p for p in postfuncs if "buildhistory" not in p] + ["sstate_task_postfunc"] + [p for p in postfuncs if "buildhistory" in p]
         d.setVarFlag(task, 'postfuncs', " ".join(newpostfuncs))
-        d.setVarFlag(task, 'network', '1')
-        d.setVarFlag(task + "_setscene", 'network', '1')
+        d.setVarFlag(task, 'network', True)
+        d.setVarFlag(task + "_setscene", 'network', True)
 }
 
 def sstate_init(task, d):

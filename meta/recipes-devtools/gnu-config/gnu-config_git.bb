@@ -18,7 +18,7 @@ UPSTREAM_CHECK_COMMITS = "1"
 
 CLEANBROKEN = "1"
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 do_install () {
 	install -d ${D}${datadir}/gnu-config \

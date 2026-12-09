@@ -8,5 +8,5 @@ EXCLUDE_FROM_WORLD = "1"
 do_delay() {
 	sleep 5
 }
-do_delay[nostamp] = "1"
+do_delay[nostamp] = True
 addtask delay

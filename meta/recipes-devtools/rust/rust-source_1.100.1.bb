@@ -56,7 +56,7 @@ RUST_BUILD_ARCH = "${@{'ppc': 'powerpc', 'ppc64': 'powerpc64', 'ppc64le': 'power
 EXCLUDE_FROM_WORLD = "1"
 
 addtask do_update_snapshot after do_patch
-do_update_snapshot[nostamp] = "1"
+do_update_snapshot[nostamp] = True
 
 # Run with `bitbake rust-source-${PV} -c update_snapshot` to update `rust-snapshot.inc`
 # with the checksums for the rust snapshot associated with this rustc-src tarball.

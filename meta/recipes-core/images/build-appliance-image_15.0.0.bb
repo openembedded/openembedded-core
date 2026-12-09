@@ -127,7 +127,7 @@ fakeroot do_tweak_image () {
 
 IMAGE_PREPROCESS_COMMAND += "do_populate_poky_src do_tweak_image"
 # For pip usage above
-do_image[network] = "1"
+do_image[network] = True
 
 addtask rootfs after do_unpack
 
