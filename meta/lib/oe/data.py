@@ -64,7 +64,7 @@ def export2json(d, json_file, expand=True, searchString="",replaceString=""):
             continue
         elif key.startswith("do_"):
             continue
-        elif d.getVarFlag(key, "func"):
+        elif d.getBoolFlag(key, "func"):
             continue
 
         keys2export.append(key)

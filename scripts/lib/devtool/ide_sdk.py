@@ -1308,13 +1308,13 @@ class RecipeModified:
         exported_vars = {}
 
         vars = (key for key in d.keys() if not key.startswith(
-            "__") and not d.getVarFlag(key, "func", False))
+            "__") and not d.getBoolFlag(key, "func", False))
         for var in sorted(vars):
-            func = d.getVarFlag(var, "func", False)
-            if d.getVarFlag(var, 'python', False) and func:
+            func = d.getBoolFlag(var, "func", False)
+            if func and d.getBoolFlag(var, 'python', False):
                 continue
-            export = d.getVarFlag(var, "export", False)
-            unexport = d.getVarFlag(var, "unexport", False)
+            export = d.getBoolFlag(var, "export")
+            unexport = d.getBoolFlag(var, "unexport")
             if not export and not unexport and not func:
                 continue
             if unexport:

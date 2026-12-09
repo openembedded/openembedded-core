@@ -266,7 +266,7 @@ fakeroot python do_rootfs () {
     progress_reporter.next_stage()
 
     # generate rootfs
-    d.setVarFlag('REPRODUCIBLE_TIMESTAMP_ROOTFS', 'export', '1')
+    d.setVarFlag('REPRODUCIBLE_TIMESTAMP_ROOTFS', 'export', True)
     create_rootfs(d, progress_reporter=progress_reporter, logcatcher=logcatcher)
 
     progress_reporter.finish()
@@ -279,7 +279,7 @@ addtask rootfs after do_prepare_recipe_sysroot
 fakeroot python do_image () {
     from oe.utils import execute_pre_post_process
 
-    d.setVarFlag('REPRODUCIBLE_TIMESTAMP_ROOTFS', 'export', '1')
+    d.setVarFlag('REPRODUCIBLE_TIMESTAMP_ROOTFS', 'export', True)
     pre_process_cmds = d.getVar("IMAGE_PREPROCESS_COMMAND")
 
     execute_pre_post_process(d, pre_process_cmds)
@@ -524,7 +524,7 @@ python () {
         task = "do_image_%s" % t.replace("-", "_").replace(".", "_")
 
         d.setVar(task, '\n'.join(cmds))
-        d.setVarFlag(task, 'func', '1')
+        d.setVarFlag(task, 'func', True)
         d.setVarFlag(task, 'fakeroot', True)
         d.setVarFlag(task, 'imagetype', t)
 
@@ -602,7 +602,7 @@ def get_rootfs_size(d):
 python set_image_size () {
         rootfs_size = get_rootfs_size(d)
         d.setVar('ROOTFS_SIZE', str(rootfs_size))
-        d.setVarFlag('ROOTFS_SIZE', 'export', '1')
+        d.setVarFlag('ROOTFS_SIZE', 'export', True)
 }
 
 #

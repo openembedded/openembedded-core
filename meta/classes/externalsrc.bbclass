@@ -97,7 +97,7 @@ python () {
         if d.getVar('CONFIGUREOPT_DEPTRACK') == '--disable-dependency-tracking':
             d.setVar('CONFIGUREOPT_DEPTRACK', '')
 
-        tasks = filter(lambda k: d.getVarFlag(k, "task"), d.keys())
+        tasks = filter(lambda k: d.getBoolFlag(k, "task"), d.keys())
 
         for task in tasks:
             if os.path.realpath(d.getVar('S')) == os.path.realpath(d.getVar('B')):

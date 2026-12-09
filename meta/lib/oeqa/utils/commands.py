@@ -291,7 +291,7 @@ def get_bb_vars_flags(variables=None, flags=None, target=None, postconfig=None):
 
         if variables is None:
             for var in d.keys():
-                if var.startswith('__') or d.getVarFlag(var, 'func'):
+                if var.startswith('__') or d.getBoolFlag(var, 'func'):
                     continue
                 val = d.getVar(var)
                 if val is not None:

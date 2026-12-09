@@ -583,7 +583,7 @@ python do_dumpdata () {
         bb.data.emit_env(f, d, True)
         # emit the metadata which isn't valid shell
         for e in d.keys():
-            if d.getVarFlag(e, "python", False):
+            if d.getBoolFlag(e, "func", False) and d.getBoolFlag(e, "python", False):
                 f.write("\npython %s () {\n%s}\n" % (e, d.getVar(e, False)))
 }
 
