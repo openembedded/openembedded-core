@@ -781,7 +781,7 @@ def create_recipe(args):
         lines_after.append('')
 
     if args.npm_dev:
-        extravalues['NPM_INSTALL_DEV'] = 1
+        extravalues['NPM_INSTALL_DEV'] = "True"
 
     # Apply the handlers
     if args.binary:

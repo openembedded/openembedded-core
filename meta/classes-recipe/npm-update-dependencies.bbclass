@@ -29,7 +29,7 @@ python do_update_npm_deps() {
         shrinkwrap = json.load(f)
 
     destdir = os.path.relpath(d.getVar("S"), d.getVar("UNPACKDIR"))
-    dev = bb.utils.to_boolean(d.getVar("NPM_INSTALL_DEV"), False)
+    dev = d.getBool("NPM_INSTALL_DEV")
     try:
         entries = oe.npm.shrinkwrap_src_uri(shrinkwrap, destdir, dev)
     except ValueError as e:
