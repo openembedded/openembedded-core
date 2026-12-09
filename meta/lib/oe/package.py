@@ -1817,7 +1817,7 @@ def process_shlibs(pkgfiles, d):
                         shlib_provider[s[0]] = {}
                     shlib_provider[s[0]][s[1]] = (pkg, pkgver)
         if needs_ldconfig and \
-                not bb.utils.to_boolean(d.getVar('SKIP_LDCONFIG_POSTINST_FRAGMENT:%s' % pkg)):
+                not d.getBool('SKIP_LDCONFIG_POSTINST_FRAGMENT:%s' % pkg):
             bb.debug(1, 'adding ldconfig call to postinst for %s' % pkg)
             postinst = d.getVar('pkg_postinst:%s' % pkg)
             if not postinst:
