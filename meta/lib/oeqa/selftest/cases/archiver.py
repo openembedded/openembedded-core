@@ -128,7 +128,7 @@ class Archiver(OESelftestTestCase):
         features = 'BBMULTICONFIG = "mc1 mc2"\n'
         features += 'INHERIT += "archiver"\n'
         features += 'ARCHIVER_MODE[src] = "original"\n'
-        features += 'ARCHIVER_MODE[diff] = "1"\n'
+        features += 'ARCHIVER_MODE[diff] = True\n'
         self.write_config(features)
 
         # We can use any machine in multiconfig as long as they are different
@@ -240,28 +240,28 @@ class Archiver(OESelftestTestCase):
 
     def test_archiver_mode_recipe(self):
         """
-        Test that the archiver works with `ARCHIVER_MODE[recipe] = "1"`.
+        Test that the archiver works with `ARCHIVER_MODE[recipe] = True`.
         """
 
         self._test_archiver_mode('patched', 'selftest-ed-native-1.21.1-r0-recipe.tar.xz',
-                                 'ARCHIVER_MODE[recipe] = "1"\n')
+                                 'ARCHIVER_MODE[recipe] = True\n')
 
     def test_archiver_mode_diff(self):
         """
-        Test that the archiver works with `ARCHIVER_MODE[diff] = "1"`.
+        Test that the archiver works with `ARCHIVER_MODE[diff] = True`.
         Exclusions controlled by `ARCHIVER_MODE[diff-exclude]` are not yet tested.
         """
 
         self._test_archiver_mode('patched', 'selftest-ed-native-1.21.1-r0-diff.gz',
-                                 'ARCHIVER_MODE[diff] = "1"\n')
+                                 'ARCHIVER_MODE[diff] = True\n')
 
     def test_archiver_mode_dumpdata(self):
         """
-        Test that the archiver works with `ARCHIVER_MODE[dumpdata] = "1"`.
+        Test that the archiver works with `ARCHIVER_MODE[dumpdata] = True`.
         """
 
         self._test_archiver_mode('patched', 'selftest-ed-native-1.21.1-r0-showdata.dump',
-                                 'ARCHIVER_MODE[dumpdata] = "1"\n')
+                                 'ARCHIVER_MODE[dumpdata] = True\n')
 
     def test_archiver_mode_mirror(self):
         """
@@ -403,7 +403,7 @@ class Archiver(OESelftestTestCase):
         bitbake('-c deploy_archives %s -f' % target)
         assert_dumpdata_present(False)
 
-        features += 'ARCHIVER_MODE[dumpdata] = "1"\n'
+        features += 'ARCHIVER_MODE[dumpdata] = True\n'
         self.write_config(features)
         bitbake('-c deploy_archives %s -f' % target)
         assert_dumpdata_present(True)
