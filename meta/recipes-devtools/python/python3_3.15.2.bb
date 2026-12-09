@@ -273,17 +273,6 @@ SKIPPED_TESTS += " \
     --ignore test.test_asyncio.test_taskgroups.TestTaskGroup.test_taskgroup_23 \
 "
 
-# Intermittent failure under load - this concurrent.futures ProcessPool test
-# starts a worker and expects it to be stranded within a 30s thread-join
-# timeout. On loaded autobuilder hosts under QEMU emulation (seen on
-# qemuriscv64) the worker process is slow to start, the managed queue get()
-# times out and the join exceeds 30s. Upstream test is timing-sensitive
-# (CPython gh-119592).
-# Bugzilla YP 16466
-SKIPPED_TESTS += " \
-    --ignore test_shutdown_no_wait_max_tasks_gh119592 \
-"
-
 # Intermittent failure under load - these are all timer tests.
 # test_timerfd_TFD_TIMER_ABSTIME was observed failing in Bugzilla YP 15743.
 # test_timerfd_ns_TFS_TIMER_ABSTIME was observed failing in Bugzilla YP 16470.
