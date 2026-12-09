@@ -73,4 +73,4 @@ INSANE_SKIP:${PN} += "dev-so already-stripped"
 SYSROOT_DIRS:remove = "${libdir}"
 
 # Can't be built with ccache
-CCACHE_DISABLE = "1"
+CCACHE_DISABLE = True

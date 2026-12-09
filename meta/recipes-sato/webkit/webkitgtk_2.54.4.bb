@@ -161,7 +161,7 @@ GI_DATA_ENABLED:libc-musl:armv7a = False
 GI_DATA_ENABLED:libc-musl:armv7ve = False
 
 # Can't be built with ccache
-CCACHE_DISABLE = "1"
+CCACHE_DISABLE = True
 
 PACKAGE_PREPROCESS_FUNCS += "src_package_preprocess"
 src_package_preprocess () {

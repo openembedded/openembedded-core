@@ -45,7 +45,7 @@ do_configure() {
 # Quick summary: There are 2 issues: $HOSTCC is not escaped and rustc expect a path (and not a command)
 # More details in: https://lists.openembedded.org/g/openembedded-core/message/229336
 # Disable ccache for kernel build if kernel rust support is enabled to workaround this
-CCACHE_DISABLE ?= "${@bb.utils.contains('KERNEL_FEATURES', 'rust', "1", "0", d)}"
+CCACHE_DISABLE ?= "${@bb.utils.contains('KERNEL_FEATURES', 'rust', "True", "False", d)}"
 
 #Fixes buildpath issues when compiling rust-out-of-tree module
 RUST_DEBUG_REMAP ?= "--remap-path-prefix=${TMPDIR}/work-shared=${TARGET_DBGSRC_DIR} \
