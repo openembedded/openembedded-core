@@ -94,7 +94,7 @@ IMAGE_INSTALL:append = " selftest-hello"
 
         image = "core-image-minimal"
 
-        self.write_config('QEMU_USE_KVM = "1"')
+        self.write_config('QEMU_USE_KVM = True')
 
         # generate image and SDK
         bitbake(f"{image}")

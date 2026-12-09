@@ -34,7 +34,7 @@ class UBootTest(OESelftestTestCase):
         self.write_config("""
 QB_DEFAULT_BIOS = "u-boot.bin"
 PREFERRED_PROVIDER_virtual/bootloader = "u-boot"
-QEMU_USE_KVM = "False"
+QEMU_USE_KVM = False
 """)
         bitbake("virtual/bootloader core-image-minimal")
 
@@ -64,7 +64,7 @@ QEMU_USE_KVM = "False"
         self.assertEqual(host_arch, build_arch, 'HOST_ARCH %s and BUILD_ARCH %s must match for KVM' % (host_arch, build_arch))
 
         self.write_config("""
-QEMU_USE_KVM = "1"
+QEMU_USE_KVM = True
 
 # Using u-boot in EFI mode, need ESP partition for grub/systemd-boot/kernel etc
 IMAGE_FSTYPES:pn-core-image-minimal:append = " wic"

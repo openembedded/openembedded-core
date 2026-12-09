@@ -52,7 +52,7 @@ do_testsdkext[nostamp] = True
 do_testsdkext[network] = True
 
 python () {
-    if oe.types.boolean(d.getVar("TESTIMAGE_AUTO") or "False"):
+    if d.getBool("TESTIMAGE_AUTO"):
         bb.build.addtask("testsdk", None, "do_populate_sdk", d)
         bb.build.addtask("testsdkext", None, "do_populate_sdk_ext", d)
 }
