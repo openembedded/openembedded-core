@@ -625,7 +625,7 @@ python do_package_rpm () {
 
     # Build the rpm package!
     d.setVar('BUILDSPEC', cmd + "\n" + cleanupcmd + "\n")
-    d.setVarFlag('BUILDSPEC', 'func', '1')
+    d.setVarFlag('BUILDSPEC', 'func', True)
     bb.build.exec_func('BUILDSPEC', d)
 
     if d.getVar('RPM_SIGN_PACKAGES') == '1':

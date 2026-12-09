@@ -37,7 +37,7 @@ def menuconfig(args, config, basepath, workspace):
         check_workspace_recipe(workspace, args.component)
         pn = rd.getVar('PN')
 
-        if not rd.getVarFlag('do_menuconfig','task'):
+        if not rd.getBoolFlag('do_menuconfig', 'task'):
             raise DevtoolError("This recipe does not support menuconfig option")
     finally:
         tinfoil.shutdown()

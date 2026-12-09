@@ -56,6 +56,6 @@ do_install() {
     oe_runmake install DESTDIR=${D}
 }
 
-AS[unexport] = "1"
+AS[unexport] = True
 
 COMPATIBLE_HOST:x86-x32 = "null"
