@@ -107,6 +107,10 @@ CACHED_CONFIGUREVARS:append:libc-musl = "\
     CFLAGS_NODIST='${CFLAGS} -DTHREAD_STACK_SIZE=0x200000' \
 "
 
+# musl reports only the mapped main-thread stack; the runtime configure test
+# defaults to no when cross-compiling, disabling Python's stack-limit workaround.
+CACHED_CONFIGUREVARS:append:libc-musl = " ac_cv_unreliable_pthread_getattr_np=yes"
+
 # PGO currently causes builds to not be reproducible so disable by default, see YOCTO #13407
 PACKAGECONFIG ??= "editline gdbm ${@bb.utils.filter('DISTRO_FEATURES', 'lto', d)}"
 
