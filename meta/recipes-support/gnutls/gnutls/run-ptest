@@ -5,9 +5,10 @@ rjob() {
     local log=$2
 
     # TODO: Output will be garbled
-    ./${job} >> ${log} 2>&1
-
+    out=$(./${job} 2>&1)
     ret=$?
+    echo "$out" >> ${log}
+
     case $ret in
     0)
         echo "PASS: $t" >> ${log}
@@ -15,7 +16,11 @@ rjob() {
         ;;
     77)
         echo "SKIP: $t" >> ${log}
-        echo "SKIP: $t"
+        if [ -n "$out" ]; then
+            printf 'SKIP: %s\n%s\n' "$t" "$(echo "$out" | sed 's/^/    /')"
+        else
+            echo "SKIP: $t"
+        fi
         ;;
     *)
         echo "FAIL: $t" >> ${log}
@@ -88,9 +93,9 @@ for t in *; do
 done
 wait
 
-skipped=$(grep -c SKIP ${LOG})
-passed=$(grep -c PASS ${LOG})
-failed=$(grep -c FAIL ${LOG})
+skipped=$(grep -c "^SKIP: " ${LOG})
+passed=$(grep -c "^PASS: " ${LOG})
+failed=$(grep -c "^FAIL: " ${LOG})
 total=$(expr ${passed} + ${failed} + ${skipped})
 
 if [ ${failed} -ne 0 ]; then
