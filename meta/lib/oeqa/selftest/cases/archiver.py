@@ -191,7 +191,7 @@ class Archiver(OESelftestTestCase):
         features = 'INHERIT += "archiver"\n'
         features += 'ARCHIVER_MODE[src] = "original"\n'
         features += 'BB_GIT_SHALLOW = "1"\n'
-        features += 'BB_GENERATE_SHALLOW_TARBALLS = "1"\n'
+        features += 'BB_GENERATE_SHALLOW_TARBALLS = True\n'
         features += 'DL_DIR = "${TOPDIR}/downloads-shallow"\n'
         self.write_config(features)
 
@@ -269,7 +269,7 @@ class Archiver(OESelftestTestCase):
         """
 
         self._test_archiver_mode('mirror', 'ed-1.21.1.tar.lz',
-                                 'BB_GENERATE_MIRROR_TARBALLS = "1"\n')
+                                 'BB_GENERATE_MIRROR_TARBALLS = True\n')
 
     def test_archiver_mode_mirror_excludes(self):
         """
@@ -283,7 +283,7 @@ class Archiver(OESelftestTestCase):
 
         features = 'INHERIT += "archiver"\n'
         features += 'ARCHIVER_MODE[src] = "mirror"\n'
-        features += 'BB_GENERATE_MIRROR_TARBALLS = "1"\n'
+        features += 'BB_GENERATE_MIRROR_TARBALLS = True\n'
         features += 'ARCHIVER_MIRROR_EXCLUDE = "${GNU_MIRROR}"\n'
         self.write_config(features)
 
@@ -307,7 +307,7 @@ class Archiver(OESelftestTestCase):
         features = 'INHERIT += "archiver"\n'
         features += 'ARCHIVER_MODE[src] = "mirror"\n'
         features += 'ARCHIVER_MODE[mirror] = "combined"\n'
-        features += 'BB_GENERATE_MIRROR_TARBALLS = "1"\n'
+        features += 'BB_GENERATE_MIRROR_TARBALLS = True\n'
         features += 'COPYLEFT_LICENSE_INCLUDE = "*"\n'
         self.write_config(features)
 
@@ -328,7 +328,7 @@ class Archiver(OESelftestTestCase):
         features = 'INHERIT += "archiver"\n'
         features += 'ARCHIVER_MODE[src] = "mirror"\n'
         features += 'ARCHIVER_MODE[mirror] = "combined"\n'
-        features += 'BB_GENERATE_MIRROR_TARBALLS = "1"\n'
+        features += 'BB_GENERATE_MIRROR_TARBALLS = True\n'
         features += 'COPYLEFT_LICENSE_INCLUDE = "*"\n'
         self.write_config(features)
 
@@ -352,10 +352,10 @@ class Archiver(OESelftestTestCase):
         features = 'INHERIT += "archiver"\n'
         features += 'ARCHIVER_MODE[src] = "mirror"\n'
         features += 'ARCHIVER_MODE[mirror] = "combined"\n'
-        features += 'BB_GENERATE_MIRROR_TARBALLS = "1"\n'
+        features += 'BB_GENERATE_MIRROR_TARBALLS = True\n'
         features += 'COPYLEFT_LICENSE_INCLUDE = "*"\n'
         features += 'BB_GIT_SHALLOW = "1"\n'
-        features += 'BB_GENERATE_SHALLOW_TARBALLS = "1"\n'
+        features += 'BB_GENERATE_SHALLOW_TARBALLS = True\n'
         features += 'DL_DIR = "${TOPDIR}/downloads-shallow"\n'
         self.write_config(features)
 
