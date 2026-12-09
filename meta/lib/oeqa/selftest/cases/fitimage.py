@@ -427,7 +427,7 @@ class FitImageTestCase(OESelftestTestCase):
     def _apply_dtbvendored(bb_vars,dtb):
         """ This is (and should remain) the same logic that is in kernel-fit-image.bbclass
         """
-        if bb_vars.get('KERNEL_DTBVENDORED') != "1":
+        if not bb.utils.to_boolean(bb_vars.get('KERNEL_DTBVENDORED')):
             mapped_name = os.path.basename(dtb)
         else:
             mapped_name = dtb.replace('/', '_')
@@ -1387,10 +1387,10 @@ FIT_CONF_DEFAULT = "second"
             self.skipTest("Machine %s does not provide a KERNEL_DEVICETREE" % machine)
 
         config = """
-KERNEL_DTBVENDORED = "%s"
+KERNEL_DTBVENDORED = %s
 # Add external devicetrees, an overlay and a symlink which do not need kernel sources
 PREFERRED_PROVIDER_virtual/dtb = "test-dtbs-as-ext"
-""" % ("1" if dtbvendored else "0")
+""" % ("True" if dtbvendored else "False")
         # Keep at least one kernel DTB, let test-dtbs-as-ext override the last one
         override_dtb = None
         if len(kernel_devicetree) > 1:
@@ -1428,7 +1428,7 @@ PREFERRED_PROVIDER_virtual/dtb = "test-dtbs-as-ext"
 
     def test_fit_image_ext_dtb_dtbo(self):
         """
-        Summary:     Check kernel DTBs combined with external DTBs with KERNEL_DTBVENDORED = "0"
+        Summary:     Check kernel DTBs combined with external DTBs with KERNEL_DTBVENDORED = False
         Expected:    1) its and FIT image are built successfully
                      2) The kernel DTBs of the machine (if any) and the external devicetree,
                         overlay and symlink are in the its file and the FIT image
@@ -1439,7 +1439,7 @@ PREFERRED_PROVIDER_virtual/dtb = "test-dtbs-as-ext"
 
     def test_fit_image_ext_dtb_vendored(self):
         """
-        Summary:     Check kernel DTBs combined with external DTBs with KERNEL_DTBVENDORED = "1"
+        Summary:     Check kernel DTBs combined with external DTBs with KERNEL_DTBVENDORED = True
         Expected:    1) its and FIT image are built successfully
                      2) The vendored kernel DTBs and the external DTBs are in the FIT image
                      3) On machines with more than one kernel DTB, an external DTB overrides
