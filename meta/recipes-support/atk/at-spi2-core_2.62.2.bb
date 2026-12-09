@@ -16,7 +16,7 @@ DEPENDS = " \
 	glib-2.0 \
 	glib-2.0-native \
 	libxml2 \
-	${@'python3-sphinx-native' if d.getVar('GIDOCGEN_ENABLED') == 'True' else ''} \
+	${@'python3-sphinx-native' if d.getBool('GIDOCGEN_ENABLED') else ''} \
 "
 
 # For backwards compatibility

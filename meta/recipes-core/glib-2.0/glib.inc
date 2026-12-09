@@ -39,7 +39,7 @@ S = "${UNPACKDIR}/${GNOMEBN}-${PV}"
 GIDOCGEN_MESON_OPTION = "documentation"
 
 PACKAGECONFIG ??= "libmount \
-                   ${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'introspection', '', d)} \
+                   ${@'introspection' if d.getBool('GI_DATA_ENABLED') else ''} \
                    ${@bb.utils.contains('PTEST_ENABLED', '1', 'tests', '', d)}"
 PACKAGECONFIG:class-native = ""
 
@@ -189,7 +189,7 @@ RDEPENDS:${PN}-ptest += "\
             ${PN}-utils \
             python3-core \
             python3-modules \
-            ${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'python3-dbusmock', '', d)} \
+            ${@'python3-dbusmock' if d.getBool('GI_DATA_ENABLED') else ''} \
             ${PN}-codegen \
             locale-base-de-de \
             locale-base-es-es \

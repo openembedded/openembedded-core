@@ -10,7 +10,7 @@ GIR_MESON_OPTION = ""
 inherit gnomebase setuptools3-base gobject-introspection upstream-version-is-even ptest-python-pytest
 
 python() {
-    if d.getVar('CLASSOVERRIDE') == "class-target" and not bb.utils.to_boolean(d.getVar("GI_DATA_ENABLED")):
+    if d.getVar('CLASSOVERRIDE') == "class-target" and not d.getBool("GI_DATA_ENABLED"):
         raise bb.parse.SkipRecipe("GI not available")
 }
 

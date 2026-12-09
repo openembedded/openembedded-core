@@ -24,8 +24,8 @@ SRC_URI[archive.sha256sum] = "eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980
 
 ANY_OF_DISTRO_FEATURES = "${GTK3DISTROFEATURES}"
 
-EXTRA_OEMESON += "${@bb.utils.contains('GI_DATA_ENABLED', 'True', '-Dvapi=true', '-Dvapi=false', d)}"
-EXTRA_OEMESON:append = " ${@bb.utils.contains('GI_DATA_ENABLED', 'False', '-Ddocs=false', '', d)}"
+EXTRA_OEMESON += "${@'-Dvapi=true' if d.getBool('GI_DATA_ENABLED') else '-Dvapi=false'}"
+EXTRA_OEMESON:append = " ${@'' if d.getBool('GI_DATA_ENABLED') else '-Ddocs=false'}"
 
 PACKAGECONFIG ??= " \
 	gnutls \
@@ -61,4 +61,4 @@ FILES:${PN}-dev += "${datadir}/glade/"
 # Bail out! VTE:ERROR:../sources/vte-0.80.3/src/vtegtk.cc:158:void style_provider_parsing_error_cb(GtkCssProvider *, void *, GError *): assertion failed (error == NULL): Expected an identifier (gtk-css-parser-error-quark, 1)
 # qemu: uncaught target signal 6 (Aborted) - core dumped
 # https://gitlab.gnome.org/GNOME/vte/-/issues/2910
-GI_DATA_ENABLED:toolchain-clang:arm = "False"
+GI_DATA_ENABLED:toolchain-clang:arm = False

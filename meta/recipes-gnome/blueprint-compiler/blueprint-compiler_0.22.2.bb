@@ -11,7 +11,7 @@ inherit python_mesonpy pkgconfig gobject-introspection-data
 # The compiler needs python3-pygobject on target, which is skipped without
 # GI data (which also depends on qemu-usermode), so skip along with it.
 python() {
-    if d.getVar('CLASSOVERRIDE') == "class-target" and not bb.utils.to_boolean(d.getVar("GI_DATA_ENABLED")):
+    if d.getVar('CLASSOVERRIDE') == "class-target" and not d.getBool("GI_DATA_ENABLED"):
         raise bb.parse.SkipRecipe("GI not available")
 }
 

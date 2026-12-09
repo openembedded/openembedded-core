@@ -22,7 +22,7 @@ SRC_URI += "file://0001-meson-don-t-error-on-clang-s-unused-but-set-global.patch
 SRC_URI[archive.sha256sum] = "342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a"
 
 DEPENDS = "glib-2.0 glib-2.0-native fontconfig freetype virtual/libiconv cairo harfbuzz fribidi"
-DEPENDS += "${@' python3-docutils-native' if d.getVar('GIDOCGEN_ENABLED') == 'True' else ''}"
+DEPENDS += "${@' python3-docutils-native' if d.getBool('GIDOCGEN_ENABLED') else ''}"
 
 PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'x11', d)}"
 
