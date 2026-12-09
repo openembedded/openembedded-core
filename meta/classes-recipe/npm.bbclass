@@ -15,7 +15,7 @@
 #       Override the auto generated npm architecture.
 #
 #  NPM_INSTALL_DEV:
-#       Set to 1 to also install devDependencies.
+#       Set to True to also install devDependencies.
 #
 #  NPM_PACK_EXTRA_EXCLUDES:
 #       Space-separated list of paths to exclude from ${S} when
@@ -28,7 +28,7 @@ RDEPENDS:${PN}:append:class-target = " nodejs"
 
 EXTRA_OENPM = ""
 
-NPM_INSTALL_DEV ?= "0"
+NPM_INSTALL_DEV ?= False
 
 NPM_NODEDIR ?= "${RECIPE_SYSROOT_NATIVE}${prefix_native}"
 
@@ -116,7 +116,7 @@ def npm_check_src_uri(d, shrinkwrap):
     import oe.npm
 
     destdir = os.path.relpath(d.getVar("S"), d.getVar("UNPACKDIR"))
-    dev = bb.utils.to_boolean(d.getVar("NPM_INSTALL_DEV"), False)
+    dev = d.getBool("NPM_INSTALL_DEV")
     try:
         expected = oe.npm.shrinkwrap_src_uri(shrinkwrap, destdir, dev)
     except ValueError as e:
@@ -245,7 +245,7 @@ python npm_do_configure() {
             progress_done += 1
             progress.write("%d/%d" % (progress_done, progress_total))
 
-    dev = bb.utils.to_boolean(d.getVar("NPM_INSTALL_DEV"), False)
+    dev = d.getBool("NPM_INSTALL_DEV")
 
     if has_shrinkwrap_file:
         foreach_dependencies(orig_shrinkwrap, _count_dependency, dev)
@@ -316,7 +316,7 @@ python npm_do_compile() {
         args = []
         configs = npm_global_configs(d)
 
-        if bb.utils.to_boolean(d.getVar("NPM_INSTALL_DEV"), False):
+        if d.getBool("NPM_INSTALL_DEV"):
             configs.append(("also", "development"))
         else:
             configs.append(("only", "production"))
