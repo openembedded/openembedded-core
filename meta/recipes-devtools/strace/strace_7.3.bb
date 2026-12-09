@@ -59,7 +59,7 @@ do_install_ptest() {
 # Too long without output for ptest-runner on qemuriscv64. Keyed on riscv64, as
 # strace is not machine-specific, so also skipped on riscv64 hardware.
 STRACE_PTEST_SKIP ?= ""
-STRACE_PTEST_SKIP:riscv64 = "qual_fault-syscall"
+STRACE_PTEST_SKIP:riscv64 = "qual_fault-syscall qual_fault"
 
 STRACE_PTEST_SKIP_LOAD = "nanosleep.gen clock_nanosleep.gen"
 
