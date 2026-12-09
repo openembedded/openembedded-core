@@ -80,8 +80,7 @@ sysroot_stage_all() {
 }
 
 python sysroot_strip () {
-    inhibit_sysroot = d.getVar('INHIBIT_SYSROOT_STRIP')
-    if inhibit_sysroot and oe.types.boolean(inhibit_sysroot):
+    if d.getBool('INHIBIT_SYSROOT_STRIP'):
         return
 
     dstdir = d.getVar('SYSROOT_DESTDIR')
