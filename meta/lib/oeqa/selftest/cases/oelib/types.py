@@ -31,6 +31,10 @@ class TestBooleanType(TestCase):
         self.assertFalse(create('FALSE', 'boolean'))
         self.assertFalse(create('faLse', 'boolean'))
 
+    def test_python_bool(self):
+        self.assertIs(create(True, 'boolean'), True)
+        self.assertIs(create(False, 'boolean'), False)
+
     def test_bool_equality(self):
         self.assertEqual(create('n', 'boolean'), False)
         self.assertNotEqual(create('n', 'boolean'), True)
