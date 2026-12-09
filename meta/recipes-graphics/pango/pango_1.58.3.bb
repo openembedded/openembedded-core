@@ -21,7 +21,7 @@ GIR_MESON_DISABLE_FLAG = "disabled"
 SRC_URI[archive.sha256sum] = "bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac"
 
 DEPENDS = "glib-2.0 glib-2.0-native fontconfig freetype virtual/libiconv cairo harfbuzz fribidi"
-DEPENDS += "${@' python3-docutils-native' if d.getVar('GIDOCGEN_ENABLED') == 'True' else ''}"
+DEPENDS += "${@' python3-docutils-native' if d.getBool('GIDOCGEN_ENABLED') else ''}"
 
 PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'x11', d)}"
 

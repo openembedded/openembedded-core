@@ -19,6 +19,6 @@ RDEPENDS:${PN} += "\
     python3-xml \
     "
 
-RRECOMMENDS:${PN} = "${@bb.utils.contains('GI_DATA_ENABLED', 'True', '${MLPREFIX}python3-pygobject', '', d)}"
+RRECOMMENDS:${PN} = "${@'${MLPREFIX}python3-pygobject' if d.getBool('GI_DATA_ENABLED') else ''}"
 
 BBCLASSEXTEND = "native"
