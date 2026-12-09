@@ -52,7 +52,7 @@ UBOOT_MKIMAGE_KERNEL_TYPE ?= "kernel"
 KERNEL_IMAGEDEST ?= "/boot"
 
 def apply_dtbvendored(d,dtb):
-    if d.getVar('KERNEL_DTBVENDORED') != "1":
+    if not d.getBool('KERNEL_DTBVENDORED'):
         mapped_name = os.path.basename(dtb)
     else:
         mapped_name = dtb.replace('/', '_')
@@ -96,11 +96,11 @@ python do_compile() {
     external_kernel_devicetree = d.getVar("EXTERNAL_KERNEL_DEVICETREE")
     if kernel_devicetree:
         for dtb in kernel_devicetree.split():
-            # In deploy_dir the DTBs are without sub-directories also with KERNEL_DTBVENDORED = "1"
+            # In deploy_dir the DTBs are without sub-directories also with KERNEL_DTBVENDORED = True
             dtb_name = os.path.basename(dtb)
             # With vendored DTs, use the DT name as listed in KERNEL_DEVICETREE
             # and replace any path separators with underscores, this behaves the
-            # same way as KERNEL_DTBVENDORED = "1" did in OE 5.0 and older.
+            # same way as KERNEL_DTBVENDORED = True did in OE 5.0 and older.
             conf_name = apply_dtbvendored(d, dtb)
 
             # Skip DTB if it's also provided in EXTERNAL_KERNEL_DEVICETREE directory

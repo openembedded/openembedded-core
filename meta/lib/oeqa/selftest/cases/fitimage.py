@@ -427,7 +427,7 @@ class FitImageTestCase(OESelftestTestCase):
     def _apply_dtbvendored(bb_vars,dtb):
         """ This is (and should remain) the same logic that is in kernel-fit-image.bbclass
         """
-        if bb_vars.get('KERNEL_DTBVENDORED') != "1":
+        if not bb.utils.to_boolean(bb_vars.get('KERNEL_DTBVENDORED')):
             mapped_name = os.path.basename(dtb)
         else:
             mapped_name = dtb.replace('/', '_')
@@ -1469,7 +1469,7 @@ FIT_HASH_ALG = "sha256"
         """
         machine = self._get_machine_or_skip()
         config = """
-KERNEL_DTBVENDORED = "0"
+KERNEL_DTBVENDORED = False
 """
         config = FitImageTestCase._config_add_machine_settings(config, machine, keys=["KERNEL_DEVICETREE", "UBOOT_MACHINE", "UBOOT_DTB_BINARY", "UBOOT_ARCH"])
         config = self._config_add_kernel_classes(config)
@@ -1487,7 +1487,7 @@ KERNEL_DTBVENDORED = "0"
         """
         machine = self._get_machine_or_skip()
         config = """
-KERNEL_DTBVENDORED = "1"
+KERNEL_DTBVENDORED = True
 """
         config = FitImageTestCase._config_add_machine_settings(config, machine, keys=["KERNEL_DEVICETREE", "UBOOT_MACHINE", "UBOOT_DTB_BINARY", "UBOOT_ARCH"])
         config = self._config_add_kernel_classes(config)
