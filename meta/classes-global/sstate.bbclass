@@ -114,7 +114,7 @@ SIGGEN_LOCKEDSIGS_TASKSIG_CHECK ?= "error"
 SSTATE_SIG_KEY ?= ""
 SSTATE_SIG_PASSPHRASE ?= ""
 # Whether to verify the GnUPG signatures when extracting sstate archives
-SSTATE_VERIFY_SIG ?= "0"
+SSTATE_VERIFY_SIG ?= False
 # List of signatures to consider valid.
 SSTATE_VALID_SIGS ??= ""
 SSTATE_VALID_SIGS[vardepvalue] = ""
@@ -353,7 +353,7 @@ def sstate_installpkg(ss, d):
     d.setVar("SSTATE_CURRTASK", ss['task'])
     sstatefetch = d.getVar('SSTATE_PKGNAME')
     sstatepkg = d.getVar('SSTATE_PKG')
-    verify_sig = bb.utils.to_boolean(d.getVar("SSTATE_VERIFY_SIG"), False)
+    verify_sig = d.getBool("SSTATE_VERIFY_SIG")
 
     if not os.path.exists(sstatepkg) or (verify_sig and not os.path.exists(sstatepkg + '.sig')):
         pstaging_fetch(sstatefetch, d)
@@ -741,7 +741,7 @@ def pstaging_fetch(sstatefetch, d):
     # we will build the package
     uris = ['file://{0};downloadfilename={0}'.format(sstatefetch),
             'file://{0}.siginfo;downloadfilename={0}.siginfo'.format(sstatefetch)]
-    if bb.utils.to_boolean(d.getVar("SSTATE_VERIFY_SIG"), False):
+    if d.getBool("SSTATE_VERIFY_SIG"):
         uris += ['file://{0}.sig;downloadfilename={0}.sig'.format(sstatefetch)]
 
     with bb.utils.umask(bb.utils.to_filemode(d.getVar("OE_SHARED_UMASK"))):
@@ -829,7 +829,7 @@ python sstate_create_and_sign_package () {
         return False
 
     sign_pkg = (
-        bb.utils.to_boolean(d.getVar("SSTATE_VERIFY_SIG")) and
+        d.getBool("SSTATE_VERIFY_SIG") and
         bool(d.getVar("SSTATE_SIG_KEY"))
     )
 
