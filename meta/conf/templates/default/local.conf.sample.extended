@@ -228,15 +228,15 @@
 #ARCHIVER_MODE[src] = "configured"
 #
 # 4) the patches between do_unpack and do_patch:
-#ARCHIVER_MODE[diff] = "1"
+#ARCHIVER_MODE[diff] = True
 # set the files that you'd like to exclude from the diff:
 #ARCHIVER_MODE[diff-exclude] ?= ".pc autom4te.cache patches"
 #
 # 5) the environment data, similar to 'bitbake -e recipe':
-#ARCHIVER_MODE[dumpdata] = "1"
+#ARCHIVER_MODE[dumpdata] = True
 #
 # 6) the recipe (.bb and .inc):
-#ARCHIVER_MODE[recipe] = "1"
+#ARCHIVER_MODE[recipe] = True
 #
 # 7) Filter the license, the recipe whose license in
 #    COPYLEFT_LICENSE_INCLUDE will be included, and in
