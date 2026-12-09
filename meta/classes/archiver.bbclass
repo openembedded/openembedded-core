@@ -328,7 +328,7 @@ python do_ar_mirror() {
     dl_dir = d.getVar('DL_DIR')
     mirror_exclusions = (d.getVar('ARCHIVER_MIRROR_EXCLUDE') or '').split()
     mirror_mode = d.getVarFlag('ARCHIVER_MODE', 'mirror')
-    have_mirror_tarballs = oe.types.boolean(d.getVar('BB_GENERATE_MIRROR_TARBALLS'))
+    have_mirror_tarballs = d.getBool('BB_GENERATE_MIRROR_TARBALLS')
 
     if mirror_mode == 'combined':
         destdir = d.getVar('ARCHIVER_COMBINED_MIRRORDIR')
@@ -338,7 +338,7 @@ python do_ar_mirror() {
         bb.fatal('Invalid ARCHIVER_MODE[mirror]: %s' % (mirror_mode))
 
     if not have_mirror_tarballs:
-        bb.fatal('Using `ARCHIVER_MODE[src] = "mirror"` depends on setting `BB_GENERATE_MIRROR_TARBALLS = "1"`')
+        bb.fatal('Using `ARCHIVER_MODE[src] = "mirror"` depends on setting `BB_GENERATE_MIRROR_TARBALLS = True`')
 
     def is_excluded(url):
         for prefix in mirror_exclusions:
