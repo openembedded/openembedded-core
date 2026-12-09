@@ -244,7 +244,7 @@ python () {
                 d.setVar('KCONFIG_CONFIG_ROOTDIR', os.path.join("${B}", builddir))
             else:
                 # Disable menuconfig for multiple configs
-                d.setVar('KCONFIG_CONFIG_ENABLE_MENUCONFIG', "false")
+                d.setVar('KCONFIG_CONFIG_ENABLE_MENUCONFIG', False)
 }
 
 uboot_config_get_indexed_value () {
