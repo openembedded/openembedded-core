@@ -300,7 +300,7 @@ pkg_postinst:nscd () {
 }
 
 # Avoid loop dependencies between /bin/sh and libc.so.6
-SKIP_LDCONFIG_POSTINST_FRAGMENT:${PN} = "1"
+SKIP_LDCONFIG_POSTINST_FRAGMENT:${PN} = True
 do_package[vardeps] += "SKIP_LDCONFIG_POSTINST_FRAGMENT:${PN}"
 
 CONFFILES:nscd = "${sysconfdir}/nscd.conf"
