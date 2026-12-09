@@ -24,7 +24,7 @@ SRC_URI:append:libc-musl = " \
            "
 SRC_URI[sha256sum] = "1fdf525f22dcf796d99a99ba3ea00a1f7b1ae5421bc62e8443a708920b99b904"
 
-inherit autotools gettext ptest pkgconfig
+inherit autotools gettext ptest ptest-skip-executable pkgconfig
 
 EXTRA_OECONF = "--program-prefix=eu-"
 
@@ -67,8 +67,8 @@ PTEST_XFAILS:append:libc-musl = " run-large-elf-file.sh run-backtrace-native.sh 
 PTEST_XFAILS:append:libc-musl = "${@bb.utils.contains('DISTRO_FEATURES', 'ld-is-lld', ' run-deleted.sh', '', d)}"
 PTEST_XFAILS:append:libc-musl:aarch64 = " run-deleted.sh"
 
-ELFUTILS_PTEST_SKIP ?= ""
-ELFUTILS_PTEST_SKIP:append:qemuall = " run-stackprof-system.sh"
+PTEST_SKIP_EXECUTABLE_BASEDIR = "${PTEST_PATH}/tests"
+PTEST_SKIP_EXECUTABLE[run-stackprof-system.sh] = "${@ptest_skip_executable_if('qemuall', 'Unreliable under qemu (PR34544)', d)}"
 
 do_install_ptest() {
 	# copy the files which needed by the cases
@@ -109,13 +109,6 @@ do_install_ptest() {
 	sed -i '/^Makefile:/c Makefile:'        ${D}${PTEST_PATH}/tests/Makefile
 	find ${D}${PTEST_PATH} -type f -name *.[hoc] | xargs -i rm {}
 	sed -i -e 's|@XFAIL_TESTS@|${PTEST_XFAILS}|' ${D}${PTEST_PATH}/run-ptest
-}
-
-do_install_ptest:append() {
-	for t in ${ELFUTILS_PTEST_SKIP}; do
-		sed -i -e '\|stackprof-subr.sh|a echo "unreliable under qemu, skipping (PR34544)"; exit 77' \
-			${D}${PTEST_PATH}/tests/$t
-	done
 }
 
 EXTRA_OEMAKE:class-native = ""
