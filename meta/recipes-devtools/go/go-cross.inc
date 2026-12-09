@@ -10,7 +10,7 @@ CCACHE_DISABLE = True
 export GOCACHE = "${B}/.cache"
 CC = "${@d.getVar('BUILD_CC').strip()}"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 do_compile() {
 	export CC_FOR_${TARGET_GOTUPLE}="${TARGET_PREFIX}gcc ${TARGET_CC_ARCH} --sysroot=${STAGING_DIR_TARGET}"

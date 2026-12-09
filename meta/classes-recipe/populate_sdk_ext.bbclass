@@ -841,7 +841,7 @@ do_populate_sdk_ext[vardeps] += "copy_buildsystem \
 # Since any change in the metadata of any layer should cause a rebuild of the
 # sdk(since the layers are put in the sdk) set the task to nostamp so it
 # always runs.
-do_populate_sdk_ext[nostamp] = "1"
+do_populate_sdk_ext[nostamp] = True
 
 SDKEXTDEPLOYDIR = "${WORKDIR}/deploy-${PN}-populate-sdk-ext"
 

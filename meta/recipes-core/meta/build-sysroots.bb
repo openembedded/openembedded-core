@@ -27,7 +27,7 @@ python do_build_native_sysroot () {
     staging_populate_sysroot_dir(targetsysroot, nativesysroot, True, d)
 }
 do_build_native_sysroot[cleandirs] = "${STANDALONE_SYSROOT_NATIVE}"
-do_build_native_sysroot[nostamp] = "1"
+do_build_native_sysroot[nostamp] = True
 do_build_native_sysroot[lockfiles] = "${WORKDIR}/build-sysroots.lock"
 addtask do_build_native_sysroot before do_build
 
@@ -39,7 +39,7 @@ python do_build_target_sysroot () {
     staging_populate_sysroot_dir(targetsysroot, nativesysroot, False, d)
 }
 do_build_target_sysroot[cleandirs] = "${STANDALONE_SYSROOT}"
-do_build_target_sysroot[nostamp] = "1"
+do_build_target_sysroot[nostamp] = True
 do_build_target_sysroot[lockfiles] = "${WORKDIR}/build-sysroots.lock"
 addtask do_build_target_sysroot before do_build
 

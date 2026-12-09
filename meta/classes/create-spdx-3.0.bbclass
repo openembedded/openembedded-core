@@ -321,7 +321,7 @@ python do_create_recipe_sbom() {
 
 SSTATETASKS += "do_create_recipe_sbom"
 do_create_recipe_sbom[recrdeptask] = "do_create_recipe_spdx"
-do_create_recipe_sbom[nostamp] = "1"
+do_create_recipe_sbom[nostamp] = True
 do_create_recipe_sbom[sstate-inputdirs] = "${SPDXRECIPESBOMDEPLOY}"
 do_create_recipe_sbom[sstate-outputdirs] = "${DEPLOY_DIR_IMAGE}"
 do_create_recipe_sbom[file-checksums] += "${SPDX3_DEP_FILES}"

@@ -206,7 +206,7 @@ python externalsrc_compile_prefunc() {
 }
 
 do_buildclean[dirs] = "${S} ${B}"
-do_buildclean[nostamp] = "1"
+do_buildclean[nostamp] = True
 do_buildclean[doc] = "Call 'make clean' or equivalent in ${B}"
 externalsrc_do_buildclean() {
 	if [ -e Makefile -o -e makefile -o -e GNUmakefile ]; then

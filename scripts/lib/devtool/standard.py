@@ -464,7 +464,7 @@ def _extract_source(srctree, keep_temp, devbranch, sync, config, basepath, works
                 raise DevtoolError("output path %s already exists and is "
                                    "non-empty" % srctree)
 
-        if 'noexec' in (d.getVarFlags('do_unpack', False) or []):
+        if d.getBoolFlag('do_unpack', 'noexec', False):
             raise DevtoolError("The %s recipe has do_unpack disabled, unable to "
                                "extract source" % pn, 4)
 
@@ -554,7 +554,7 @@ def _extract_source(srctree, keep_temp, devbranch, sync, config, basepath, works
             else:
                 task = 'do_patch'
 
-                if 'noexec' in (d.getVarFlags(task, False) or []) or 'task' not in (d.getVarFlags(task, False) or []):
+                if d.getBoolFlag(task, 'noexec', False) or not d.getBoolFlag(task, 'task', False):
                     logger.info('The %s recipe has %s disabled. Running only '
                                        'do_configure task dependencies' % (pn, task))
 
@@ -575,7 +575,7 @@ def _extract_source(srctree, keep_temp, devbranch, sync, config, basepath, works
         if not res:
             raise DevtoolError('Extracting source for %s failed' % pn)
 
-        if not is_kernel_yocto and ('noexec' in (d.getVarFlags('do_patch', False) or []) or 'task' not in (d.getVarFlags('do_patch', False) or [])):
+        if not is_kernel_yocto and (d.getBoolFlag('do_patch', 'noexec', False) or not d.getBoolFlag('do_patch', 'task', False)):
             workshareddir = d.getVar('S')
             if os.path.islink(srctree):
                 os.unlink(srctree)

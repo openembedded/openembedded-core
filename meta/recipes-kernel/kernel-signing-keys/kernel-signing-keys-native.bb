@@ -22,11 +22,11 @@ DEPENDS += "openssl-native"
 
 inherit native
 
-do_fetch[noexec] = "1"
-do_unpack[noexec] = "1"
-do_patch[noexec] = "1"
-do_configure[noexec] = "1"
-do_install[noexec] = "1"
+do_fetch[noexec] = True
+do_unpack[noexec] = True
+do_patch[noexec] = True
+do_configure[noexec] = True
+do_install[noexec] = True
 
 do_compile() {
 	if [ "${@d.getBool('UBOOT_SIGN_ENABLE')}" = "False" ] && [ "${FIT_GENERATE_KEYS}" = "1" ]; then

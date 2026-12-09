@@ -33,7 +33,7 @@ TEST_EXPORT_DEPENDS += "${@bb.utils.contains('TEST_EXPORT_SDK_ENABLED', '1', 'te
 TEST_EXPORT_LOCK = "${TMPDIR}/testimage.lock"
 
 addtask testexport
-do_testexport[nostamp] = "1"
+do_testexport[nostamp] = True
 do_testexport[depends] += "${TEST_EXPORT_DEPENDS} ${TESTIMAGEDEPENDS}"
 do_testexport[lockfiles] += "${TEST_EXPORT_LOCK}"
 

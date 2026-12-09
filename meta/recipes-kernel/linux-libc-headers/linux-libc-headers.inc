@@ -66,9 +66,9 @@ S = "${UNPACKDIR}/linux-${PV}"
 
 EXTRA_OEMAKE = " ARCH="${@oe.kernel.map_kernel_arch(d)}" HOSTCC="${BUILD_CC}" HOSTCPP="${BUILD_CPP}""
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 do_install() {
 	oe_runmake headers_install INSTALL_HDR_PATH=${D}${exec_prefix}

@@ -163,7 +163,7 @@ class BBLock(OESelftestTestCase):
                         task = line.split()[0]
                         if "setscene" in task:
                             continue
-                        if d.getVarFlag(task, "nostamp"):
+                        if d.getBoolFlag(task, "nostamp"):
                             continue
                         tasks.append(task)
 

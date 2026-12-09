@@ -14,7 +14,7 @@
 ## To perform the update: bitbake -c update_crates recipe-name
 
 addtask do_update_crates after do_patch
-do_update_crates[nostamp] = "1"
+do_update_crates[nostamp] = True
 do_update_crates[doc] = "Update the recipe by reading Cargo.lock and write in ${THISDIR}/${BPN}-crates.inc"
 
 RECIPE_UPGRADE_EXTRA_TASKS += "do_update_crates"

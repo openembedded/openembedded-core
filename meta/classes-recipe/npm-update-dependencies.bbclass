@@ -15,7 +15,7 @@
 ## To perform the update: bitbake -c update_npm_deps recipe-name
 
 addtask do_update_npm_deps after do_patch
-do_update_npm_deps[nostamp] = "1"
+do_update_npm_deps[nostamp] = True
 do_update_npm_deps[doc] = "Update the recipe by reading npm-shrinkwrap.json and write in ${THISDIR}/${BPN}-npm-deps.inc"
 
 RECIPE_UPGRADE_EXTRA_TASKS += "do_update_npm_deps"

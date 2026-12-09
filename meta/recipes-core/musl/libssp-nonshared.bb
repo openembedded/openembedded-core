@@ -15,7 +15,7 @@ DEPENDS = "virtual/cross-binutils \
            virtual/cross-cc \
 "
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 S = "${UNPACKDIR}"
 

@@ -133,8 +133,8 @@ python do_testimage() {
 }
 
 addtask testimage
-do_testimage[nostamp] = "1"
-do_testimage[network] = "1"
+do_testimage[nostamp] = True
+do_testimage[network] = True
 do_testimage[depends] += "${TESTIMAGEDEPENDS}"
 do_testimage[lockfiles] += "${TESTIMAGELOCK}"
 

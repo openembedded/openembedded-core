@@ -11,7 +11,7 @@ require conf/distro/include/ptest-packagelists.inc
 # Include the full set of ptests
 PTESTS = "${PTESTS_FAST} ${PTESTS_SLOW}"
 
-do_testimage[noexec] = "1"
+do_testimage[noexec] = True
 do_testimage[depends] = "${@' '.join(['core-image-ptest-'+x+':do_testimage' for x in d.getVar('PTESTS').split()])}"
 
 do_build[depends] = "${@' '.join(['core-image-ptest-'+x+':do_build' for x in d.getVar('PTESTS').split()])}"

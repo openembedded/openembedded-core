@@ -1596,7 +1596,7 @@ python () {
                 issues.append(var)
 
         if bb.utils.contains('ERROR_QA', 'host-user-contaminated', True, False, d) or bb.utils.contains('WARN_QA', 'host-user-contaminated', True, False, d):
-            d.setVarFlag('do_package_qa', 'fakeroot', '1')
+            d.setVarFlag('do_package_qa', 'fakeroot', True)
             d.appendVarFlag('do_package_qa', 'depends', ' virtual/fakeroot-native:do_populate_sysroot')
     else:
         d.setVarFlag('do_package_qa', 'rdeptask', '')

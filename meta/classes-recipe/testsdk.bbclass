@@ -41,15 +41,15 @@ python do_testsdk() {
     import_and_run('TESTSDK_CLASS_NAME', d)
 }
 addtask testsdk
-do_testsdk[nostamp] = "1"
-do_testsdk[network] = "1"
+do_testsdk[nostamp] = True
+do_testsdk[network] = True
 
 python do_testsdkext() {
     import_and_run('TESTSDKEXT_CLASS_NAME', d)
 }
 addtask testsdkext
-do_testsdkext[nostamp] = "1"
-do_testsdkext[network] = "1"
+do_testsdkext[nostamp] = True
+do_testsdkext[network] = True
 
 python () {
     if d.getBool("TESTIMAGE_AUTO"):
