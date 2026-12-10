@@ -50,11 +50,14 @@ class CommonCheckLayer(OECheckLayerTestCase):
             print("Layer README references another README; skipping further README checks.")
             return
 
-        self.assertIn('maintainer', data.lower(), msg="No maintainer info found in README.")
-        self.assertIn('patch', data.lower(), msg="No patching information found in README.")
+        if 'maintainer' not in data.lower():
+            self.fail("No maintainer info found in %s." % readme_file)
+        if 'patch' not in data.lower():
+            self.fail("No patching info found in %s." % readme_file)
         # Check that there is an email address in the README
         email_regex = re.compile(r"[^@]+@[^@]+")
-        self.assertTrue(email_regex.search(data), msg="No email address found in README.")
+        if not email_regex.search(data):
+            self.fail("No email address found in %s." % readme_file)
 
     def find_file_by_name(self, globs):
         """
