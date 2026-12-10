@@ -186,8 +186,8 @@ def main():
         if layer['type'] not in (LayerType.CORE, ) and check_bblayers(bblayersconf, layer['path'], logger):
             logger.info("%s already in %s. To capture initial signatures, layer under test should not present "
                "in BBLAYERS. Please remove %s from BBLAYERS." % (layer['name'], bblayersconf, layer['name']))
-            results[layer['name']] = None
-            results_status[layer['name']] = 'SKIPPED (Layer under test should not present in BBLAYERS)'
+            results[layer['path']] = None
+            results_status[layer['path']] = 'SKIPPED (Layer under test should not present in BBLAYERS)'
             continue
 
         logger.info('')
@@ -202,16 +202,16 @@ def main():
                     break
         if missing_dependencies:
             logger.info('Skipping %s due to missing dependencies.' % layer['name'])
-            results[layer['name']] = None
-            results_status[layer['name']] = 'SKIPPED (Missing dependencies)'
+            results[layer['path']] = None
+            results_status[layer['path']] = 'SKIPPED (Missing dependencies)'
             layers_tested = layers_tested + 1
             continue
 
         if any(map(lambda additional_layer: not add_layers(bblayersconf, [additional_layer], logger),
                    additional_layers)):
             logger.info('Skipping %s due to missing additional layers.' % layer['name'])
-            results[layer['name']] = None
-            results_status[layer['name']] = 'SKIPPED (Missing additional layers)'
+            results[layer['path']] = None
+            results_status[layer['path']] = 'SKIPPED (Missing additional layers)'
             layers_tested = layers_tested + 1
             continue
 
@@ -227,22 +227,22 @@ def main():
                     raise RuntimeError(error)
         except RuntimeError as e:
             logger.info(str(e))
-            results[layer['name']] = None
-            results_status[layer['name']] = 'FAIL (Generating world signatures)'
+            results[layer['path']] = None
+            results_status[layer['path']] = 'FAIL (Generating world signatures)'
             layers_tested = layers_tested + 1
             continue
         td['machines'] = args.machines
 
         if not add_layers(bblayersconf, [layer], logger):
             logger.info('Skipping %s ???.' % layer['name'])
-            results[layer['name']] = None
-            results_status[layer['name']] = 'SKIPPED (Unknown)'
+            results[layer['path']] = None
+            results_status[layer['path']] = 'SKIPPED (Unknown)'
             layers_tested = layers_tested + 1
             continue
 
         result = test_layer(td, layer, args.test_software_layer_signatures, args.run_tests)
-        results[layer['name']] = result
-        results_status[layer['name']] = 'PASS' if results[layer['name']].wasSuccessful() else 'FAIL'
+        results[layer['path']] = result
+        results_status[layer['path']] = 'PASS' if results[layer['path']].wasSuccessful() else 'FAIL'
         layers_tested = layers_tested + 1
 
     ret = 0
@@ -250,9 +250,10 @@ def main():
         logger.info('')
         logger.info('Summary of results:')
         logger.info('')
-        for layer_name in results_status:
-            logger.info('%s ... %s' % (layer_name, results_status[layer_name]))
-            if not results[layer_name] or not results[layer_name].wasSuccessful():
+        for layer in layers:
+            path = layer['path']
+            logger.info('%s ... %s' % (layer['name'], results_status[path]))
+            if not results[path] or not results[path].wasSuccessful():
                 ret = 2 # ret = 1 used for initialization errors
 
     cleanup_bblayers(None, None)
