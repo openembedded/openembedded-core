@@ -138,11 +138,6 @@ class CommonCheckLayer(OECheckLayerTestCase):
                 msg="Found following patches with malformed or missing upstream status:\n%s" % '\n'.join([str(patch) for patch in patches]))
 
     def test_signatures(self):
-        if self.tc.layer['type'] == LayerType.SOFTWARE and \
-           not self.tc.test_software_layer_signatures:
-            raise unittest.SkipTest("Not testing for signature changes in a software layer %s." \
-                     % self.tc.layer['name'])
-
         if self.world_sigs is None:
             raise RuntimeError(self.world_error)
         msg = compare_signatures(self.td['sigs'], self.world_sigs)
