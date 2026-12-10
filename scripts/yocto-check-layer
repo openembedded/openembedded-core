@@ -24,7 +24,7 @@ import scriptpath
 scriptpath.add_oe_lib_path()
 scriptpath.add_bitbake_lib_path()
 
-from checklayer import LayerType, detect_layers, add_layers, add_layer_dependencies, get_layer_dependencies, get_signatures, check_bblayers, sanity_check_layers
+from checklayer import detect_layers, add_layers, add_layer_dependencies, get_layer_dependencies, get_signatures, check_bblayers, sanity_check_layers
 from oeqa.utils.commands import get_bb_vars
 
 PROGNAME = 'yocto-check-layer'
@@ -46,22 +46,6 @@ def dump_layer_debug(layer):
     logger.debug("Found layer %s (%s)" % (layer["name"], layer["path"]))
     if "layername" in layer:
         logger.debug("%s layer name: %s" % (layer["name"], layer["layername"]))
-
-def validate_layers(layers):
-    valid_layers = []
-    for layer in layers:
-        if layer['type'] == LayerType.ERROR_BSP_DISTRO:
-            logger.error("%s: Can't be DISTRO and BSP type at the same time."\
-                     " Both conf/distro and conf/machine folders were found."\
-                     % layer['name'])
-        elif layer['type'] == LayerType.ERROR_NO_LAYER_CONF:
-            logger.info("%s: Doesn't have conf/layer.conf file, so ignoring"\
-                     % layer['name'])
-        else:
-            logger.info("%s: %s, %s" % (layer['name'], layer['type'],
-                layer['path']))
-            valid_layers.append(layer)
-    return valid_layers
 
 def main():
     parser = argparse.ArgumentParser(
@@ -136,7 +120,8 @@ def main():
         return 1
 
     logger.info("Detected layers:")
-    layers = validate_layers(layers)
+    for layer in layers:
+        logger.info("%s: %s" % (layer['name'], layer['path']))
     # Keep dep_layers in sync when it previously shared the layers list.
     if not args.dependency:
         dep_layers = layers
@@ -170,13 +155,16 @@ def main():
     results_status = collections.OrderedDict()
 
     for layer in layers:
-        if layer['type'] in (LayerType.ERROR_NO_LAYER_CONF, LayerType.ERROR_BSP_DISTRO):
+        if not layer["is_valid"]:
+            logger.info('Skipping invalid layer %s.' % layer['name'])
+            results[layer['path']] = None
+            results_status[layer['path']] = 'FAIL (Invalid layer)'
             continue
 
         # Reset to a clean backup copy for each run
         shutil.copyfile(bblayersconf + '.backup', bblayersconf)
 
-        if layer['type'] not in (LayerType.CORE, ) and check_bblayers(bblayersconf, layer['path'], logger):
+        if layer['layername'] != "oe-core" and check_bblayers(bblayersconf, layer['path'], logger):
             logger.info("%s already in %s. To capture initial signatures, layer under test should not present "
                "in BBLAYERS. Please remove %s from BBLAYERS." % (layer['name'], bblayersconf, layer['name']))
             results[layer['path']] = None
@@ -184,8 +172,7 @@ def main():
             continue
 
         logger.info('')
-        logger.info("Setting up for %s(%s), %s" % (layer['name'], layer['type'],
-            layer['path']))
+        logger.info("Setting up for %s, %s" % (layer['name'], layer['path']))
 
         missing_dependencies = not add_layer_dependencies(bblayersconf, layer, dep_layers, logger)
         if not missing_dependencies:

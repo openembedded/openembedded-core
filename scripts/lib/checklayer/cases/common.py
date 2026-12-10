@@ -7,7 +7,7 @@ import glob
 import os
 import unittest
 import re
-from checklayer import get_signatures, LayerType, check_command, compare_signatures, get_git_toplevel
+from checklayer import get_signatures, check_command, compare_signatures, get_git_toplevel
 from checklayer.case import OECheckLayerTestCase
 
 class CommonCheckLayer(OECheckLayerTestCase):
@@ -27,7 +27,7 @@ class CommonCheckLayer(OECheckLayerTestCase):
         5. The README contains at least one email address
         If the README references another README file, steps 3, 4, and 5 are skipped.
         """
-        if self.tc.layer['type'] == LayerType.CORE:
+        if self.tc.layer["layername"] == "oe-core":
             raise unittest.SkipTest("Core layer's README is top level")
 
         # The top-level README file may have a suffix (like README.rst or README.txt).
@@ -82,7 +82,7 @@ class CommonCheckLayer(OECheckLayerTestCase):
         Test that the layer has a SECURITY.md (or similar) file, either in the
         layer itself or at the top of the containing git repository.
         """
-        if self.tc.layer["type"] == LayerType.CORE:
+        if self.tc.layer["layername"] == "oe-core":
             raise unittest.SkipTest("Core layer's SECURITY is top level")
 
         filename = self.find_file_by_name(("SECURITY", "SECURITY.*"))
@@ -151,3 +151,8 @@ class CommonCheckLayer(OECheckLayerTestCase):
     def test_layerseries_compat(self):
         self.assertTrue(self.tc.layer['compat'], "Layer %s (%s) does not set compatible oe-core versions via LAYERSERIES_COMPAT." \
              % (self.tc.layer['layername'], self.tc.layer['name']))
+
+    def test_not_bsp_and_distro(self):
+        if (self.tc.layer["is_bsp"] and self.tc.layer["is_distro"]) \
+                and not self.tc.layer["layername"] == "oe-core":
+            self.fail("Layer %s is both a BSP and a DISTRO layer, this is not valid." % self.tc.layer["name"])

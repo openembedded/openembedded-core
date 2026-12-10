@@ -12,14 +12,6 @@ from enum import Enum
 
 import bb.tinfoil
 
-class LayerType(Enum):
-    BSP = 0
-    DISTRO = 1
-    SOFTWARE = 2
-    CORE = 3
-    ERROR_NO_LAYER_CONF = 98
-    ERROR_BSP_DISTRO = 99
-
 def _get_configurations(path):
     configs = []
 
@@ -84,43 +76,30 @@ def _detect_layer(layer_path):
     layer['name'] = layer_name
     layer['path'] = layer_path
     layer['conf'] = {}
+    layer['is_bsp'] = False
+    layer['is_distro'] = False
+    layer['is_valid'] = False
 
     if not os.path.isfile(os.path.join(layer_path, 'conf', 'layer.conf')):
-        layer['type'] = LayerType.ERROR_NO_LAYER_CONF
         return layer
+    layer['is_valid'] = True
 
     machine_conf = os.path.join(layer_path, 'conf', 'machine')
     distro_conf = os.path.join(layer_path, 'conf', 'distro')
 
-    is_bsp = False
-    is_distro = False
-
     if os.path.isdir(machine_conf):
         machines = _get_configurations(machine_conf)
         if machines:
-            is_bsp = True
+            layer['is_bsp'] = True
+            layer['conf']['machines'] = machines
 
     if os.path.isdir(distro_conf):
         distros = _get_configurations(distro_conf)
         if distros:
-            is_distro = True
+            layer['is_distro'] = True
+            layer['conf']['distros'] = distros
 
     layer.update(_get_layer_info(layer['path']))
-
-    if layer_name == "meta" and layer['layername'] == "oe-core":
-        layer['type'] = LayerType.CORE
-        layer['conf']['machines'] = machines
-        layer['conf']['distros'] = distros
-    elif is_bsp and is_distro:
-        layer['type'] = LayerType.ERROR_BSP_DISTRO
-    elif is_bsp:
-        layer['type'] = LayerType.BSP
-        layer['conf']['machines'] = machines
-    elif is_distro:
-        layer['type'] = LayerType.DISTRO
-        layer['conf']['distros'] = distros
-    else:
-        layer['type'] = LayerType.SOFTWARE
 
     return layer
 

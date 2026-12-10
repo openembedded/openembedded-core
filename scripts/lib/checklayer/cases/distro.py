@@ -5,13 +5,12 @@
 
 import unittest
 
-from checklayer import LayerType
 from checklayer.case import OECheckLayerTestCase
 
 class DistroCheckLayer(OECheckLayerTestCase):
     @classmethod
     def setUpClass(self):
-        if self.tc.layer['type'] not in (LayerType.DISTRO, LayerType.CORE):
+        if not self.tc.layer["is_distro"]:
             raise unittest.SkipTest("DistroCheckLayer: Layer %s isn't Distro one." %\
                 self.tc.layer['name'])
 
