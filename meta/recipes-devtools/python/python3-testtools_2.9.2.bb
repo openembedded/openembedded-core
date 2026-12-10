@@ -8,7 +8,7 @@ DEPENDS += "python3-hatch-vcs-native"
 
 inherit pypi python_hatchling
 
-SRC_URI[sha256sum] = "39ad9eb9e1b935d6838f4b3aee4d6e72db65df5602f6feda998dbb4fe8de0b19"
+SRC_URI[sha256sum] = "64f35fc503ac0e51310e0be9f4336533d26e375f343fda39da72c62d4b9ddb6e"
 
 RDEPENDS:${PN} += "\
     python3-compression \
