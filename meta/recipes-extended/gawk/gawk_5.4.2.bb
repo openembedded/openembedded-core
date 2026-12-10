@@ -31,7 +31,7 @@ SRC_URI = "${GNU_MIRROR}/gawk/gawk-${PV}.tar.xz \
            file://0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch \
            "
 
-SRC_URI[sha256sum] = "07f6f7342b7febe4313fc2c2542ad93d64fe20ad8717200109f105a826f5fd37"
+SRC_URI[sha256sum] = "b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a"
 
 inherit autotools gettext texinfo update-alternatives
 
@@ -67,7 +67,7 @@ do_install_ptest() {
 	ln -s ${bindir}/gawk ${D}${PTEST_PATH}/gawk
 	# The list of tests is all targets in Maketests, apart from the dummy Gt-dummy
 	TESTS=$(awk -F: '$1 == "Gt-dummy" { next } /[[:alnum:]]+:$/ { print $1 }' ${S}/test/Maketests)
-	for i in $TESTS Maketests inclib.awk; do
+	for i in $TESTS Maketests inclib.awk checkmany.sh; do
 		cp ${S}/test/$i* ${D}${PTEST_PATH}/test
 	done
 	sed -i \
@@ -92,7 +92,11 @@ do_install_ptest() {
 	# Reported upstream: https://lists.gnu.org/archive/html/bug-gawk/2021-02/msg00005.html
 	rm -f ${D}${PTEST_PATH}/test/clos1way2.*
 	rm -f ${D}${PTEST_PATH}/test/clos1way6.*
-	for t in time timeout randtest clos1way2 clos1way6; do
+	# Requires an old 8 bit greek locale with euro sign, which does exist (in glibc only), but
+	# even in glibc its name is not matching what upstream uses or Debian generates
+	# (so easier to just disable).
+	rm -f ${D}${PTEST_PATH}/test/greek-8bit.*
+	for t in time timeout randtest clos1way2 clos1way6 greek-8bit; do
 		echo $t >> ${D}${PTEST_PATH}/test/skipped.txt
 	done
 }
@@ -105,7 +109,9 @@ do_install_ptest:append:libc-musl() {
 	# The below two need LANG=C inside the make rule for musl
 	rm -f ${D}${PTEST_PATH}/test/rebt8b1.*
 	rm -f ${D}${PTEST_PATH}/test/regx8bit.*
-	for t in backsmalls1 commas rebt8b1 regx8bit; do
+	# Needs en_US.UTF-8 but then does not work with musl
+	rm -f ${D}${PTEST_PATH}/test/case-check.*
+	for t in backsmalls1 commas rebt8b1 regx8bit case-check; do
 		echo $t >> ${D}${PTEST_PATH}/test/skipped.txt
 	done
 }

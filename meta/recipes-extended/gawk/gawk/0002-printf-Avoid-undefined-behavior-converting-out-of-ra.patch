@@ -1,4 +1,4 @@
-From e00db6a8ee76f2618f38c0dde477cb111fb0df41 Mon Sep 17 00:00:00 2001
+From ad870ae0dd773aef358ad004befbdef920bfb836 Mon Sep 17 00:00:00 2001
 From: Khem Raj <khem.raj@oss.qualcomm.com>
 Date: Fri, 16 Oct 2026 08:14:03 +0000
 Subject: [PATCH] printf: Avoid undefined behavior converting out of range
@@ -22,13 +22,13 @@ Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
  1 file changed, 12 insertions(+), 17 deletions(-)
 
 diff --git a/printf.c b/printf.c
-index 0264692..dd80b80 100644
+index 0264692..28463e6 100644
 --- a/printf.c
 +++ b/printf.c
 @@ -925,26 +925,21 @@ format_integer_digits(NODE *arg, struct flags *flags, bool *used_float)
  		// octal or hex or unsigned decimal
  		chbuf = (flags->format == 'X' ? Uchbuf : lchbuf);
-
+ 
 -		if (tmpval < 0) {
 -			uval = (uintmax_t) (intmax_t) tmpval;
 -			if ((AWKNUM)(intmax_t)uval != double_to_int(tmpval)) {
@@ -50,12 +50,12 @@ index 0264692..dd80b80 100644
 +			flags->format = 'g';
 +			free((void *) buf);
 +			*used_float = true;
-
+ 
 -				return format_float(arg, flags);
 -			}
 +			return format_float(arg, flags);
  		}
-
+ 
 +		if (tmpval < 0)
 +			uval = (uintmax_t) (intmax_t) tmpval;
 +		else
@@ -64,6 +64,3 @@ index 0264692..dd80b80 100644
  		// generate the digits backwards.
  		do {
  			if (cp >= buf + buflen)
---
-2.43.0
-
