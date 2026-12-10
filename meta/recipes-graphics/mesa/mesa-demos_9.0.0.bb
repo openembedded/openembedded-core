@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = "file://src/xdemos/glxgears.c;beginline=1;endline=5;md5=2c456
 
 SRC_URI = "git://gitlab.freedesktop.org/mesa/demos.git;protocol=https;branch=main"
 
-SRCREV = "649baedafcb90313ade69909fdef1ee156ab5f8d"
+SRCREV = "0f757c7b016a5df22fb163d7f21a73ea7db47d5b"
 
 # This recipe doesn't plan to make more releases, so track upstream git commits
 PV .= "+git"
