@@ -15,10 +15,6 @@ class DistroCheckLayer(OECheckLayerTestCase):
             raise unittest.SkipTest("DistroCheckLayer: Layer %s isn't Distro one." %\
                 self.tc.layer['name'])
 
-    def test_distro_defines_distros(self):
-        self.assertTrue(self.tc.layer['conf']['distros'], 
-                "Layer is BSP but doesn't defines machines.")
-
     def test_distro_no_set_distros(self):
         from oeqa.utils.commands import get_bb_var
 

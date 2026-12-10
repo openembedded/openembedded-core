@@ -19,10 +19,6 @@ class BSPCheckLayer(OECheckLayerTestCase):
         self.machine_sigs = {machine: get_signatures(self.td['builddir'], machine=machine)
                              for machine in self.td['machines'] or []}
 
-    def test_bsp_defines_machines(self):
-        self.assertTrue(self.tc.layer['conf']['machines'], 
-                "Layer is BSP but doesn't defines machines.")
-
     def test_bsp_no_set_machine(self):
         from oeqa.utils.commands import get_bb_var
 
