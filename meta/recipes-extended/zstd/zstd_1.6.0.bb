@@ -15,6 +15,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=0822a32f7acdbe013606746641746ee8 \
 SRC_URI = "git://github.com/facebook/zstd.git;branch=release;protocol=https;tag=v${PV} \
            file://run-ptest \
            file://0001-cli-tests-skip-zstd-max-level-when-memory-is-insuffi.patch \
+           file://0001-tests-zstdless.sh-suppress-non-zero-exit-code-when-r.patch \
            "
 
 SRCREV = "916e8e70b33317d469a41ee837e47317807815c8"
