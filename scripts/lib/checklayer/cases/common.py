@@ -38,7 +38,7 @@ class CommonCheckLayer(OECheckLayerTestCase):
         # There might be more than one file matching the file pattern above
         # (for example, README.rst and README-COPYING.rst). The one with the shortest
         # name is considered the "main" one.
-        readme_file = sorted(readme_files)[0]
+        readme_file = min(readme_files, key=len)
         data = ''
         with open(readme_file, 'r') as f:
             data = f.read()
