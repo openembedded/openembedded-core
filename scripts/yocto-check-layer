@@ -175,7 +175,6 @@ def main():
     results = collections.OrderedDict()
     results_status = collections.OrderedDict()
 
-    layers_tested = 0
     for layer in layers:
         if layer['type'] in (LayerType.ERROR_NO_LAYER_CONF, LayerType.ERROR_BSP_DISTRO):
             continue
@@ -204,7 +203,6 @@ def main():
             logger.info('Skipping %s due to missing dependencies.' % layer['name'])
             results[layer['path']] = None
             results_status[layer['path']] = 'SKIPPED (Missing dependencies)'
-            layers_tested = layers_tested + 1
             continue
 
         if any(map(lambda additional_layer: not add_layers(bblayersconf, [additional_layer], logger),
@@ -212,7 +210,6 @@ def main():
             logger.info('Skipping %s due to missing additional layers.' % layer['name'])
             results[layer['path']] = None
             results_status[layer['path']] = 'SKIPPED (Missing additional layers)'
-            layers_tested = layers_tested + 1
             continue
 
         logger.info('Getting initial bitbake variables ...')
@@ -229,7 +226,6 @@ def main():
             logger.info(str(e))
             results[layer['path']] = None
             results_status[layer['path']] = 'FAIL (Generating world signatures)'
-            layers_tested = layers_tested + 1
             continue
         td['machines'] = args.machines
 
@@ -237,24 +233,23 @@ def main():
             logger.info('Skipping %s ???.' % layer['name'])
             results[layer['path']] = None
             results_status[layer['path']] = 'SKIPPED (Unknown)'
-            layers_tested = layers_tested + 1
             continue
 
         result = test_layer(td, layer, args.test_software_layer_signatures, args.run_tests)
         results[layer['path']] = result
         results_status[layer['path']] = 'PASS' if results[layer['path']].wasSuccessful() else 'FAIL'
-        layers_tested = layers_tested + 1
 
+    # Every layer gets a result, and only succeed if all of them passed.
+    # ret = 1 is used for initialization errors.
     ret = 0
-    if layers_tested:
-        logger.info('')
-        logger.info('Summary of results:')
-        logger.info('')
-        for layer in layers:
-            path = layer['path']
-            logger.info('%s ... %s' % (layer['name'], results_status[path]))
-            if not results[path] or not results[path].wasSuccessful():
-                ret = 2 # ret = 1 used for initialization errors
+    logger.info('')
+    logger.info('Summary of results:')
+    logger.info('')
+    for layer in layers:
+        path = layer['path']
+        logger.info('%s ... %s' % (layer['name'], results_status[path]))
+        if not results[path] or not results[path].wasSuccessful():
+            ret = 2
 
     cleanup_bblayers(None, None)
 
