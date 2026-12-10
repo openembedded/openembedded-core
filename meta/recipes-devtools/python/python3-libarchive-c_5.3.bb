@@ -5,18 +5,16 @@ HOMEPAGE = "https://github.com/Changaco/python-libarchive-c"
 LICENSE = "CC0-1.0"
 LIC_FILES_CHKSUM = "file://LICENSE.md;md5=bcab380227a83bc147350b40a81e6ffc"
 
-SRC_URI += " \
-        file://new-libarchive.patch \
-        file://0001-fix-tests-for-libarchive-3.8.10.patch \
-        file://0001-ffi-Insert-a-replacable-anchor-for-find_library.patch \
-        file://run-ptest \
-"
+SRC_URI += "file://0001-fix-tests-for-libarchive-3.8.10.patch \
+           file://0001-ffi-Insert-a-replacable-anchor-for-find_library.patch \
+           file://run-ptest \
+           file://0001-tests-test_entry.py-disable-digests-test.patch \
+           file://0002-tests-test_rwx.py-do-not-expect-an-exception-when-ad.patch \
+           "
 
 inherit pypi setuptools3 ptest-python-pytest
 
-PYPI_PACKAGE_SDIST = "libarchive-c"
-
-SRC_URI[sha256sum] = "7bcce24ea6c0fa3bc62468476c6d2f6264156db2f04878a372027c10615a2721"
+SRC_URI[sha256sum] = "5ddb42f1a245c927e7686545da77159859d5d4c6d00163c59daff4df314dae82"
 
 DEPENDS += "patchelf-native libarchive"
 # Avoid using find_library API which needs ldconfig and ld/objdump
