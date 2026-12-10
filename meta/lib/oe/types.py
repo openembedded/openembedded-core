@@ -87,7 +87,13 @@ def regex(value, regexflags=None):
 
     The variable can then be used with :py:func:`oe.data.typed_value`.
 
-    For example::
+    For example:
+
+    ..
+       Shown as text: the Pygments BitBake lexer misreads this block because of
+       the regular expression.
+
+    .. code-block:: text
 
         FOO = "^foo[0-9]+$"
         FOO[type] = "regex"
