@@ -434,7 +434,7 @@ class FitImageTestCase(OESelftestTestCase):
 
     # Variables of the test-dtbs-as-ext recipe describing the DTBs it provides
     EXT_DTB_RECIPE = "test-dtbs-as-ext"
-    EXT_DTB_VARS = ('DT_FILES', 'TEST_DTB_SYMLINKS')
+    EXT_DTB_VARS = ('DT_FILES', 'TEST_DTB_SYMLINKS', 'TEST_EXTRA_DTB')
 
     @staticmethod
     def _get_external_dtb_files(bb_vars):
@@ -444,6 +444,8 @@ class FitImageTestCase(OESelftestTestCase):
         kernel-fit-image.bbclass sorts the files of EXTERNAL_KERNEL_DEVICETREE.
         """
         dtbs = (bb_vars.get('DT_FILES') or "").split()
+        if bb_vars.get('TEST_EXTRA_DTB'):
+            dtbs.append(bb_vars['TEST_EXTRA_DTB'])
         aliases = dict(s.split(':', 1) for s in (bb_vars.get('TEST_DTB_SYMLINKS') or "").split())
         return sorted(dtbs), dict(sorted(aliases.items()))
 
@@ -468,8 +470,12 @@ class FitImageTestCase(OESelftestTestCase):
             for dtb in kernel_devicetree.split():
                 dtb_name = os.path.basename(dtb)
                 mapped_name = FitImageTestCase._apply_dtbvendored(bb_vars, dtb)
-                # External DTBs override kernel DTBs with the same file name
-                if dtb_name not in ext_dtbs and dtb_name not in ext_aliases:
+                # External DTBs override kernel DTBs with the same file name.
+                # The vendored configuration name is kept as an alias.
+                if dtb_name in ext_dtbs or dtb_name in ext_aliases:
+                    if mapped_name != dtb_name:
+                        dtb_aliases[mapped_name] = ext_aliases.get(dtb_name, dtb_name)
+                else:
                     all_dtbs.append(mapped_name)
         all_dtbs += ext_dtbs
         return (all_dtbs, dtb_aliases)
@@ -680,6 +686,7 @@ class FitImageTestCase(OESelftestTestCase):
 
         # Verify the FIT image
         self._check_fitimage(bb_vars, fitimage_path, uboot_tools_bindir)
+        return fitimage_its_path, fitimage_path
 
 class KernelFitImageBase(FitImageTestCase):
     """Test cases for the linux-yocto-fitimage recipe"""
@@ -1301,6 +1308,50 @@ PREFERRED_PROVIDER_virtual/dtb = "test-dtbs-as-ext"
         self._gen_atf_tee_dummy_images(bb_vars)
         self._test_fitimage(bb_vars)
 
+    def test_fit_image_ext_dtb_vendored(self):
+        """
+        Summary:     Check kernel DTBs combined with external DTBs with KERNEL_DTBVENDORED = "1"
+        Expected:    1) The vendored kernel DTBs and the external DTBs are in the FIT image
+                     2) On machines with more than one kernel DTB, an external DTB overrides
+                        the last kernel DTB. Its vendored configuration is kept and refers
+                        to the external DTB.
+        """
+        machine = self._get_machine_or_skip()
+        kernel_devicetree = self._get_machine_settings(machine).get("KERNEL_DEVICETREE", "").split()
+        if not kernel_devicetree:
+            self.skipTest("Machine %s does not provide a KERNEL_DEVICETREE" % machine)
+
+        config = """
+KERNEL_DTBVENDORED = "1"
+PREFERRED_PROVIDER_virtual/dtb = "test-dtbs-as-ext"
+"""
+        # Keep at least one kernel DTB, let test-dtbs-as-ext override the last one
+        override_dtb = None
+        if len(kernel_devicetree) > 1:
+            override_dtb = kernel_devicetree[-1]
+            config += 'TEST_EXTRA_DTB = "%s"\n' % os.path.basename(override_dtb)
+            config += 'FIT_CONF_DEFAULT_DTB = "%s"\n' % override_dtb
+            config = self._config_add_machine_settings(config, machine, keys=["KERNEL_DEVICETREE"])
+        else:
+            config = self._config_add_machine_settings(config, machine, keys=["KERNEL_DEVICETREE", "FIT_CONF_DEFAULT_DTB"])
+        config = self._config_add_kernel_classes(config)
+        config = self._config_add_uboot_env(config)
+        self.write_config(config)
+        bb_vars = self._fit_get_bb_vars()
+        self._gen_atf_tee_dummy_images(bb_vars)
+        its_path, _ = self._test_fitimage(bb_vars)
+
+        if override_dtb:
+            # The generic checks rely on _get_dtb_files, check the alias explicitly
+            dtb_name = os.path.basename(override_dtb)
+            conf_name = self._apply_dtbvendored(bb_vars, override_dtb)
+            with open(its_path) as f:
+                its = f.read()
+            self.assertNotIn("fdt-%s {" % conf_name, its)
+            conf = re.search(r'%s \{([^{}]*)' % re.escape(bb_vars['FIT_CONF_PREFIX'] + conf_name), its)
+            self.assertIsNotNone(conf, "Missing configuration for %s" % conf_name)
+            self.assertIn('fdt = "fdt-%s";' % dtb_name, conf.group(1))
+            self.assertIn('compatible = ', conf.group(1))
 
     def test_sign_fit_image_configurations(self):
         """
@@ -1574,6 +1625,7 @@ class FitImagePyTests(KernelFitImageBase):
             # test-dtbs-as-ext
             'DT_FILES': "test-ext.dtb test-overlay.dtbo",
             'TEST_DTB_SYMLINKS': "test-ext-alias.dtb:test-ext.dtb",
+            'TEST_EXTRA_DTB': "",
         }
         if bb_vars_overrides:
             bb_vars.update(bb_vars_overrides)
