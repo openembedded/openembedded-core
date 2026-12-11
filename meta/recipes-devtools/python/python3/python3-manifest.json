@@ -177,6 +177,7 @@
         "rprovides": [
             "datetime",
             "fcntl",
+            "image",
             "io",
             "math",
             "mime",
@@ -256,6 +257,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/codeop.py",
             "${libdir}/python${PYTHON_MAJMIN}/collections",
             "${libdir}/python${PYTHON_MAJMIN}/collections/abc.py",
+            "${libdir}/python${PYTHON_MAJMIN}/colorsys.py",
             "${libdir}/python${PYTHON_MAJMIN}/config*/*[!.a]",
             "${libdir}/python${PYTHON_MAJMIN}/configparser.py",
             "${libdir}/python${PYTHON_MAJMIN}/contextlib.py",
@@ -552,15 +554,6 @@
             "${libdir}/python${PYTHON_MAJMIN}/idlelib"
         ]
     },
-    "image": {
-        "summary": "Python graphical image handling",
-        "rdepends": [
-            "core"
-        ],
-        "files": [
-            "${libdir}/python${PYTHON_MAJMIN}/colorsys.py"
-        ]
-    },
     "json": {
         "summary": "Python JSON support",
         "rdepends": [
@@ -621,7 +614,6 @@
             "ensurepip",
             "html",
             "idle",
-            "image",
             "json",
             "logging",
             "mailbox",
