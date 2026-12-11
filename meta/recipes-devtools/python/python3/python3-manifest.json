@@ -124,15 +124,6 @@
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_interpreters.*.so"
         ]
     },
-    "audio": {
-        "summary": "Python Audio Handling",
-        "rdepends": [
-            "core"
-        ],
-        "files": [
-            "${libdir}/python${PYTHON_MAJMIN}/wave.py"
-        ]
-    },
     "codecs": {
         "summary": "Python codec",
         "rdepends": [
@@ -175,6 +166,7 @@
     "core": {
         "summary": "Python interpreter and core modules",
         "rprovides": [
+            "audio",
             "datetime",
             "fcntl",
             "image",
@@ -393,6 +385,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/urllib",
             "${libdir}/python${PYTHON_MAJMIN}/urllib/parse.py",
             "${libdir}/python${PYTHON_MAJMIN}/warnings.py",
+            "${libdir}/python${PYTHON_MAJMIN}/wave.py",
             "${libdir}/python${PYTHON_MAJMIN}/weakref.py",
             "${libdir}/python${PYTHON_MAJMIN}/zipimport.py"
         ]
@@ -598,7 +591,6 @@
         "files": [],
         "rdepends": [
             "asyncio",
-            "audio",
             "codecs",
             "compile",
             "compression",
