@@ -183,6 +183,7 @@
             "misc",
             "numbers",
             "pkgutil",
+            "shell",
             "stringold",
             "terminal",
             "unixadmin"
@@ -247,6 +248,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/bisect.py",
             "${libdir}/python${PYTHON_MAJMIN}/build-details.json",
             "${libdir}/python${PYTHON_MAJMIN}/calendar.py",
+            "${libdir}/python${PYTHON_MAJMIN}/cmd.py",
             "${libdir}/python${PYTHON_MAJMIN}/code.py",
             "${libdir}/python${PYTHON_MAJMIN}/codecs.py",
             "${libdir}/python${PYTHON_MAJMIN}/codeop.py",
@@ -349,6 +351,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/rlcompleter.py",
             "${libdir}/python${PYTHON_MAJMIN}/runpy.py",
             "${libdir}/python${PYTHON_MAJMIN}/selectors.py",
+            "${libdir}/python${PYTHON_MAJMIN}/shlex.py",
             "${libdir}/python${PYTHON_MAJMIN}/shutil.py",
             "${libdir}/python${PYTHON_MAJMIN}/signal.py",
             "${libdir}/python${PYTHON_MAJMIN}/site-packages/",
@@ -442,8 +445,7 @@
             "core",
             "json",
             "logging",
-            "pprint",
-            "shell"
+            "pprint"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/bdb.py",
@@ -491,7 +493,6 @@
             "json",
             "logging",
             "pprint",
-            "shell",
             "unittest"
         ],
         "files": [
@@ -629,7 +630,6 @@
             "profile",
             "pydoc",
             "resource",
-            "shell",
             "sqlite3",
             "statistics",
             "syslog",
@@ -670,8 +670,7 @@
             "compression",
             "core",
             "crypt",
-            "email",
-            "shell"
+            "email"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/ftplib.py",
@@ -769,16 +768,6 @@
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/resource.*.so"
         ]
     },
-    "shell": {
-        "summary": "Python shell-like functionality",
-        "rdepends": [
-            "core"
-        ],
-        "files": [
-            "${libdir}/python${PYTHON_MAJMIN}/cmd.py",
-            "${libdir}/python${PYTHON_MAJMIN}/shlex.py"
-        ]
-    },
     "sqlite3": {
         "summary": "Python Sqlite3 database support",
         "rdepends": [
@@ -867,8 +856,7 @@
         "rdepends": [
             "compression",
             "core",
-            "logging",
-            "shell"
+            "logging"
         ],
         "files": [
             "${bindir}/pyvenv*",
