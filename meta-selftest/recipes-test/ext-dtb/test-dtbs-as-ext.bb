@@ -15,11 +15,21 @@ SRC_URI = "\
     file://test-overlay.dts \
 "
 
-# Sym-links are handled as extra configuration nodes in FIT images.
+# The DTBs and DTB symlinks (<symlink>:<target>) provided by this recipe.
+# The fitimage oe-selftests expect them in the FIT image.
+DT_FILES = "test-ext.dtb test-overlay.dtbo"
+TEST_DTB_SYMLINKS = "test-ext-alias.dtb:test-ext.dtb"
+
+test_dtbs_add_extra() {
+    for symlink in ${TEST_DTB_SYMLINKS}; do
+        ln -sf "${symlink#*:}" "$1/${symlink%%:*}"
+    done
+}
+
 do_install:append() {
-    ln -sf test-ext.dtb "${D}/boot/devicetree/test-ext-alias.dtb"
+    test_dtbs_add_extra "${D}/boot/devicetree"
 }
 
 do_deploy:append() {
-    ln -sf test-ext.dtb "${DEPLOYDIR}/devicetree/test-ext-alias.dtb"
+    test_dtbs_add_extra "${DEPLOYDIR}/devicetree"
 }
