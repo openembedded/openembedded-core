@@ -184,7 +184,8 @@
             "numbers",
             "pkgutil",
             "stringold",
-            "terminal"
+            "terminal",
+            "unixadmin"
         ],
         "rdepends": [],
         "skip_depends": {
@@ -273,6 +274,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/functools.py",
             "${libdir}/python${PYTHON_MAJMIN}/genericpath.py",
             "${libdir}/python${PYTHON_MAJMIN}/getopt.py",
+            "${libdir}/python${PYTHON_MAJMIN}/getpass.py",
             "${libdir}/python${PYTHON_MAJMIN}/gettext.py",
             "${libdir}/python${PYTHON_MAJMIN}/glob.py",
             "${libdir}/python${PYTHON_MAJMIN}/graphlib.py",
@@ -636,7 +638,6 @@
             "tomllib",
             "turtle",
             "unittest",
-            "unixadmin",
             "venv",
             "xml",
             "xmlrpc",
@@ -859,15 +860,6 @@
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/unittest",
             "${libdir}/python${PYTHON_MAJMIN}/unittest/"
-        ]
-    },
-    "unixadmin": {
-        "summary": "Python Unix administration support",
-        "rdepends": [
-            "core"
-        ],
-        "files": [
-            "${libdir}/python${PYTHON_MAJMIN}/getpass.py"
         ]
     },
     "venv": {
