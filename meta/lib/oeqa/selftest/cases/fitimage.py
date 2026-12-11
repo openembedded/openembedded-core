@@ -1288,43 +1288,22 @@ FIT_LOADABLE_TYPE[loadable2] = "firmware"
         # The alias is a symlink, therefore the compatible string is equal
         self.assertEqual(comp_alias, comp)
 
-    def test_fit_image_ext_dtb_dtbo(self):
-        """
-        Summary:     Check if FIT image and Image Tree Source (its) are created correctly.
-        Expected:    1) its and FIT image are built successfully
-                     2) The its file contains also the external devicetree overlay
-                     3) Dumping the FIT image indicates the devicetree overlay
-        """
-        machine = self._get_machine_or_skip()
-        config = """
-# Enable creation of fitImage
-# Add a devicetree overlay which does not need kernel sources
-PREFERRED_PROVIDER_virtual/dtb = "test-dtbs-as-ext"
-"""
-        config = self._config_add_kernel_classes(config)
-        config = self._config_add_uboot_env(config)
-        self.write_config(config)
-        bb_vars = self._fit_get_bb_vars()
-        self._gen_atf_tee_dummy_images(bb_vars)
-        self._test_fitimage(bb_vars)
+    def _test_fit_image_ext_dtb(self, dtbvendored):
+        """Build a FIT image with the machine's kernel DTBs and the DTBs of test-dtbs-as-ext
 
-    def test_fit_image_ext_dtb_vendored(self):
-        """
-        Summary:     Check kernel DTBs combined with external DTBs with KERNEL_DTBVENDORED = "1"
-        Expected:    1) The vendored kernel DTBs and the external DTBs are in the FIT image
-                     2) On machines with more than one kernel DTB, an external DTB overrides
-                        the last kernel DTB. Its vendored configuration is kept and refers
-                        to the external DTB.
+        On machines with more than one kernel DTB, test-dtbs-as-ext also provides a DTB
+        with the name of the last kernel DTB, which overrides the kernel DTB.
         """
         machine = self._get_machine_or_skip()
         kernel_devicetree = self._get_machine_settings(machine).get("KERNEL_DEVICETREE", "").split()
-        if not kernel_devicetree:
+        if dtbvendored and not kernel_devicetree:
             self.skipTest("Machine %s does not provide a KERNEL_DEVICETREE" % machine)
 
         config = """
-KERNEL_DTBVENDORED = "1"
+KERNEL_DTBVENDORED = "%s"
+# Add external devicetrees, an overlay and a symlink which do not need kernel sources
 PREFERRED_PROVIDER_virtual/dtb = "test-dtbs-as-ext"
-"""
+""" % ("1" if dtbvendored else "0")
         # Keep at least one kernel DTB, let test-dtbs-as-ext override the last one
         override_dtb = None
         if len(kernel_devicetree) > 1:
@@ -1342,16 +1321,41 @@ PREFERRED_PROVIDER_virtual/dtb = "test-dtbs-as-ext"
         its_path, _ = self._test_fitimage(bb_vars)
 
         if override_dtb:
-            # The generic checks rely on _get_dtb_files, check the alias explicitly
+            # The generic checks rely on _get_dtb_files, check the override explicitly
             dtb_name = os.path.basename(override_dtb)
             conf_name = self._apply_dtbvendored(bb_vars, override_dtb)
             with open(its_path) as f:
                 its = f.read()
-            self.assertNotIn("fdt-%s {" % conf_name, its)
+            self.assertEqual(its.count("fdt-%s {" % dtb_name), 1)
+            if conf_name != dtb_name:
+                self.assertNotIn("fdt-%s {" % conf_name, its)
             conf = re.search(r'%s \{([^{}]*)' % re.escape(bb_vars['FIT_CONF_PREFIX'] + conf_name), its)
             self.assertIsNotNone(conf, "Missing configuration for %s" % conf_name)
             self.assertIn('fdt = "fdt-%s";' % dtb_name, conf.group(1))
+            # Only configurations of external DTBs get a compatible property
             self.assertIn('compatible = ', conf.group(1))
+
+    def test_fit_image_ext_dtb_dtbo(self):
+        """
+        Summary:     Check kernel DTBs combined with external DTBs with KERNEL_DTBVENDORED = "0"
+        Expected:    1) its and FIT image are built successfully
+                     2) The kernel DTBs of the machine (if any) and the external devicetree,
+                        overlay and symlink are in the its file and the FIT image
+                     3) On machines with more than one kernel DTB, an external DTB overrides
+                        the last kernel DTB.
+        """
+        self._test_fit_image_ext_dtb(False)
+
+    def test_fit_image_ext_dtb_vendored(self):
+        """
+        Summary:     Check kernel DTBs combined with external DTBs with KERNEL_DTBVENDORED = "1"
+        Expected:    1) its and FIT image are built successfully
+                     2) The vendored kernel DTBs and the external DTBs are in the FIT image
+                     3) On machines with more than one kernel DTB, an external DTB overrides
+                        the last kernel DTB. Its vendored configuration is kept and refers
+                        to the external DTB.
+        """
+        self._test_fit_image_ext_dtb(True)
 
     def test_sign_fit_image_configurations(self):
         """
@@ -1530,42 +1534,6 @@ FIT_HASH_ALG = "sha256"
         self.write_config(config)
         bb_vars = self._fit_get_bb_vars()
         self._gen_signing_key(bb_vars)
-        self._gen_atf_tee_dummy_images(bb_vars)
-        self._test_fitimage(bb_vars)
-
-    def test_vendored_dtb_without_kernel_dtbvendored(self):
-        """
-        Summary:     Check if FIT image and Image Tree Source (its) are created correctly with KERNEL_DTBVENDORED turned off.
-        Expected:    1) its and FIT image are built successfully
-                     2) Dumping the FIT image indicates the devicetree overlay
-        """
-        machine = self._get_machine_or_skip()
-        config = """
-KERNEL_DTBVENDORED = "0"
-"""
-        config = FitImageTestCase._config_add_machine_settings(config, machine, keys=["KERNEL_DEVICETREE", "UBOOT_MACHINE", "UBOOT_DTB_BINARY", "UBOOT_ARCH"])
-        config = self._config_add_kernel_classes(config)
-        config = self._config_add_uboot_env(config)
-        self.write_config(config)
-        bb_vars = self._fit_get_bb_vars()
-        self._gen_atf_tee_dummy_images(bb_vars)
-        self._test_fitimage(bb_vars)
-
-    def test_vendored_dtb_with_kernel_dtbvendored(self):
-        """
-        Summary:     Check if FIT image and Image Tree Source (its) are created correctly with KERNEL_DTBVENDORED turned on.
-        Expected:    1) its and FIT image are built successfully
-                     2) Dumping the FIT image indicates the devicetree overlay
-        """
-        machine = self._get_machine_or_skip()
-        config = """
-KERNEL_DTBVENDORED = "1"
-"""
-        config = FitImageTestCase._config_add_machine_settings(config, machine, keys=["KERNEL_DEVICETREE", "UBOOT_MACHINE", "UBOOT_DTB_BINARY", "UBOOT_ARCH"])
-        config = self._config_add_kernel_classes(config)
-        config = self._config_add_uboot_env(config)
-        self.write_config(config)
-        bb_vars = self._fit_get_bb_vars()
         self._gen_atf_tee_dummy_images(bb_vars)
         self._test_fitimage(bb_vars)
 
