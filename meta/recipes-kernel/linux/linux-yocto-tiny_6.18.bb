@@ -9,7 +9,7 @@ require recipes-kernel/linux/linux-yocto.inc
 include recipes-kernel/linux/cve-exclusion.inc
 include recipes-kernel/linux/cve-exclusion_6.18.inc
 
-LINUX_VERSION ?= "6.18.63"
+LINUX_VERSION ?= "6.18.65"
 LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
 
 DEPENDS += "${@bb.utils.contains('ARCH', 'x86', 'elfutils-native', '', d)}"
@@ -18,8 +18,8 @@ DEPENDS += "openssl-native util-linux-native"
 KMETA = "kernel-meta"
 KCONF_BSP_AUDIT_LEVEL = "2"
 
-SRCREV_machine ?= "16c4f7d2842fe2c07df144c5c9619d5f23a5b0c8"
-SRCREV_meta ?= "8168a65304279677481a02a013a3253ff1781969"
+SRCREV_machine ?= "e280c895274949f8e71b2fb1b738158597e1bfb7"
+SRCREV_meta ?= "8bae3441da640a5c98bf84b470a17243840fc8ee"
 
 PV = "${LINUX_VERSION}+git"
 
