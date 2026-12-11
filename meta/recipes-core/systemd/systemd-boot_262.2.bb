@@ -5,7 +5,7 @@ require conf/image-uefi.conf
 
 DEPENDS = "libcap util-linux gperf-native python3-jinja2-native python3-pyelftools-native"
 
-inherit meson pkgconfig gettext
+inherit meson pkgconfig gettext python3native
 inherit deploy
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
