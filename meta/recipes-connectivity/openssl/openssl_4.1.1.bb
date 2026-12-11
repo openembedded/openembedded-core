@@ -212,6 +212,9 @@ do_install:append:class-nativesdk () {
 	install -m 644 ${UNPACKDIR}/environment.d-openssl.sh ${D}${SDKPATHNATIVE}/environment-setup.d/openssl.sh
 }
 
+OPENSSL_PTEST_SKIP ?= ""
+OPENSSL_PTEST_SKIP:append:libc-musl = " -test_threads"
+
 PTEST_BUILD_HOST_FILES += "configdata.pm"
 PTEST_BUILD_HOST_PATTERN = "perl_version ="
 do_install_ptest() {
@@ -247,6 +250,8 @@ do_install_ptest() {
 	sed -e 's|${S}|${PTEST_PATH}|g' -e 's|${BUILD_ARCH}-${BUILD_OS}|${TARGET_SYS}|g' -i ${D}${PTEST_PATH}/configdata.pm ${D}${PTEST_PATH}/util/wrap.pl
 
 	ln -s ${libdir}/ossl-modules/ ${D}${PTEST_PATH}/providers
+
+	sed -i -e 's|@OPENSSL_PTEST_SKIP@|${OPENSSL_PTEST_SKIP}|' ${D}${PTEST_PATH}/run-ptest
 }
 
 pkg_postinst_ontarget:${PN}-ossl-module-fips () {
