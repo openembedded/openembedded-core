@@ -15,13 +15,13 @@ python () {
         raise bb.parse.SkipRecipe("Set PREFERRED_PROVIDER_virtual/kernel to linux-yocto-rt to enable it")
 }
 
-SRCREV_machine ?= "e4aadf81d9c8366d45a152a22a9002513d6f6f43"
-SRCREV_meta ?= "8168a65304279677481a02a013a3253ff1781969"
+SRCREV_machine ?= "cfe4ddee11496702805671c4053237dc6cde5a80"
+SRCREV_meta ?= "8bae3441da640a5c98bf84b470a17243840fc8ee"
 
 SRC_URI = "git://git.yoctoproject.org/linux-yocto.git;branch=${KBRANCH};name=machine;protocol=https \
            git://git.yoctoproject.org/yocto-kernel-cache;type=kmeta;name=meta;branch=yocto-6.18;destsuffix=${KMETA};protocol=https"
 
-LINUX_VERSION ?= "6.18.63"
+LINUX_VERSION ?= "6.18.65"
 
 LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
 
