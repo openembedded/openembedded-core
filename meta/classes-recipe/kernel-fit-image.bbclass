@@ -94,6 +94,8 @@ python do_compile() {
     # Prepare a DTB image section
     kernel_devicetree = d.getVar('KERNEL_DEVICETREE')
     external_kernel_devicetree = d.getVar("EXTERNAL_KERNEL_DEVICETREE")
+    # Vendored configuration names of kernel DTBs overridden by external DTBs
+    external_dtb_overrides = {}
     if kernel_devicetree:
         for dtb in kernel_devicetree.split():
             # In deploy_dir the DTBs are without sub-directories also with KERNEL_DTBVENDORED = "1"
@@ -107,6 +109,8 @@ python do_compile() {
             if external_kernel_devicetree:
                 ext_dtb_path = os.path.join(external_kernel_devicetree, dtb_name)
                 if os.path.exists(ext_dtb_path) and os.path.getsize(ext_dtb_path) > 0:
+                    if conf_name != dtb_name:
+                        external_dtb_overrides[conf_name] = dtb_name
                     continue
 
             # Copy the dtb or dtbo file into the FIT image assembly directory
@@ -130,6 +134,11 @@ python do_compile() {
                     shutil.copyfile(dtb_path, dtb_name)
                     root_node.fitimage_emit_section_dtb(dtb_name, dtb_name,
                         d.getVar("UBOOT_DTB_LOADADDRESS"), d.getVar("UBOOT_DTBO_LOADADDRESS"), True)
+
+        # Keep the vendored configuration names of overridden kernel DTBs
+        for conf_name, dtb_name in external_dtb_overrides.items():
+            symlink_target = oe.fitimage.symlink_points_below(dtb_name, external_kernel_devicetree)
+            root_node.fitimage_emit_section_dtb_alias(conf_name, symlink_target or dtb_name, True)
 
     # Prepare a u-boot script section
     fit_uboot_env = d.getVar("FIT_UBOOT_ENV")
