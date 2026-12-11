@@ -489,6 +489,29 @@ class FitImageTestCase(OESelftestTestCase):
             loadables += var_loadables.split()
         return loadables
 
+    @staticmethod
+    def _get_extra_configs(bb_vars):
+        """Return a list of (conf, kernel, dtb image id) tuples for FIT_CONFIGS
+
+        kernel is None for configurations referring to a devicetree overlay.
+        """
+        configs = (bb_vars.get('FIT_CONFIGS') or "").split()
+        conf_kernels = bb_vars.get('FIT_CONFIG_KERNEL') or {}
+        conf_dtbs = bb_vars.get('FIT_CONFIG_DTB') or {}
+        _, dtb_aliases = FitImageTestCase._get_dtb_files(bb_vars)
+        extra_configs = []
+        for conf in configs:
+            kernel = conf_kernels.get(conf) or "kernel-1"
+            dtb = conf_dtbs.get(conf)
+            if dtb:
+                dtb = FitImageTestCase._apply_dtbvendored(bb_vars, dtb)
+                # Configurations referring to a DTB alias refer to its target DTB image
+                dtb = dtb_aliases.get(dtb, dtb)
+                if dtb.endswith('.dtbo'):
+                    kernel = None
+            extra_configs.append((conf, kernel, dtb))
+        return extra_configs
+
     def _is_req_dict_in_dict(self, found_dict, req_dict):
         """
         Check if all key-value pairs in the required dictionary are present in the found dictionary.
@@ -920,6 +943,10 @@ class KernelFitImageBase(FitImageTestCase):
         else:
             configurations = [bb_vars['FIT_CONF_PREFIX'] + '1']
 
+        # Additional kernels and configurations
+        images += (bb_vars.get('FIT_KERNELS') or "").split()
+        configurations += [bb_vars['FIT_CONF_PREFIX'] + conf for conf, _, _ in FitImageTestCase._get_extra_configs(bb_vars)]
+
         # Create a list of paths for all image and configuration nodes
         req_its_paths = []
         for image in images:
@@ -962,9 +989,12 @@ class KernelFitImageBase(FitImageTestCase):
             if uboot_rd_entrypoint:
                 its_field_check.append("entry = <%s>;" % uboot_rd_entrypoint)
 
+        fit_conf_default = bb_vars.get('FIT_CONF_DEFAULT')
         fit_conf_default_dtb = bb_vars.get('FIT_CONF_DEFAULT_DTB')
-        if fit_conf_default_dtb:
-            fit_conf_prefix = bb_vars.get('FIT_CONF_PREFIX', "conf-")
+        fit_conf_prefix = bb_vars.get('FIT_CONF_PREFIX', "conf-")
+        if fit_conf_default:
+            its_field_check.append('default = "' + fit_conf_prefix + fit_conf_default + '";')
+        elif fit_conf_default_dtb:
             its_field_check.append('default = "' + fit_conf_prefix + self._apply_dtbvendored(bb_vars, fit_conf_default_dtb) + '";')
 
         # configuration nodes (one per DTB and also one per symlink)
@@ -985,6 +1015,13 @@ class KernelFitImageBase(FitImageTestCase):
             its_field_check.append('kernel = "kernel-1";')
             if initramfs_image and initramfs_image_bundle != "1":
                 its_field_check.append('ramdisk = "ramdisk-1";')
+
+        # Additional configurations are emitted after the generated ones
+        for _, kernel, dtb in FitImageTestCase._get_extra_configs(bb_vars):
+            if kernel:
+                its_field_check.append('kernel = "%s";' % kernel)
+            if dtb:
+                its_field_check.append('fdt = "fdt-%s";' % dtb)
 
         return its_field_check
 
@@ -1095,6 +1132,17 @@ class KernelFitImageBase(FitImageTestCase):
                 req_sections[conf_name]['Init Ramdisk'] = "ramdisk-1"
             if loadables:
                 req_sections[conf_name]['Loadables'] = ",".join(loadables)
+
+        # Additional kernels and configurations
+        for kernel in (bb_vars.get('FIT_KERNELS') or "").split():
+            req_sections[kernel] = { "Type": "Kernel Image" }
+        for conf, kernel, dtb in FitImageTestCase._get_extra_configs(bb_vars):
+            conf_name = bb_vars['FIT_CONF_PREFIX'] + conf
+            req_sections[conf_name] = {}
+            if kernel:
+                req_sections[conf_name]['Kernel'] = kernel
+            if dtb:
+                req_sections[conf_name]['FDT'] = 'fdt-' + dtb
 
         # Add signing related properties if needed
         if uboot_sign_enable == "1":
@@ -1548,12 +1596,15 @@ class FitImagePyTests(KernelFitImageBase):
         bb_vars = {
             # image-fitimage.conf
             'FIT_ADDRESS_CELLS': "1",
+            'FIT_CONF_DEFAULT': "",
             'FIT_CONF_DEFAULT_DTB': "",
             'FIT_CONF_MAPPINGS': "",
             'FIT_CONF_PREFIX': "conf-",
+            'FIT_CONFIGS': "",
             'FIT_DESC': "Kernel fitImage for a dummy distro",
             'FIT_GENERATE_KEYS': "0",
             'FIT_HASH_ALG': "sha256",
+            'FIT_KERNELS': "",
             'FIT_KEY_GENRSA_ARGS': "-F4",
             'FIT_KEY_REQ_ARGS': "-batch -new",
             'FIT_KEY_SIGN_PKCS': "-x509",
@@ -1618,6 +1669,11 @@ class FitImagePyTests(KernelFitImageBase):
             bb_vars.get('UBOOT_MKIMAGE_KERNEL_TYPE'), bb_vars.get("UBOOT_ENTRYSYMBOL")
         )
 
+        for kernel in bb_vars['FIT_KERNELS'].split():
+            root_node.fitimage_emit_section_kernel(kernel, "linux-%s.bin" % kernel, "none",
+                bb_vars.get('UBOOT_LOADADDRESS'), bb_vars.get('UBOOT_ENTRYPOINT'),
+                bb_vars.get('UBOOT_MKIMAGE_KERNEL_TYPE'))
+
         dtb_files, dtb_symlinks = FitImageTestCase._get_dtb_files(bb_vars)
         for dtb in dtb_files:
             root_node.fitimage_emit_section_dtb(dtb, os.path.join("a-dir", dtb),
@@ -1645,11 +1701,33 @@ class FitImagePyTests(KernelFitImageBase):
                 "loadable-type")
 
         root_node.fitimage_emit_section_config(bb_vars['FIT_CONF_DEFAULT_DTB'], bb_vars.get('FIT_CONF_MAPPINGS'))
+        conf_kernels = bb_vars.get('FIT_CONFIG_KERNEL') or {}
+        conf_dtbs = bb_vars.get('FIT_CONFIG_DTB') or {}
+        for conf in bb_vars['FIT_CONFIGS'].split():
+            conf_dtb = conf_dtbs.get(conf)
+            if conf_dtb:
+                conf_dtb = FitImageTestCase._apply_dtbvendored(bb_vars, conf_dtb)
+            root_node.fitimage_emit_section_config_custom(conf, conf_kernels.get(conf), conf_dtb)
+        if bb_vars['FIT_CONF_DEFAULT']:
+            root_node.fitimage_set_default_config(bb_vars['FIT_CONF_DEFAULT'])
         root_node.write_its_file(fitimage_its_path)
 
         self.assertExists(fitimage_its_path, "%s image tree source doesn't exist" % (fitimage_its_path))
+        with open(fitimage_its_path) as its_file:
+            default_lines = [line for line in its_file if line.strip().startswith("default = ")]
+        self.assertEqual(len(default_lines), 1, "Expected exactly one default configuration: %s" % default_lines)
         self.logger.debug("Checking its: %s" % fitimage_its_path)
         self._check_its_file(bb_vars, fitimage_its_path)
+
+    def _test_fitimage_py_fatal(self, bb_vars_overrides, expected_msg):
+        """Expect bb.fatal() with a message containing expected_msg
+
+        Capturing the log also keeps the expected error out of the test log.
+        """
+        with self.assertLogs('BitBake.Main', level='CRITICAL') as logs, \
+                self.assertRaises(BBHandledException):
+            self._test_fitimage_py(bb_vars_overrides)
+        self.assertIn(expected_msg, "\n".join(logs.output))
 
     def test_fitimage_py_default(self):
         self._test_fitimage_py()
@@ -1686,8 +1764,7 @@ class FitImagePyTests(KernelFitImageBase):
         }
 
         # This should raise an exception because the mapping references a non-existent DTB
-        with self.assertRaises(BBHandledException):
-            self._test_fitimage_py(bb_vars_overrides)
+        self._test_fitimage_py_fatal(bb_vars_overrides, "not matched with any DTB")
 
     def test_fitimage_py_conf_extra_mappings_unused_error(self):
         """Test that unused dtb-extra-conf mappings cause a fatal error"""
@@ -1697,8 +1774,7 @@ class FitImagePyTests(KernelFitImageBase):
         }
 
         # This should raise an exception because the extra-conf mapping references a non-existent DTB
-        with self.assertRaises(BBHandledException):
-            self._test_fitimage_py(bb_vars_overrides)
+        self._test_fitimage_py_fatal(bb_vars_overrides, "not matched with any DTB")
 
     def test_fitimage_py_conf_loadables(self):
         """Test FIT_LOADABLES basic functionality"""
@@ -1713,6 +1789,86 @@ class FitImagePyTests(KernelFitImageBase):
             'FIT_OS': "efi",
         }
         self._test_fitimage_py(bb_vars_overrides)
+
+    def test_fitimage_py_multiple_kernels(self):
+        """Test FIT_KERNELS, FIT_CONFIGS and FIT_CONF_DEFAULT"""
+        bb_vars_overrides = {
+            'KERNEL_DEVICETREE': "one.dtb two.dtb",
+            'FIT_CONF_DEFAULT_DTB': "one.dtb",
+            'FIT_KERNELS': "kernel-rt",
+            'FIT_CONFIGS': "rt rt-two default-two",
+            'FIT_CONFIG_KERNEL': {'rt': "kernel-rt", 'rt-two': "kernel-rt"},
+            'FIT_CONFIG_DTB': {'rt-two': "two.dtb", 'default-two': "two.dtb"},
+            'FIT_CONF_DEFAULT': "rt-two",
+        }
+        self._test_fitimage_py(bb_vars_overrides)
+
+    def test_fitimage_py_multiple_kernels_dtb_alias(self):
+        """Test FIT_CONFIG_DTB referring to an external DTB symlink and an overlay"""
+        bb_vars_overrides = {
+            'PREFERRED_PROVIDER_virtual/dtb': "test-dtbs-as-ext",
+            'FIT_KERNELS': "kernel-rt",
+            'FIT_CONFIGS': "rt overlay",
+            'FIT_CONFIG_KERNEL': {'rt': "kernel-rt"},
+            'FIT_CONFIG_DTB': {'rt': "test-ext-alias.dtb", 'overlay': "test-overlay.dtbo"},
+        }
+        self._test_fitimage_py(bb_vars_overrides)
+
+    def test_fitimage_py_multiple_kernels_overlay_error(self):
+        """Test that FIT_CONFIG_KERNEL combined with a devicetree overlay causes a fatal error"""
+        bb_vars_overrides = {
+            'PREFERRED_PROVIDER_virtual/dtb': "test-dtbs-as-ext",
+            'FIT_KERNELS': "kernel-rt",
+            'FIT_CONFIGS': "rt",
+            'FIT_CONFIG_KERNEL': {'rt': "kernel-rt"},
+            'FIT_CONFIG_DTB': {'rt': "test-overlay.dtbo"},
+        }
+        self._test_fitimage_py_fatal(bb_vars_overrides, "device tree overlay")
+
+    def test_fitimage_py_multiple_kernels_unknown_kernel_error(self):
+        """Test that FIT_CONFIG_KERNEL referring to an unknown kernel causes a fatal error"""
+        bb_vars_overrides = {
+            'FIT_CONFIGS': "rt",
+            'FIT_CONFIG_KERNEL': {'rt': "kernel-rt"},
+        }
+        self._test_fitimage_py_fatal(bb_vars_overrides, "unknown kernel")
+
+    def test_fitimage_py_multiple_kernels_unknown_dtb_error(self):
+        """Test that FIT_CONFIG_DTB referring to an unknown DTB causes a fatal error"""
+        bb_vars_overrides = {
+            'FIT_CONFIGS': "rt",
+            'FIT_CONFIG_DTB': {'rt': "unknown.dtb"},
+        }
+        self._test_fitimage_py_fatal(bb_vars_overrides, "unknown DTB")
+
+    def test_fitimage_py_multiple_kernels_config_collision_error(self):
+        """Test that a FIT_CONFIGS entry colliding with a generated configuration causes a fatal error"""
+        bb_vars_overrides = {
+            'FIT_CONFIGS': "1",
+        }
+        self._test_fitimage_py_fatal(bb_vars_overrides, "already exists")
+
+    def test_fitimage_py_multiple_kernels_kernel_1_error(self):
+        """Test that a FIT_KERNELS entry colliding with kernel-1 causes a fatal error"""
+        bb_vars_overrides = {
+            'FIT_KERNELS': "kernel-1",
+        }
+        self._test_fitimage_py_fatal(bb_vars_overrides, "already exists")
+
+    def test_fitimage_py_multiple_kernels_image_collision_error(self):
+        """Test that a FIT_KERNELS entry colliding with another image node causes a fatal error"""
+        bb_vars_overrides = {
+            'FIT_KERNELS': "my-loadable",
+            'FIT_LOADABLES': "my-loadable",
+        }
+        self._test_fitimage_py_fatal(bb_vars_overrides, "already exists")
+
+    def test_fitimage_py_conf_default_unknown_error(self):
+        """Test that FIT_CONF_DEFAULT referring to an unknown configuration causes a fatal error"""
+        bb_vars_overrides = {
+            'FIT_CONF_DEFAULT': "nonexistent",
+        }
+        self._test_fitimage_py_fatal(bb_vars_overrides, "does not exist")
 
 class UBootFitImageTests(FitImageTestCase):
     """Test cases for the uboot-sign bbclass"""
