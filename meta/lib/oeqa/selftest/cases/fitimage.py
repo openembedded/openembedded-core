@@ -723,12 +723,15 @@ class KernelFitImageBase(FitImageTestCase):
         """
         internal_used = {
             'DEPLOY_DIR_IMAGE',
+            'FIT_CONF_DEFAULT',
             'FIT_CONF_DEFAULT_DTB',
             'FIT_CONF_MAPPINGS',
             'FIT_CONF_PREFIX',
+            'FIT_CONFIGS',
             'FIT_DESC',
             'FIT_HASH_ALG',
             'FIT_KERNEL_COMP_ALG',
+            'FIT_KERNELS',
             'FIT_LOADABLES',
             'FIT_OS',
             'FIT_SIGN_ALG',
@@ -1292,6 +1295,39 @@ FIT_LOADABLE_TYPE[loadable2] = "firmware"
         self._gen_atf_tee_dummy_images(bb_vars)
         self._test_fitimage(bb_vars)
 
+    def test_fit_image_multiple_kernels(self):
+        """
+        Summary:     Check FIT_KERNELS, FIT_CONFIGS and FIT_CONF_DEFAULT
+        Expected:    The additional kernel image nodes and the configurations
+                     referring to them are present and the default
+                     configuration is the one selected by FIT_CONF_DEFAULT.
+        """
+        machine = self._get_machine_or_skip()
+        config = """
+KERNEL_IMAGETYPE = "Image"
+UBOOT_LOADADDRESS = "0x80080000"
+UBOOT_ENTRYPOINT = "0x80080000"
+# Use the linux.bin of virtual/kernel for the additional kernels to avoid building another kernel
+FIT_KERNELS = "kernel-2 kernel-3"
+FIT_KERNEL_RECIPE[kernel-2] = "virtual/kernel"
+FIT_KERNEL_DESCRIPTION[kernel-2] = "Second Linux kernel"
+# kernel-3 is handled like a prebuilt kernel
+FIT_KERNEL_FILENAME[kernel-3] = "linux.bin"
+FIT_KERNEL_LOADADDRESS[kernel-3] = "0x90080000"
+FIT_KERNEL_ENTRYPOINT[kernel-3] = "0x90080000"
+FIT_CONFIGS = "second third"
+FIT_CONFIG_KERNEL[second] = "kernel-2"
+FIT_CONFIG_KERNEL[third] = "kernel-3"
+FIT_CONF_DEFAULT = "second"
+"""
+        config = FitImageTestCase._config_add_machine_settings(config, machine, keys=["KERNEL_DEVICETREE"])
+        config = self._config_add_kernel_classes(config)
+        self.write_config(config)
+        configs = ['second', 'third']
+        bb_vars = self._fit_get_bb_vars(flags={'FIT_CONFIG_KERNEL': configs, 'FIT_CONFIG_DTB': configs})
+        self._gen_atf_tee_dummy_images(bb_vars)
+        self._test_fitimage(bb_vars)
+
     def test_get_compatible_from_dtb(self):
         """Test the oe.fitimage.get_compatible_from_dtb function
 
@@ -1341,6 +1377,8 @@ FIT_LOADABLE_TYPE[loadable2] = "firmware"
 
         On machines with more than one kernel DTB, test-dtbs-as-ext also provides a DTB
         with the name of the last kernel DTB, which overrides the kernel DTB.
+        An additional FIT_CONFIGS configuration refers to a KERNEL_DEVICETREE entry
+        or, without kernel DTBs, to an external DTB.
         """
         machine = self._get_machine_or_skip()
         kernel_devicetree = self._get_machine_settings(machine).get("KERNEL_DEVICETREE", "").split()
@@ -1361,10 +1399,14 @@ PREFERRED_PROVIDER_virtual/dtb = "test-dtbs-as-ext"
             config = self._config_add_machine_settings(config, machine, keys=["KERNEL_DEVICETREE"])
         else:
             config = self._config_add_machine_settings(config, machine, keys=["KERNEL_DEVICETREE", "FIT_CONF_DEFAULT_DTB"])
+        # FIT_CONFIG_DTB accepts KERNEL_DEVICETREE entries, also overridden ones
+        config += 'FIT_CONFIGS = "extra-conf"\n'
+        config += 'FIT_CONFIG_DTB[extra-conf] = "%s"\n' % (override_dtb or (kernel_devicetree or ["test-ext.dtb"])[0])
         config = self._config_add_kernel_classes(config)
         config = self._config_add_uboot_env(config)
         self.write_config(config)
-        bb_vars = self._fit_get_bb_vars()
+        bb_vars = self._fit_get_bb_vars(flags={'FIT_CONFIG_KERNEL': ['extra-conf'],
+                                               'FIT_CONFIG_DTB': ['extra-conf']})
         self._gen_atf_tee_dummy_images(bb_vars)
         its_path, _ = self._test_fitimage(bb_vars)
 
