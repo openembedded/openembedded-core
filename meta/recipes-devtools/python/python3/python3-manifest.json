@@ -175,6 +175,7 @@
     "core": {
         "summary": "Python interpreter and core modules",
         "rprovides": [
+            "datetime",
             "fcntl",
             "io",
             "math",
@@ -225,12 +226,14 @@
             "${libdir}/python${PYTHON_MAJMIN}/_opcode_metadata.py",
             "${libdir}/python${PYTHON_MAJMIN}/_py_abc.py",
             "${libdir}/python${PYTHON_MAJMIN}/_py_warnings.py",
+            "${libdir}/python${PYTHON_MAJMIN}/_pydatetime.py",
             "${libdir}/python${PYTHON_MAJMIN}/_pydecimal.py",
             "${libdir}/python${PYTHON_MAJMIN}/_pyio.py",
             "${libdir}/python${PYTHON_MAJMIN}/_pylong.py",
             "${libdir}/python${PYTHON_MAJMIN}/_pyrepl",
             "${libdir}/python${PYTHON_MAJMIN}/_pyrepl/pager.py",
             "${libdir}/python${PYTHON_MAJMIN}/_sitebuiltins.py",
+            "${libdir}/python${PYTHON_MAJMIN}/_strptime.py",
             "${libdir}/python${PYTHON_MAJMIN}/_sysconfig_vars*.json",
             "${libdir}/python${PYTHON_MAJMIN}/_sysconfigdata*.py",
             "${libdir}/python${PYTHON_MAJMIN}/_weakrefset.py",
@@ -241,6 +244,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/base64.py",
             "${libdir}/python${PYTHON_MAJMIN}/bisect.py",
             "${libdir}/python${PYTHON_MAJMIN}/build-details.json",
+            "${libdir}/python${PYTHON_MAJMIN}/calendar.py",
             "${libdir}/python${PYTHON_MAJMIN}/code.py",
             "${libdir}/python${PYTHON_MAJMIN}/codecs.py",
             "${libdir}/python${PYTHON_MAJMIN}/codeop.py",
@@ -254,6 +258,7 @@
             "${libdir}/python${PYTHON_MAJMIN}/copyreg.py",
             "${libdir}/python${PYTHON_MAJMIN}/csv.py",
             "${libdir}/python${PYTHON_MAJMIN}/dataclasses.py",
+            "${libdir}/python${PYTHON_MAJMIN}/datetime.py",
             "${libdir}/python${PYTHON_MAJMIN}/decimal.py",
             "${libdir}/python${PYTHON_MAJMIN}/dis.py",
             "${libdir}/python${PYTHON_MAJMIN}/encodings",
@@ -414,18 +419,6 @@
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_curses_panel.*.so"
         ]
     },
-    "datetime": {
-        "summary": "Python calendar and time support",
-        "rdepends": [
-            "core"
-        ],
-        "files": [
-            "${libdir}/python${PYTHON_MAJMIN}/_pydatetime.py",
-            "${libdir}/python${PYTHON_MAJMIN}/_strptime.py",
-            "${libdir}/python${PYTHON_MAJMIN}/calendar.py",
-            "${libdir}/python${PYTHON_MAJMIN}/datetime.py"
-        ]
-    },
     "db": {
         "summary": "Python file-based database support",
         "rdepends": [
@@ -503,8 +496,7 @@
     "email": {
         "summary": "Python email support",
         "rdepends": [
-            "core",
-            "datetime"
+            "core"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/email",
@@ -583,7 +575,6 @@
         "summary": "Python mailbox format support",
         "rdepends": [
             "core",
-            "datetime",
             "email"
         ],
         "files": [
@@ -611,7 +602,6 @@
             "crypt",
             "ctypes",
             "curses",
-            "datetime",
             "db",
             "debugger",
             "difflib",
@@ -677,7 +667,6 @@
             "compression",
             "core",
             "crypt",
-            "datetime",
             "email",
             "shell"
         ],
@@ -724,7 +713,6 @@
         "summary": "Generate and parse Mac OS X .plist files",
         "rdepends": [
             "core",
-            "datetime",
             "xml"
         ],
         "files": [
@@ -791,8 +779,7 @@
     "sqlite3": {
         "summary": "Python Sqlite3 database support",
         "rdepends": [
-            "core",
-            "datetime"
+            "core"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_sqlite3.*.so",
@@ -920,7 +907,6 @@
         "rdepends": [
             "compression",
             "core",
-            "datetime",
             "email",
             "html",
             "netclient",
@@ -945,8 +931,7 @@
     "zoneinfo": {
         "summary": "IANA time zone support",
         "rdepends": [
-            "core",
-            "datetime"
+            "core"
         ],
         "files": [
             "${libdir}/python${PYTHON_MAJMIN}/lib-dynload/_zoneinfo.*.so",
