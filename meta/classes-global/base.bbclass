@@ -664,6 +664,8 @@ python () {
         # Git packages should DEPEND on git-native
         elif uri.scheme in ("git", "gitsm"):
             d.appendVarFlag('do_fetch', 'depends', ' git-native:do_populate_sysroot')
+            if uri.params.get("protocol") == "ssh":
+                d.appendVar("RECIPE_HOSTTOOLS", ' ssh')
 
         # Mercurial packages should DEPEND on mercurial-native
         elif uri.scheme == "hg":
