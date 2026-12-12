@@ -12,7 +12,7 @@ LICENSE:${PN}-dev = "GPL-2.0-or-later AND LGPL-2.1-or-later"
 
 LIC_FILES_CHKSUM = "file://COPYING;md5=570a9b3749dd0463a1778803b12a6dce \
                     file://COPYING.LIB;md5=4bf661c1e3793e55c8d1051bc5e0ae21 \
-                    file://LICENSES;md5=47e346a71a2593d19f741408407fe91f \
+                    file://LICENSES;md5=382d1502190eca7e776cfe96e97a0b81 \
                     "
 
 DEPENDS = "libgpg-error"
@@ -26,7 +26,7 @@ SRC_URI = "${GNUPG_MIRROR}/libgcrypt/libgcrypt-${PV}.tar.bz2 \
            file://no-bench-slope.patch \
            file://run-ptest \
            "
-SRC_URI[sha256sum] = "d77f68f48879510e79a2f65977ccc68981781ea0923e5bdffac2a193ea3d660e"
+SRC_URI[sha256sum] = "e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd"
 
 BINCONFIG = "${bindir}/libgcrypt-config"
 
