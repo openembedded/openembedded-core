@@ -18,7 +18,7 @@ SRC_URI = "git://gitlab.com/procps-ng/procps.git;protocol=https;branch=master;ta
            file://0001-testsuite-skip-pgrep-full-process-name-match-test.patch \
            file://run-ptest \
            "
-SRCREV = "66b48a3720d46f304f0fa76f720ca925fa48d97e"
+SRCREV = "6ff6549fe68d1d1211570f0784e29a4de35b478b"
 
 # Upstream has a custom autogen.sh which invokes po/update-potfiles as they
 # don't ship a po/POTFILES.in (which is silly).  Without that file gettext
