@@ -6,7 +6,7 @@ LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263"
 
 SRC_URI = "git://github.com/ColinIanKing/stress-ng.git;protocol=https;branch=master;tag=V${PV}"
-SRCREV = "e1a93515da37db1e1b0d07f6ed932c83b7cefd3d"
+SRCREV = "a1730eb8ba7b64485869684912a95b582f9ff376"
 
 DEPENDS = "coreutils-native libbsd"
 
