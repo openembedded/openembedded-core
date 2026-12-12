@@ -14,7 +14,7 @@ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/${BP}.tar.gz \
            file://local.rules \
            "
 
-SRC_URI[sha256sum] = "4d43e291ae0bd4dae220742425f05726a374f4db105875160ae07fc8784d61c9"
+SRC_URI[sha256sum] = "ccd413076d331ca0e59a33e6f0e1613fba117af7d8a27d34530e88825ba24579"
 
 GITHUB_BASE_URI = "https://github.com/eudev-project/eudev/releases"
 
