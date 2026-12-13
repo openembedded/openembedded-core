@@ -56,7 +56,7 @@ ALTERNATIVE_TARGET[python3-config] = "${bindir}/python${PYTHON_MAJMIN}-config-${
 DEPENDS = "\
     autoconf-archive-native \
     bzip2 \
-    bzip2-replacement-native \
+    bzip2-native \
     expat \
     libffi \
     ncurses \

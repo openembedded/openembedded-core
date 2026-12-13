@@ -35,7 +35,6 @@ B = "${WORKDIR}/perl-${PV}-build"
 inherit upstream-version-is-even update-alternatives upstream-stable-release-point
 
 DEPENDS += "perlcross-native bzip2 zlib virtual/crypt"
-DEPENDS:append:class-native = " bzip2-replacement-native"
 
 # make 4.1 has race issues with the double-colon usage of MakeMaker, see #14096
 DEPENDS += "make-native"

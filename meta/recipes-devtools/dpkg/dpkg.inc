@@ -5,7 +5,7 @@ DESCRIPTION = "The primary interface for the dpkg suite is the dselect program. 
 SECTION = "base"
 
 DEPENDS = "zlib bzip2 perl ncurses libmd"
-DEPENDS:class-native = "bzip2-replacement-native zlib-native virtual/update-alternatives-native gettext-native perl-native libmd-native"
+DEPENDS:class-native = "bzip2-native zlib-native virtual/update-alternatives-native gettext-native perl-native libmd-native"
 RDEPENDS:${PN} = "${VIRTUAL-RUNTIME_update-alternatives} perl"
 RDEPENDS:${PN}:class-native = ""
 
