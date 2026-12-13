@@ -45,3 +45,5 @@ FILES:${PN}-staticdev += "${libdir}/gio/modules/libgio*.a"
 RDEPENDS:${PN}-ptest += "bash"
 
 BBCLASSEXTEND = "native nativesdk"
+
+CVE_STATUS[CVE-2026-2574] = "fixed-version: Fixed from version 2.90.0"
