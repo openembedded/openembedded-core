@@ -19,6 +19,7 @@ SRC_URI = "https://www.cpan.org/src/5.0/perl-${PV}.tar.gz;name=perl \
            file://CVE-2026-15534_p2.patch \
            file://CVE-2026-82560_p1.patch \
            file://CVE-2026-82560_p2.patch \
+           file://CVE-2026-148636.patch \
            "
 SRC_URI:append:class-native = " \
            file://perl-configpm-switch.patch \
