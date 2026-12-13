@@ -441,7 +441,8 @@ def _deploy_local(args, destdir, filelist, ftotalsize, tar_relpaths, allowed_fil
             ret = 2
         else:
             shell_env = build_fakeroot_env_no_d(fakerootenv, path)
-            ret = subprocess.call('%s | %s' % (tar_send_cmd, tar_receive_cmd), env=shell_env,
+            # Match a typical target's umask rather than the host user's for files the script creates
+            ret = subprocess.call('umask 022; %s | %s' % (tar_send_cmd, tar_receive_cmd), env=shell_env,
                                 cwd=recipe_outdir, shell=True)
             if ret == 0 and os.path.exists(tar_send_status_path):
                 with open(tar_send_status_path) as f:
