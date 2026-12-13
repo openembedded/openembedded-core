@@ -830,11 +830,6 @@ def check_sanity_everybuild(status, d):
 
     check_supported_distro(d)
 
-    omask = os.umask(0o022)
-    if omask & 0o755:
-        status.addresult("Please use a umask which allows a+rx and u+rwx\n")
-    os.umask(omask)
-
     # Ensure /tmp is NOT mounted with noexec
     if os.statvfs("/tmp").f_flag & os.ST_NOEXEC:
         raise_sanity_error("/tmp shouldn't be mounted with noexec.", d)

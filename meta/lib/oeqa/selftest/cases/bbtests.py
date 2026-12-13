@@ -7,6 +7,7 @@
 import os
 import re
 
+import bb.utils
 import oeqa.utils.ftools as ftools
 from oeqa.utils.commands import runCmd, bitbake, get_bb_var, get_bb_vars
 
@@ -196,6 +197,17 @@ SSTATE_DIR = \"${TOPDIR}/download-selftest\"
     def test_just_parse(self):
         result = runCmd('bitbake -p')
         self.assertEqual(0, result.status, "errors encountered when parsing recipes. %s" % result.output)
+
+    def test_restrictive_umask(self):
+        # Tasks run with BB_DEFAULT_UMASK, so the user's umask must not matter.
+        # Stop a running server so that a new one inherits the umask.
+        runCmd('bitbake -m')
+        self.addCleanup(runCmd, 'bitbake -m')
+        with bb.utils.umask(0o077):
+            bitbake('selftest-hello -c cleansstate')
+            bitbake('selftest-hello -c compile')
+        binary = os.path.join(get_bb_var('B', 'selftest-hello'), 'helloworld')
+        self.assertEqual(os.stat(binary).st_mode & 0o777, 0o755)
 
     def test_version(self):
         result = runCmd('bitbake -s | grep wget')
