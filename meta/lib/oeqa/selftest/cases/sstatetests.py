@@ -880,7 +880,6 @@ expected_sametmp_output, expected_difftmp_output)
     def test_image_minimal_vs_base_do_configure(self):
         change_bbtasks = ('zstd-native:do_configure',
 'texinfo-dummy-native:do_configure',
-'ldconfig-native:do_configure',
 'gettext-minimal-native:do_configure',
 'tzcode-native:do_configure',
 'makedevs-native:do_configure',
