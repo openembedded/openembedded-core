@@ -21,7 +21,6 @@ SRC_URI[sha256sum] = "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297d
 
 SRC_URI = "\
     ${BASEURI} \
-    file://0001-compiler-rt-Simplify-cross-compilation.-Don-t-use-na.patch \
     file://0002-llvm-allow-env-override-of-exe-and-libdir-path.patch \
     file://0003-clang-driver-Check-sysroot-for-ldso-path.patch \
     file://0005-clang-Prepend-trailing-to-sysroot.patch \
