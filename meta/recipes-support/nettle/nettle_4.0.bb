@@ -17,7 +17,6 @@ DEPENDS += "gmp"
 
 SRC_URI = "${GNU_MIRROR}/${BPN}/${BP}.tar.gz \
            file://run-ptest \
-           file://check-header-files-of-openssl-only-if-enable_.patch \
            "
 
 SRC_URI[sha256sum] = "3addbc00da01846b232fb3bc453538ea5468da43033f21bb345cb1e9073f5094"
@@ -27,6 +26,9 @@ UPSTREAM_CHECK_REGEX = "nettle-(?P<pver>\d+(\.\d+)+)\.tar"
 inherit autotools ptest multilib_header lib_package
 
 EXTRA_OECONF = "--disable-openssl --enable-ld-version-script"
+# configure checks for the OpenSSL headers even with --disable-openssl,
+# so don't let native builds pick them up from the build host
+CACHED_CONFIGUREVARS += "ac_cv_header_openssl_evp_h=no ac_cv_header_openssl_ec_h=no ac_cv_header_openssl_rsa_h=no"
 
 EXTRA_OECONF:append:armv7a = "${@bb.utils.contains("TUNE_FEATURES","neon",""," --disable-arm-neon --disable-fat",d)}"
 EXTRA_OECONF:append:armv7ve = "${@bb.utils.contains("TUNE_FEATURES","neon",""," --disable-arm-neon --disable-fat",d)}"
