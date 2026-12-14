@@ -525,7 +525,6 @@ RDEPENDS:${PN}-ptest = "\
     locale-base-de-de \
     sed \
     tzdata \
-    unzip \
 "
 RDEPENDS:${PN}-ptest:append:libc-glibc = " locale-base-tr-tr"
 RDEPENDS:${PN}-tkinter += "${@bb.utils.contains('PACKAGECONFIG', 'tk', '${MLPREFIX}tk ${MLPREFIX}tk-lib', '', d)}"
