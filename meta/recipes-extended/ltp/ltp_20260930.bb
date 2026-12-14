@@ -115,7 +115,6 @@ RDEPENDS:${PN} = "\
     python3-kirk \
     procps \
     quota \
-    unzip \
     util-linux \
     which \
     tar \
