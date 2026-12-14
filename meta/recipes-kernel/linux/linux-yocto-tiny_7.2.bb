@@ -19,7 +19,7 @@ KMETA = "kernel-meta"
 KCONF_BSP_AUDIT_LEVEL = "2"
 
 SRCREV_machine ?= "97931231e7da5ee013ddbeaf9aabeb7e0cbf7b5f"
-SRCREV_meta ?= "373cedc82c23ad70f86e132e5afd69f3e7bd9695"
+SRCREV_meta ?= "b20ac757b7bca06377e7babaf45b6149bda1073f"
 
 PV = "${LINUX_VERSION}+git"
 
