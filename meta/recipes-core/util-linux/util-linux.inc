@@ -12,7 +12,6 @@ SRC_URI = "${KERNELORG_MIRROR}/linux/utils/util-linux/v${MAJOR_VERSION}/util-lin
            file://configure-sbindir.patch \
            file://runuser.pamd \
            file://runuser-l.pamd \
-           file://ptest.patch \
            file://run-ptest \
            file://0001-tests-script-Disable-size-option-test.patch \
            file://0006-tests-lsfd-accept-rw-mode-for-mmap-ed-packet-socket-.patch \
