@@ -16,7 +16,6 @@ LIC_FILES_CHKSUM = "file://COPYING.LESSERv3;md5=3000208d539ec061b899bce1d9ce9404
 DEPENDS += "gmp"
 
 SRC_URI = "${GNU_MIRROR}/${BPN}/${BP}.tar.gz \
-           file://Add-target-to-only-build-tests-not-run-them.patch \
            file://run-ptest \
            file://check-header-files-of-openssl-only-if-enable_.patch \
            "
@@ -33,7 +32,9 @@ EXTRA_OECONF:append:armv7a = "${@bb.utils.contains("TUNE_FEATURES","neon",""," -
 EXTRA_OECONF:append:armv7ve = "${@bb.utils.contains("TUNE_FEATURES","neon",""," --disable-arm-neon --disable-fat",d)}"
 
 do_compile_ptest() {
-        oe_runmake buildtest
+        # testsuite/Makefile includes ../config.make, so it must be read from
+        # inside the testsuite directory
+        oe_runmake -C testsuite $(cd ${B}/testsuite && makefile-getvar Makefile TS_ALL)
 }
 
 do_install:append() {
