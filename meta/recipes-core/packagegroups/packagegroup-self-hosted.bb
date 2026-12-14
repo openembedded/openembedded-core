@@ -166,7 +166,6 @@ RDEPENDS:packagegroup-self-hosted-extended = "\
     tar \
     tcl \
     texinfo \
-    unzip \
     usbutils \
     watchdog \
     wget \
