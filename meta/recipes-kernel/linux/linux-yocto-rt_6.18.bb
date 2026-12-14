@@ -16,7 +16,7 @@ python () {
 }
 
 SRCREV_machine ?= "033151ce313abe9b673cd2f4ada61bbf966e18e5"
-SRCREV_meta ?= "b543d50d558c92a177e8c018d284711690a49d5a"
+SRCREV_meta ?= "bbda19d909ac810a365395ea83dd8ddef75a5e04"
 
 SRC_URI = "git://git.yoctoproject.org/linux-yocto.git;branch=${KBRANCH};name=machine;protocol=https \
            git://git.yoctoproject.org/yocto-kernel-cache;type=kmeta;name=meta;branch=yocto-6.18;destsuffix=${KMETA};protocol=https"
