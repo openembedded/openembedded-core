@@ -3,7 +3,6 @@ require e2fsprogs.inc
 SRC_URI += "file://remove.ldconfig.call.patch \
            file://run-ptest \
            file://ptest.patch \
-           file://mkdir_p.patch \
            file://0001-lib-Fix-parallel-library-build-ordering.patch \
            "
 SRC_URI:append:class-native = " \
