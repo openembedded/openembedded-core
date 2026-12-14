@@ -63,7 +63,6 @@ PACKAGECONFIG[manpages] = "--enable-manpages,--disable-manpages,python3-docutils
 SRC_URI = "${KERNELORG_MIRROR}/linux/bluetooth/bluez-${PV}.tar.xz \
            file://init \
            file://run-ptest \
-           file://0001-tests-add-a-target-for-building-tests-without-runnin.patch \
            file://0001-avdtp-Fix-use-after-free-in-connection_lost.patch \
            "
 S = "${UNPACKDIR}/bluez-${PV}"
@@ -149,7 +148,7 @@ INITSCRIPT_PACKAGES = "${PN}"
 INITSCRIPT_NAME:${PN} = "bluetooth"
 
 do_compile_ptest() {
-	oe_runmake buildtests
+	oe_runmake $(makefile-getvar ${B}/Makefile TESTS)
 }
 
 do_install_ptest() {
