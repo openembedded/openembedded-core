@@ -28,7 +28,7 @@ SRCREV_machine:qemux86 ?= "97931231e7da5ee013ddbeaf9aabeb7e0cbf7b5f"
 SRCREV_machine:qemux86-64 ?= "97931231e7da5ee013ddbeaf9aabeb7e0cbf7b5f"
 SRCREV_machine:qemumips64 ?= "ab0e33fefa2a3d0366b2b8deb7cfb3be2d8dc436"
 SRCREV_machine ?= "97931231e7da5ee013ddbeaf9aabeb7e0cbf7b5f"
-SRCREV_meta ?= "373cedc82c23ad70f86e132e5afd69f3e7bd9695"
+SRCREV_meta ?= "b20ac757b7bca06377e7babaf45b6149bda1073f"
 
 # set your preferred provider of linux-yocto to 'linux-yocto-upstream', and you'll
 # get the <version>/base branch, which is pure upstream -stable, and the same
