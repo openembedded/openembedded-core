@@ -9,7 +9,7 @@ REQUIRED_DISTRO_FEATURES = "x11"
 
 SRC_URI = "git://git.tartarus.org/simon/puzzles.git;branch=main;protocol=https"
 
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 SRCREV = "8291b0109dbc5d67042dea5b280dbb9905466bc1"
 PE = "2"
 PV = "0.0+git"

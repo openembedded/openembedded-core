@@ -1047,7 +1047,7 @@ def get_recipe_upstream_version(rd, stable_upgrade=False):
         ru['datetime'] = datetime.now()
     else:
         ud = bb.fetch.FetchData(src_uri, rd)
-        if rd.getVar("UPSTREAM_CHECK_COMMITS") == "1":
+        if rd.getBool("UPSTREAM_CHECK_COMMITS"):
             if stable_upgrade:
                 # UPSTREAM_CHECK_COMMITS recipes only track git HEAD, not a
                 # version number, so there's no way to filter for a "stable"

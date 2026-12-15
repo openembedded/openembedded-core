@@ -10,7 +10,7 @@ DEPENDS = "nasm-native"
 
 SRC_URI = "git://code.videolan.org/videolan/x264.git;branch=master;protocol=https \
            "
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 SRCREV = "0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee"
 

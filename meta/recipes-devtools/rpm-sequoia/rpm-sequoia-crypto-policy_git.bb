@@ -11,7 +11,7 @@ inherit allarch python3native
 SRC_URI = "git://gitlab.com/redhat-crypto/fedora-crypto-policies.git;protocol=https;branch=master"
 
 SRCREV = "e8bf08b2eb8b9ad6dddd2090e2aad54fdb6d2103"
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 do_compile () {
 	# Remove most policy variants, leave DEFAULT.pol
