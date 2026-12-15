@@ -15,7 +15,7 @@ LICENSE:${PN}-keymaps-pine = "GPL-3.0-or-later"
 LICENSE:${PN}-keymaps = "GPL-2.0-or-later"
 LICENSE:${PN}-unimaps = "GPL-2.0-or-later"
 
-inherit autotools gettext pkgconfig
+inherit autotools gettext pkgconfig dlopen-rdepends
 
 DEPENDS += "flex-native"
 
