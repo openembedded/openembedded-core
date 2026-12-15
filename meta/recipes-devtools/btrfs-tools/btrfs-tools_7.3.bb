@@ -43,7 +43,7 @@ PACKAGECONFIG[crypto-libkcapi] = "--with-crypto=libkcapi,,libkcapi"
 inherit autotools-brokensep pkgconfig manpages
 inherit_defer ${@bb.utils.contains('PACKAGECONFIG', 'python', 'setuptools3-base', '', d)}
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 EXTRA_OECONF = "--enable-largefile"
 EXTRA_OECONF:append:libc-musl = " --disable-backtrace "

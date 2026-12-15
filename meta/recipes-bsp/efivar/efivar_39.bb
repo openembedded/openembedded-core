@@ -32,4 +32,4 @@ BBCLASSEXTEND = "native"
 
 RRECOMMENDS:${PN}:class-target = "kernel-module-efivarfs"
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True

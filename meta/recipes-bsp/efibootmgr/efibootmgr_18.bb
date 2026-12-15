@@ -29,4 +29,4 @@ do_install () {
 	oe_runmake install DESTDIR="${D}"
 }
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True

@@ -429,7 +429,7 @@ SRC_URI[sha256sum] = "2cabe10253005f55bf4bbc0ebb25c0964d66f7c4121ffa47853ff1e70e
 
 inherit allarch
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 PACKAGECONFIG ??= ""
 PACKAGECONFIG[deduplicate] = ",,rdfind-native"

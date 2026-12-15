@@ -23,7 +23,7 @@ inherit autotools-brokensep ptest
 INHIBIT_AUTOTOOLS_DEPS:class-native = "1"
 PATCHTOOL:class-native = "patch"
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 EXTRA_OECONF = "--with-perl='${USRBINPATH}/env perl' --with-patch=patch --without-sendmail"
 EXTRA_OECONF:append:class-native = " --disable-nls"

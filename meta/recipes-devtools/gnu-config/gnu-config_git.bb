@@ -16,7 +16,7 @@ SRC_URI = "git://git.savannah.gnu.org/git/config.git;protocol=https;branch=maste
            file://gnu-configize.in"
 UPSTREAM_CHECK_COMMITS = "1"
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 do_compile[noexec] = True
 

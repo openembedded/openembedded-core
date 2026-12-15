@@ -30,7 +30,7 @@ UPSTREAM_CHECK_URI = "http://www.jedsoft.org/releases/slang/"
 PREMIRRORS:append = " http://www.jedsoft.org/releases/slang/.* http://www.jedsoft.org/releases/slang/old/"
 
 inherit autotools-brokensep ptest
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 EXTRA_OECONF = "--without-onig"
 # There's no way to turn off rpaths and slang will -rpath to the default search
