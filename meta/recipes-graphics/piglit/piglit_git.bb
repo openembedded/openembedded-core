@@ -55,7 +55,7 @@ do_configure:prepend() {
 
 # Forcibly strip because Piglit is *huge*, and don't bother trying to split/strip the result.
 OECMAKE_TARGET_INSTALL = "install/strip"
-INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_STRIP = True
 INHIBIT_PACKAGE_DEBUG_SPLIT = True
 
 RDEPENDS:${PN} = "waffle waffle-bin python3 python3-mako python3-json \

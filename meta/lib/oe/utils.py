@@ -646,9 +646,9 @@ def make_arch_independent(d):
     d.setVar("LDFLAGS", "")
 
     # No need to do shared library processing or debug symbol handling
-    d.setVar("EXCLUDE_FROM_SHLIBS", "1")
+    d.setVar("EXCLUDE_FROM_SHLIBS", True)
     d.setVar("INHIBIT_PACKAGE_DEBUG_SPLIT", True)
-    d.setVar("INHIBIT_PACKAGE_STRIP", "1")
+    d.setVar("INHIBIT_PACKAGE_STRIP", True)
 
     # These multilib values shouldn't change allarch packages so exclude them
     d.appendVarFlag("emit_pkgdata", "vardepsexclude", " MULTILIB_VARIANTS")
