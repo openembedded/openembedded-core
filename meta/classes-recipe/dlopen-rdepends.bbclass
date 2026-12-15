@@ -1,8 +1,14 @@
+# Generate RDEPENDS based on .note.dlopen entries in ELF files,
+# as described in this specification:
+#
+# https://uapi-group.org/specifications/specs/elf_dlopen_metadata/
+#
+# As the sonames are looked up in the pkgdata shlibs files, the
+# providers of the libraries must be in DEPENDS.
+
 PACKAGEFUNCS =+ "package_generate_dlopen_deps"
 
 python package_generate_dlopen_deps() {
-    # https://systemd.io/ELF_DLOPEN_METADATA/
-
     import os, struct, json
 
     def extract_segment(filename, segment):
