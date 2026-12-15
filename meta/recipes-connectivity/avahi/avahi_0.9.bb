@@ -31,7 +31,7 @@ PV = "0.9~rc5"
 SRCREV = "71b640e686964efb27cb708f4457ffaed183c319"
 
 # The git tag check skips -rc tags and there is no 0.9 release yet
-UPSTREAM_VERSION_UNKNOWN = "1"
+UPSTREAM_VERSION_UNKNOWN = True
 
 GITHUB_BASE_URI = "https://github.com/avahi/avahi/releases/"
 

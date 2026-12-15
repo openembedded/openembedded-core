@@ -1094,7 +1094,7 @@ def _get_recipe_upgrade_status(data, stable_upgrade):
     pn = data.getVar('PN')
     cur_ver = uv['current_version']
 
-    upstream_version_unknown = data.getVar('UPSTREAM_VERSION_UNKNOWN')
+    upstream_version_unknown = data.getBool('UPSTREAM_VERSION_UNKNOWN')
     if not uv['version']:
         status = "UNKNOWN" if upstream_version_unknown else "UNKNOWN_BROKEN"
     else:
