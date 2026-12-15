@@ -116,6 +116,14 @@ do_install:append() {
     oe_multilib_header clang/Config/config.h
 }
 
+# Options for the target clang to use by default, from a config file for
+# its default triple. On RISC-V, the ABI also depends on the tune: the
+# no-float tunes use ilp32/lp64, which clang's default (ilp32d/lp64d)
+# doesn't match
+CLANG_TUNE_CONFIG ?= ""
+CLANG_TUNE_CONFIG:riscv32:class-target ?= "${TUNE_CCARGS}"
+CLANG_TUNE_CONFIG:riscv64:class-target ?= "${TUNE_CCARGS}"
+
 do_install:append:class-target () {
     if [ -n "${LLVM_LIBDIR_SUFFIX}" ]; then
         mkdir -p ${D}${nonarch_libdir}
@@ -127,6 +135,9 @@ do_install:append:class-target () {
         llvm-addr2line llvm-dwp llvm-size llvm-strings llvm-cov; do
         ln -sf $t ${D}${bindir}/${TARGET_PREFIX}$t
     done
+    if [ -n "${CLANG_TUNE_CONFIG}" ]; then
+        echo "${CLANG_TUNE_CONFIG}" > ${D}${bindir}/${TARGET_SYS}.cfg
+    fi
 }
 
 do_install:append:class-nativesdk () {
