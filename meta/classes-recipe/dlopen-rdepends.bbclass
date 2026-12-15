@@ -77,7 +77,7 @@ python package_generate_dlopen_deps() {
                         for soname in dep["soname"]:
                             if soname in shlibs:
                                 package, version = list(shlibs[soname].values())[0]
-                                dependency = dep_map[dep["priority"]]
+                                dependency = dep_map[dep.get("priority", "required")]
                                 bb.note(f"{pkg}: adding {dependency} on {package} via .note.dlopen")
                                 d.appendVar(f"{dependency}:{pkg}", f" {package} (>= {version})")
                                 break
