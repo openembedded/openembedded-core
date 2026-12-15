@@ -88,7 +88,7 @@ FILES:${PN}-staticdev = "${libdir}/go/pkg/${TARGET_GOTUPLE}"
 INSANE_SKIP:${PN}-dev = "staticdev file-rdeps arch"
 
 INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 INHIBIT_SYSROOT_STRIP = True
 
 BBCLASSEXTEND = "nativesdk"

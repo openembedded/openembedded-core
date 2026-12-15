@@ -1108,7 +1108,7 @@ def process_split_and_strip_files(d):
     baselibdir = os.path.abspath(dvar + os.sep + d.getVar("base_libdir"))
     skipfiles = (d.getVar("INHIBIT_PACKAGE_STRIP_FILES") or "").split()
     if (d.getVar('INHIBIT_PACKAGE_STRIP') != '1' or \
-            d.getVar('INHIBIT_PACKAGE_DEBUG_SPLIT') != '1'):
+            not d.getBool('INHIBIT_PACKAGE_DEBUG_SPLIT')):
         checkelf = {}
         checkelflinks = {}
         checkstatic = {}
@@ -1239,7 +1239,7 @@ def process_split_and_strip_files(d):
     #
     # First lets process debug splitting
     #
-    if (d.getVar('INHIBIT_PACKAGE_DEBUG_SPLIT') != '1'):
+    if (not d.getBool('INHIBIT_PACKAGE_DEBUG_SPLIT')):
         results = oe.utils.multiprocess_launch(splitdebuginfo, list(elffiles), d, extraargs=(dvar, dv, d))
 
         if dv["srcdir"] and not hostos.startswith("mingw"):
