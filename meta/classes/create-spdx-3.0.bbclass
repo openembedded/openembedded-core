@@ -479,4 +479,4 @@ python do_create_deploy_sbom_setscene() {
     sstate_setscene(d)
 }
 addtask do_create_deploy_sbom_setscene
-SSTATE_SKIP_CREATION:task-create-deploy-sbom = "1"
+SSTATE_SKIP_CREATION:task-create-deploy-sbom = True

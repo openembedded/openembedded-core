@@ -683,7 +683,7 @@ def sstate_package(ss, d):
     d.setVar('SSTATE_BUILDDIR', sstatebuild)
     d.setVar('SSTATE_INSTDIR', sstatebuild)
 
-    if d.getVar('SSTATE_SKIP_CREATION') == '1':
+    if d.getBool('SSTATE_SKIP_CREATION'):
         return
 
     sstate_create_package = ['sstate_report_unihash', 'sstate_create_and_sign_package']

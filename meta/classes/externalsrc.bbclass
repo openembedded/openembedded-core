@@ -89,7 +89,7 @@ python () {
         d.setVar('SRC_URI', ' '.join(local_srcuri))
 
         # sstate is never going to work for external source trees, disable it
-        d.setVar('SSTATE_SKIP_CREATION', '1')
+        d.setVar('SSTATE_SKIP_CREATION', True)
 
         if d.getVar('CONFIGUREOPT_DEPTRACK') == '--disable-dependency-tracking':
             d.setVar('CONFIGUREOPT_DEPTRACK', '')
