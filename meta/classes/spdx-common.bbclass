@@ -92,7 +92,7 @@ SPDX_FILE_EXCLUDE_PATTERNS[doc] = "Space-separated list of Python regular \
 python () {
     from oe.cve_check import extend_cve_status
     extend_cve_status(d)
-    if d.getVar("SPDX_INCLUDE_COMPILED_SOURCES") == "1":
+    if bb.utils.to_boolean(d.getVar("SPDX_INCLUDE_COMPILED_SOURCES")):
         d.setVar("SPDX_INCLUDE_SOURCES", "1")
 }
 
@@ -100,7 +100,7 @@ def create_spdx_source_deps(d):
     import oe.spdx_common
 
     deps = []
-    if d.getVar("SPDX_INCLUDE_SOURCES") == "1":
+    if bb.utils.to_boolean(d.getVar("SPDX_INCLUDE_SOURCES")):
         pn = d.getVar('PN')
         if oe.spdx_common.is_work_shared_spdx(d) and \
            oe.spdx_common.process_sources(d):

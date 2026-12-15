@@ -848,7 +848,7 @@ class ObjectSet(oe.spdx30.SHACLObjectSet):
             )
         )
 
-        if self.d.getVar("SPDX_INCLUDE_BITBAKE_PARENT_BUILD") == "1":
+        if bb.utils.to_boolean(self.d.getVar("SPDX_INCLUDE_BITBAKE_PARENT_BUILD")):
             bitbake_build = self.import_bitbake_build()
 
             self.new_relationship(
@@ -857,7 +857,7 @@ class ObjectSet(oe.spdx30.SHACLObjectSet):
                 [build],
             )
 
-        if self.d.getVar("SPDX_INCLUDE_BUILD_VARIABLES") == "1":
+        if bb.utils.to_boolean(self.d.getVar("SPDX_INCLUDE_BUILD_VARIABLES")):
             for varname in sorted(self.d.keys()):
                 if varname.startswith("__"):
                     continue
@@ -1102,7 +1102,7 @@ def write_jsonld_doc(d, objset, dest):
 
     dest.parent.mkdir(exist_ok=True, parents=True)
 
-    if d.getVar("SPDX_PRETTY") == "1":
+    if bb.utils.to_boolean(d.getVar("SPDX_PRETTY")):
         serializer = oe.spdx30.JSONLDSerializer(
             indent=2,
         )
