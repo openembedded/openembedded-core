@@ -107,7 +107,7 @@ python set_dynamic_metapkg_rdepends () {
     wp_module_pn = base_pn + '-modules'
     wp_module_metapkg =  wp_module_pn + '-meta'
 
-    d.setVar('ALLOW_EMPTY:' + wp_module_metapkg, "1")
+    d.setVar('ALLOW_EMPTY:' + wp_module_metapkg, True)
     d.setVar('FILES:' + wp_module_metapkg, "")
 
     blacklist = [ wp_module_pn, wp_module_metapkg ]

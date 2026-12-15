@@ -18,7 +18,7 @@ python() {
     d.setVar("PACKAGE_ARCH", "${DUMMYARCH}")
 }
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 PR[vardeps] += "DUMMYPROVIDES"
 PR[vardeps] += "DUMMYPROVIDES_PACKAGES"

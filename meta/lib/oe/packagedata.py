@@ -221,10 +221,10 @@ fi
             d.setVar('%s:%s' % (scriptlet_name, pkg), scriptlet)
 
     def write_if_exists(f, pkg, var):
-        def encode(str):
+        def encode(value):
             import codecs
             c = codecs.getencoder("unicode_escape")
-            return c(str)[0].decode("latin1")
+            return c(str(value))[0].decode("latin1")
 
         val = d.getVar('%s:%s' % (var, pkg))
         if val:

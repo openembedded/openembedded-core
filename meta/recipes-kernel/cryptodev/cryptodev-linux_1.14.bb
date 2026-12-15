@@ -8,5 +8,5 @@ do_install() {
 	oe_runmake headers_install DESTDIR="${D}"
 }
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 BBCLASSEXTEND = "native nativesdk"

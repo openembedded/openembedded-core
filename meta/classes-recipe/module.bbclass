@@ -71,4 +71,4 @@ EXPORT_FUNCTIONS do_compile do_install
 # add all splitted modules to PN RDEPENDS, PN can be empty now
 KERNEL_MODULES_META_PACKAGE = "${PN}"
 FILES:${PN} = ""
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True

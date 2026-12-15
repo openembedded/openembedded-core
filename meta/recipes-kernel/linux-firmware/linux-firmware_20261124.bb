@@ -993,7 +993,7 @@ FILES:${PN}-ath10k-qca9984 = "${firmwaredir}/ath10k/QCA9984"
 FILES:${PN}-ath10k-qca99x0 = "${firmwaredir}/ath10k/QCA99X0"
 FILES:${PN}-ath10k-wcn3990 = "${firmwaredir}/ath10k/WCN3990"
 # -ath10k is a virtual package that depends upon all ath10k packages.
-ALLOW_EMPTY:${PN}-ath10k = "1"
+ALLOW_EMPTY:${PN}-ath10k = True
 
 FILES:${PN}-ath11k-ipq5018 = "${firmwaredir}/ath11k/IPQ5018"
 FILES:${PN}-ath11k-ipq6018 = "${firmwaredir}/ath11k/IPQ6018"
@@ -1005,14 +1005,14 @@ FILES:${PN}-ath11k-qcn9074 = "${firmwaredir}/ath11k/QCN9074"
 FILES:${PN}-ath11k-wcn6750 = "${firmwaredir}/ath11k/WCN6750"
 FILES:${PN}-ath11k-wcn6855 = "${firmwaredir}/ath11k/WCN6855"
 # -ath11k is a virtual package that depends upon all ath11k packages.
-ALLOW_EMPTY:${PN}-ath11k = "1"
+ALLOW_EMPTY:${PN}-ath11k = True
 
 FILES:${PN}-ath12k-ipq5424 = "${firmwaredir}/ath12k/IPQ5424"
 FILES:${PN}-ath12k-qcc2072 = "${firmwaredir}/ath12k/QCC2072"
 FILES:${PN}-ath12k-qcn9274 = "${firmwaredir}/ath12k/QCN9274"
 FILES:${PN}-ath12k-wcn7850 = "${firmwaredir}/ath12k/WCN7850"
 # -ath12k is a virtual package that depends upon all ath12k packages.
-ALLOW_EMPTY:${PN}-ath12k = "1"
+ALLOW_EMPTY:${PN}-ath12k = True
 
 FILES:${PN}-aic-license = "${firmwaredir}/LICENSE.aic"
 FILES:${PN}-aic-aic8800d80 = "${firmwaredir}/aic/aic8800d80/*"
@@ -1131,7 +1131,7 @@ FILES:${PN}-qca-wcn7850 = " \
   ${firmwaredir}/qca/hmtnv20.b202* \
   ${firmwaredir}/qca/hmtnv20.bin* \
 "
-ALLOW_EMPTY:${PN}-qca = "1"
+ALLOW_EMPTY:${PN}-qca = True
 
 RDEPENDS:${PN}-ar3k += "${PN}-ar3k-license ${PN}-atheros-license"
 RDEPENDS:${PN}-ath10k += "${PN}-ath10k-license"
@@ -1344,10 +1344,10 @@ FILES:${PN}-amdgpu-vega10 = "${firmwaredir}/amdgpu/vega10_*.bin*"
 FILES:${PN}-amdgpu-vega12 = "${firmwaredir}/amdgpu/vega12_*.bin*"
 FILES:${PN}-amdgpu-misc = "${firmwaredir}/amdgpu/*"
 # -amdgpu is a virtual package that depends upon all amdgpu packages.
-ALLOW_EMPTY:${PN}-amdgpu = "1"
+ALLOW_EMPTY:${PN}-amdgpu = True
 # -amdgpu-misc is a catch all package that includes all the amdgpu
 # firmwares that are not already included in other -amdgpu- packages.
-ALLOW_EMPTY:${PN}-amdgpu-misc = "1"
+ALLOW_EMPTY:${PN}-amdgpu-misc = True
 
 RDEPENDS:${PN}-amdgpu += "${PN}-amdgpu-license"
 RDEPENDS:${PN}-amdgpu-aldebaran += "${PN}-amdgpu-license"
@@ -1584,11 +1584,11 @@ FILES:${PN}-nxp8997-common = " \
     ${firmwaredir}/nxp/uartuart8997_bt_v4.bin* \
     ${firmwaredir}/nxp/helper_uart_3000000.bin* \
 "
-ALLOW_EMPTY:${PN}-nxp8997-pcie = "1"
-ALLOW_EMPTY:${PN}-nxp8997-sdio = "1"
+ALLOW_EMPTY:${PN}-nxp8997-pcie = True
+ALLOW_EMPTY:${PN}-nxp8997-sdio = True
 FILES:${PN}-nxp9098-common = "${firmwaredir}/nxp/uartuart9098_bt_v1.bin*"
-ALLOW_EMPTY:${PN}-nxp9098-pcie = "1"
-ALLOW_EMPTY:${PN}-nxp9098-sdio = "1"
+ALLOW_EMPTY:${PN}-nxp9098-pcie = True
+ALLOW_EMPTY:${PN}-nxp9098-sdio = True
 FILES:${PN}-nxpiw416-sdio = "${firmwaredir}/nxp/*iw416*"
 FILES:${PN}-nxpiw610-sdio = "${firmwaredir}/nxp/sd_iw610.bin.se*"
 FILES:${PN}-nxpiw612-sdio = "${firmwaredir}/nxp/uartspi_n61x_v1.bin.se*"
@@ -2326,8 +2326,8 @@ RDEPENDS:${PN}-iwlwifi-misc      = "${PN}-iwlwifi-license"
 # -iwlwifi is a virtual package that depends upon all iwlwifi packages.
 # These are distinct in order to allow the -misc firmwares to be installed
 # without pulling in every other iwlwifi package.
-ALLOW_EMPTY:${PN}-iwlwifi = "1"
-ALLOW_EMPTY:${PN}-iwlwifi-misc = "1"
+ALLOW_EMPTY:${PN}-iwlwifi = True
+ALLOW_EMPTY:${PN}-iwlwifi-misc = True
 
 # Handle package updating for the newly merged iwlwifi groupings
 RPROVIDES:${PN}-iwlwifi-7265 = "${PN}-iwlwifi-7265-8 ${PN}-iwlwifi-7265-9"
@@ -2368,8 +2368,8 @@ RDEPENDS:${PN}-ibt-18      = "${PN}-ibt-license"
 RDEPENDS:${PN}-ibt-20 = "${PN}-ibt-license"
 RDEPENDS:${PN}-ibt-misc    = "${PN}-ibt-license"
 
-ALLOW_EMPTY:${PN}-ibt = "1"
-ALLOW_EMPTY:${PN}-ibt-misc = "1"
+ALLOW_EMPTY:${PN}-ibt = True
+ALLOW_EMPTY:${PN}-ibt-misc = True
 
 LICENSE:${PN}-i915       = "LicenseRef-Firmware-i915"
 LICENSE:${PN}-i915-license = "LicenseRef-Firmware-i915"
@@ -3928,7 +3928,7 @@ LICENSE:${PN} = "\
 # them all in.  To that end, we do want any files to be part of the
 # linux-firmware package.  So set it to "".  Do not change this.
 FILES:${PN} = ""
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 FILES:${PN}-license += "${firmwaredir}/LICEN*"
 RDEPENDS:${PN} += "${PN}-license"

@@ -172,8 +172,8 @@ SYSTEMD_AUTO_ENABLE ?= "disable"
 
 RRECOMMENDS:${PN}:append:class-target = " bash-completion gnupg"
 RRECOMMENDS:${PN}-test-main = "${PN}-test-dep"
-ALLOW_EMPTY:${PN}-test-main = "1"
-ALLOW_EMPTY:${PN}-test-dep = "1"
+ALLOW_EMPTY:${PN}-test-main = True
+ALLOW_EMPTY:${PN}-test-dep = True
 
 SKIP_RECIPE[dnf] ?= "${@bb.utils.contains('PACKAGE_CLASSES', 'package_rpm', '', 'does not build without package_rpm in PACKAGE_CLASSES due to disabled rpm support in libsolv', d)}"
 

@@ -16,7 +16,7 @@ FILES:${PN}-common = " \
     ${sbindir} \
     ${datadir}/grub \
 "
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 do_install:append () {
     # Avoid conflicts with the EFI package for systems such as arm64 where we

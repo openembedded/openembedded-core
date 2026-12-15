@@ -125,7 +125,7 @@ pkg_postinst:${PN} () {
 PACKAGE_BEFORE_PN += "${PN}-passphrase ${PN}-cli"
 PACKAGES =+ "${PN}-lib"
 PACKAGES += "${PN}-plugins"
-ALLOW_EMPTY:${PN}-plugins = "1"
+ALLOW_EMPTY:${PN}-plugins = True
 
 PACKAGES_DYNAMIC += "^${PN}-plugin-.*$"
 

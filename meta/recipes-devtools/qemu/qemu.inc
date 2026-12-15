@@ -248,7 +248,7 @@ FILES:${PN} += "${datadir}/icons"
 PACKAGES =+ "${PN}-common"
 RDEPENDS:${PN} += "${PN}-common"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 FILES:${PN} = ""
 
 FILES:${PN}-common = "${bindir}/* ${includedir}/* ${libexecdir}/* ${datadir}/* ${localstatedir}"

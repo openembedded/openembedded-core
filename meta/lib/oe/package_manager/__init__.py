@@ -467,7 +467,7 @@ class PackageManager(object, metaclass=ABCMeta):
                     if oe.packagedata.packaged(subpkg, self.d):
                         packaged_pkgs.append(subpkg)
                 reason = "%s is a recipe. Its generated packages are: %s\n" % (pkg, packaged_pkgs)
-                reason += "Either specify a generated package or set ALLOW_EMPTY:${PN} = \"1\" in %s recipe\n" % pkg
+                reason += "Either specify a generated package or set ALLOW_EMPTY:${PN} = True in %s recipe\n" % pkg
             else:
                 reason = "%s is neither a recipe nor a generated package.\n" % pkg
         else:

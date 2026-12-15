@@ -99,7 +99,7 @@ FILES:${PN}-staticdev = "${libdir}/libboost_*.a"
 # "boost" is a metapackage which pulls in all boost librabries
 PACKAGES += "${PN}"
 FILES:${PN} = ""
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 RRECOMMENDS:${PN} += "${BOOST_PACKAGES}"
 RRECOMMENDS:${PN}:class-native = ""
 

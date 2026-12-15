@@ -330,7 +330,7 @@ ALTERNATIVE_LINK_NAME[Thread.3] = "${mandir}/man3/Thread.3"
 
 # Create a perl-modules package that represents the collection of all the
 # other perl packages (actually the non modules packages and not created too).
-ALLOW_EMPTY:${PN}-modules = "1"
+ALLOW_EMPTY:${PN}-modules = True
 PACKAGES += "${PN}-modules "
 
 PACKAGESPLITFUNCS =+ "split_perl_packages"

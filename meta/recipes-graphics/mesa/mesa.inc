@@ -361,7 +361,7 @@ FILES:libgles2-mesa-dev = "${libdir}/libGLESv2.* ${includedir}/GLES2 ${includedi
 FILES:libteflon = "${libdir}/libteflon.so"
 # catch all to get all the tools and data
 FILES:${PN}-tools = "${bindir} ${datadir}"
-ALLOW_EMPTY:${PN}-tools = "1"
+ALLOW_EMPTY:${PN}-tools = True
 
 # All DRI drivers are symlinks to libdril_dri.so
 INSANE_SKIP:${MLPREFIX}mesa-megadriver += "dev-so"

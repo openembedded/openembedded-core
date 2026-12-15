@@ -304,7 +304,7 @@ FILES:${PN}-jack = "\
 # Dynamic SPA plugin meta-package
 DESCRIPTION:${PN}-spa-plugins = "Pipewire SPA plugin meta-package"
 FILES:${PN}-spa-plugins = ""
-ALLOW_EMPTY:${PN}-spa-plugins = "1"
+ALLOW_EMPTY:${PN}-spa-plugins = True
 
 FILES:${PN}-spa-plugins-bluez5 += " \
     ${datadir}/${SPA_SUBDIR}/bluez5/* \
@@ -317,7 +317,7 @@ FILES:${PN}-spa-tools = " \
 # Dynamic PipeWire module meta-package
 DESCRIPTION:${PN}-modules = "Pipewire modules meta-package"
 FILES:${PN}-modules = ""
-ALLOW_EMPTY:${PN}-modules = "1"
+ALLOW_EMPTY:${PN}-modules = True
 
 CONFFILES:${PN}-modules-rt = "${datadir}/pipewire/client-rt.conf"
 FILES:${PN}-modules-rt += " \

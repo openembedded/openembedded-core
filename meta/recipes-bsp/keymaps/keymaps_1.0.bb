@@ -29,4 +29,4 @@ do_install () {
     fi
 }
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True

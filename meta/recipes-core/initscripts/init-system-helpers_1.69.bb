@@ -35,6 +35,6 @@ FILES:${PN} = ""
 FILES:${PN}-invoke-rc.d = "${sbindir}/invoke-rc.d"
 FILES:${PN}-service = "${sbindir}/service"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 RRECOMMENDS:${PN} += "${PN}-invoke-rc.d ${PN}-service"

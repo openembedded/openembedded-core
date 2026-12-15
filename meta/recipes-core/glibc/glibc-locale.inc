@@ -35,22 +35,22 @@ PACKAGES_DYNAMIC = "^locale-base-.* \
                     ^${MLPREFIX}glibc-gconv$"
 
 # Create a glibc-binaries package
-ALLOW_EMPTY:${BPN}-binaries = "1"
+ALLOW_EMPTY:${BPN}-binaries = True
 PACKAGES += "${BPN}-binaries"
 RRECOMMENDS:${BPN}-binaries =  "${@" ".join([p for p in d.getVar('PACKAGES').split() if p.find("glibc-binary-") != -1])}"
 
 # Create a glibc-charmaps package
-ALLOW_EMPTY:${BPN}-charmaps = "1"
+ALLOW_EMPTY:${BPN}-charmaps = True
 PACKAGES += "${BPN}-charmaps"
 RRECOMMENDS:${BPN}-charmaps =  "${@" ".join([p for p in d.getVar('PACKAGES').split() if p.find("glibc-charmap-") != -1])}"
 
 # Create a glibc-gconvs package
-ALLOW_EMPTY:${BPN}-gconvs = "1"
+ALLOW_EMPTY:${BPN}-gconvs = True
 PACKAGES += "${BPN}-gconvs"
 RRECOMMENDS:${BPN}-gconvs =  "${@" ".join([p for p in d.getVar('PACKAGES').split() if p.find("glibc-gconv-") != -1])}"
 
 # Create a glibc-localedatas package
-ALLOW_EMPTY:${BPN}-localedatas = "1"
+ALLOW_EMPTY:${BPN}-localedatas = True
 PACKAGES += "${BPN}-localedatas"
 RRECOMMENDS:${BPN}-localedatas =  "${@" ".join([p for p in d.getVar('PACKAGES').split() if p.find("glibc-localedata-") != -1])}"
 

@@ -31,10 +31,10 @@ python split_gstreamer10_packages () {
 
 # each plugin-dev depends on PN-dev, plugin-staticdev on PN-staticdev
 # so we need them even when empty (like in gst-plugins-good case)
-ALLOW_EMPTY:${PN} = "1"
-ALLOW_EMPTY:${PN}-dev = "1"
-ALLOW_EMPTY:${PN}-staticdev = "1"
-ALLOW_EMPTY:${PN}-meta = "1"
+ALLOW_EMPTY:${PN} = True
+ALLOW_EMPTY:${PN}-dev = True
+ALLOW_EMPTY:${PN}-staticdev = True
+ALLOW_EMPTY:${PN}-meta = True
 
 PACKAGES += "${PN}-apps ${PN}-meta ${PN}-glib"
 

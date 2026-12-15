@@ -316,7 +316,7 @@ uboot_install_spl () {
 PACKAGE_BEFORE_PN += "${PN}-env ${PN}-extlinux"
 
 RPROVIDES:${PN}-env += "u-boot-default-env"
-ALLOW_EMPTY:${PN}-env = "1"
+ALLOW_EMPTY:${PN}-env = True
 FILES:${PN}-env = " \
     ${@ '${sysconfdir}/${UBOOT_INITIAL_ENV}*' if d.getVar('UBOOT_INITIAL_ENV') else ''} \
     ${sysconfdir}/fw_env.config \
