@@ -8,6 +8,9 @@
 
 PACKAGEFUNCS =+ "package_generate_dlopen_deps"
 
+# List of feature names to ignore when generating dependencies
+DLOPEN_DEPENDS_IGNORE_FEATURES ?= ""
+
 python package_generate_dlopen_deps() {
     import os, struct, json
 
@@ -55,6 +58,7 @@ python package_generate_dlopen_deps() {
     }
 
     shlibs = oe.package.read_shlib_providers(d)
+    feature_ignores = d.getVar("DLOPEN_DEPENDS_IGNORE_FEATURES").split()
 
     for pkg, files in pkgfiles.items():
         # Skip -dbg packages as we won't need to generate dependencies for those
@@ -73,6 +77,11 @@ python package_generate_dlopen_deps() {
                     elf = oe.qa.ELFFile(f)
                     elf.open()
                     for dep in parse(extract_segment(f, ".note.dlopen"), elf.isLittleEndian()):
+                        # If a feature name is specified, check the ignore list
+                        if "feature" in dep and dep["feature"] in feature_ignores:
+                            bb.note("f{pkg}: ignoring .note.dlopen feature {dep['feature']}")
+                            continue
+
                         # soname list contains alternatives; find the first available provider
                         for soname in dep["soname"]:
                             if soname in shlibs:
