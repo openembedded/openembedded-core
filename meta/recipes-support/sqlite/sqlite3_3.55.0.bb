@@ -96,3 +96,6 @@ do_install() {
 }
 
 BBCLASSEXTEND = "native nativesdk"
+
+CVE_STATUS[CVE-2026-50812] = "fixed-version: fixed in version 3.53.2"
+CVE_STATUS[CVE-2026-50813] = "fixed-version: fixed in version 3.54.0"
