@@ -1,7 +1,7 @@
 SUMMARY = "Rebuilds the package index"
 LICENSE = "MIT"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 PACKAGES = ""
 
 inherit nopackages

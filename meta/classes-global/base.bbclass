@@ -50,7 +50,7 @@ oe_runmake() {
 
 
 def get_base_dep(d):
-    if d.getVar('INHIBIT_DEFAULT_DEPS', False):
+    if d.getBool('INHIBIT_DEFAULT_DEPS'):
         return ""
     return "${BASE_DEFAULT_DEPS}"
 

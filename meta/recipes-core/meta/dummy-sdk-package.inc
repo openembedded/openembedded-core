@@ -1,7 +1,7 @@
 SUMMARY = "Dummy packages which handle excluding packages from the sdk, e.g. ensuring perl is excluded from buildtools"
 LICENSE = "MIT"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 python() {
     pkgdata_var = d.getVar("DUMMYSDK_PKGDATA_VARNAME")

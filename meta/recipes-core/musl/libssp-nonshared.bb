@@ -9,7 +9,7 @@ SECTION = "libs"
 # Sourced from https://github.com/intel/linux-sgx/blob/master/sdk/compiler-rt/stack_chk.c
 SRC_URI = "file://stack_chk.c"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 DEPENDS = "virtual/cross-binutils \
            virtual/cross-cc \

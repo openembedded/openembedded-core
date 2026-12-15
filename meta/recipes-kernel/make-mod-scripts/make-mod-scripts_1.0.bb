@@ -17,7 +17,7 @@ DEV_PKG_DEPENDENCY = ""
 DEPENDS += "bc-native bison-native"
 DEPENDS += "gmp-native"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 DEPENDS += "virtual/cross-cc virtual/cross-binutils"
 
 EXTRA_OEMAKE = ' ARCH="${@oe.kernel.map_kernel_arch(d)}"'

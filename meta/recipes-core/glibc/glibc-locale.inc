@@ -7,7 +7,7 @@ LOCALEBASEPN = "${MLPREFIX}glibc"
 
 # Do not inhibit default deps, do_package requires binutils/gcc for
 # objcopy/gcc-nm and glibc-locale depends on virtual/libc directly.
-INHIBIT_DEFAULT_DEPS = ""
+INHIBIT_DEFAULT_DEPS = False
 
 # Binary locales are generated at build time if ENABLE_BINARY_LOCALE_GENERATION
 # is set. The idea is to avoid running localedef on the target (at first boot)

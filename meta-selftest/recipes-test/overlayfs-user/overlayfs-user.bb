@@ -2,7 +2,7 @@ SUMMARY = "Overlayfs class unit test"
 DESCRIPTION = "Contains an overlayfs configuration"
 LICENSE = "MIT"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 EXCLUDE_FROM_WORLD = True
 
 inherit_defer ${@bb.utils.contains("DISTRO_FEATURES", "overlayfs", "overlayfs", "", d)}

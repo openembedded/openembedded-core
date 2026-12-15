@@ -20,7 +20,7 @@ def get_autotools_dep(d):
         if not bb.data.inherits_class('native', d) \
                         and not bb.data.inherits_class('nativesdk', d) \
                         and not bb.data.inherits_class('cross', d) \
-                        and not d.getVar('INHIBIT_DEFAULT_DEPS'):
+                        and not d.getBool('INHIBIT_DEFAULT_DEPS'):
             deps += 'libtool-cross '
 
     return deps

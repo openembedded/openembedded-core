@@ -176,7 +176,7 @@ def fetch_url(tinfoil, srcuri, srcrev, destdir, logger, preserve_tmp=False, mirr
                 # We don't want to have to specify LIC_FILES_CHKSUM
                 f.write('LICENSE = "LicenseRef-RecipetoolTransient"\n')
                 # We don't need the cross-compiler
-                f.write('INHIBIT_DEFAULT_DEPS = "1"\n')
+                f.write('INHIBIT_DEFAULT_DEPS = True\n')
                 # We don't have the checksums yet so we can't require them
                 f.write('BB_STRICT_CHECKSUM = "ignore"\n')
                 f.write('SRC_URI = "%s"\n' % srcuri)

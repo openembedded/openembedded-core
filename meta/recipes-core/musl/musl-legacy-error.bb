@@ -11,7 +11,7 @@ SRC_URI = "file://error.h"
 do_configure[noexec] = True
 do_compile[noexec] = True
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 S = "${UNPACKDIR}"
 

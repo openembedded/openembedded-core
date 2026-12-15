@@ -1,7 +1,7 @@
 SUMMARY = "Generates a combined SBoM for all world recipes"
 LICENSE = "MIT"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 

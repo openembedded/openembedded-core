@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://config.guess;beginline=9;endline=29;md5=10922f9231863
 
 DEPENDS:class-native = "hostperl-runtime-native"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 SRCREV = "428664896cf9e92d264976a960c76660938dffce"
 PV = "20260629+git"

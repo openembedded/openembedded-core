@@ -4,7 +4,7 @@ EXCLUDE_FROM_WORLD = True
 FILESEXTRAPATHS:prepend := "${THISDIR}/glibc:"
 
 # setup depends
-INHIBIT_DEFAULT_DEPS = ""
+INHIBIT_DEFAULT_DEPS = False
 
 python () {
     libc = d.getVar("PREFERRED_PROVIDER_virtual/libc")
