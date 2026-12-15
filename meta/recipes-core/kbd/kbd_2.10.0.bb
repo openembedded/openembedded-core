@@ -33,7 +33,10 @@ PACKAGECONFIG ?= "${@bb.utils.filter('DISTRO_FEATURES', 'pam', d)} \
                   "
 
 PACKAGECONFIG[pam] = "--enable-vlock, --disable-vlock, libpam,"
+PACKAGECONFIG[bzip2] = "--with-bzip2=yes, --with-bzip2=no, bzip2"
+PACKAGECONFIG[lzma] = "--with-lzma=yes, --with-lzma=no, xz"
 PACKAGECONFIG[zlib] = "--with-zlib=yes, --with-zlib=no, zlib"
+PACKAGECONFIG[zstd] = "--with-zstd=yes, --with-zstd=no, zstd"
 
 PACKAGES += "${PN}-consolefonts ${PN}-keymaps-pine ${PN}-keymaps ${PN}-unimaps ${PN}-consoletrans"
 
