@@ -11,12 +11,12 @@ SPDX_VERSION = "3.0.1"
 # The list of SPDX profiles generated documents will conform to
 SPDX_PROFILES ?= "core build software simpleLicensing security"
 
-SPDX_INCLUDE_BUILD_VARIABLES ??= "0"
-SPDX_INCLUDE_BUILD_VARIABLES[doc] = "If set to '1', the bitbake variables for a \
+SPDX_INCLUDE_BUILD_VARIABLES ??= False
+SPDX_INCLUDE_BUILD_VARIABLES[doc] = "If set to True, the bitbake variables for a \
     recipe will be included in the Build object. This will most likely result \
     in non-reproducible SPDX output"
 
-SPDX_INCLUDE_BITBAKE_PARENT_BUILD ??= "0"
+SPDX_INCLUDE_BITBAKE_PARENT_BUILD ??= False
 SPDX_INCLUDE_BITBAKE_PARENT_BUILD[doc] = "Report the parent invocation of bitbake \
     for each Build object. This allows you to know who invoked bitbake to perform \
     a build, but will result in non-reproducible SPDX output."

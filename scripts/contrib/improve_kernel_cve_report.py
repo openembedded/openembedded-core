@@ -10,7 +10,7 @@
 # It creates a new json file with updated CVE information
 #
 # Compiled files can be extracted adding the following in local.conf
-# SPDX_INCLUDE_COMPILED_SOURCES:pn-linux-yocto = "1"
+# SPDX_INCLUDE_COMPILED_SOURCES:pn-linux-yocto = True
 #
 # Tested with the following CVE sources:
 # - https://git.kernel.org/pub/scm/linux/security/vulns.git
