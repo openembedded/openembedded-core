@@ -484,7 +484,7 @@ kernel_do_install() {
 
 # Must be ran no earlier than after do_kernel_checkout or else Makefile won't be in ${S}/Makefile
 do_kernel_version_sanity_check() {
-	if [ "x${KERNEL_VERSION_SANITY_SKIP}" = "x1" ]; then
+	if [ "${@bb.utils.to_boolean(d.getVar('KERNEL_VERSION_SANITY_SKIP'), False)}" = "True" ]; then
 		exit 0
 	fi
 

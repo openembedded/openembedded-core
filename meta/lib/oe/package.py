@@ -1107,7 +1107,7 @@ def process_split_and_strip_files(d):
     libdir = os.path.abspath(dvar + os.sep + d.getVar("libdir"))
     baselibdir = os.path.abspath(dvar + os.sep + d.getVar("base_libdir"))
     skipfiles = (d.getVar("INHIBIT_PACKAGE_STRIP_FILES") or "").split()
-    if (d.getVar('INHIBIT_PACKAGE_STRIP') != '1' or \
+    if (not bb.utils.to_boolean(d.getVar('INHIBIT_PACKAGE_STRIP')) or \
             not d.getBool('INHIBIT_PACKAGE_DEBUG_SPLIT')):
         checkelf = {}
         checkelflinks = {}
@@ -1243,7 +1243,7 @@ def process_split_and_strip_files(d):
         results = oe.utils.multiprocess_launch(splitdebuginfo, list(elffiles), d, extraargs=(dvar, dv, d))
 
         if dv["srcdir"] and not hostos.startswith("mingw"):
-            if (d.getVar('PACKAGE_DEBUG_STATIC_SPLIT') == '1'):
+            if bb.utils.to_boolean(d.getVar('PACKAGE_DEBUG_STATIC_SPLIT')):
                 results.extend(oe.utils.multiprocess_launch(splitstaticdebuginfo, staticlibs, d, extraargs=(dvar, dv, d)))
             else:
                 results.extend((file, source_info(file, d)) for file in staticlibs)
@@ -1271,7 +1271,7 @@ def process_split_and_strip_files(d):
                     if not os.access(fpath, os.R_OK):
                         #bb.note("Link %s -> %s" % (fpath, ftarget))
                         os.link(ftarget, fpath)
-                elif (d.getVar('PACKAGE_DEBUG_STATIC_SPLIT') == '1'):
+                elif bb.utils.to_boolean(d.getVar('PACKAGE_DEBUG_STATIC_SPLIT')):
                     deststatic = dv["staticlibdir"] + os.path.dirname(src) + dv["staticdir"] + "/" + os.path.basename(file) + dv["staticappend"]
                     fpath = dvar + deststatic
                     ftarget = dvar + dv["staticlibdir"] + os.path.dirname(target) + dv["staticdir"] + "/" + os.path.basename(target) + dv["staticappend"]
@@ -1324,14 +1324,14 @@ def process_split_and_strip_files(d):
     #
     # Now lets go back over things and strip them
     #
-    if (d.getVar('INHIBIT_PACKAGE_STRIP') != '1'):
+    if not bb.utils.to_boolean(d.getVar('INHIBIT_PACKAGE_STRIP')):
         strip = d.getVar("STRIP")
         sfiles = []
         for file in elffiles:
             elf_file = int(elffiles[file])
             #bb.note("Strip %s" % file)
             sfiles.append((file, elf_file, strip))
-        if (d.getVar('PACKAGE_STRIP_STATIC') == '1' or d.getVar('PACKAGE_DEBUG_STATIC_SPLIT') == '1'):
+        if bb.utils.to_boolean(d.getVar('PACKAGE_STRIP_STATIC')) or bb.utils.to_boolean(d.getVar('PACKAGE_DEBUG_STATIC_SPLIT')):
             for f in staticlibs:
                 sfiles.append((f, 16, strip))
 
@@ -1614,7 +1614,7 @@ def process_filedeps(pkgfiles, d):
 def process_shlibs(pkgfiles, d):
     cpath = oe.cachedpath.CachedPath()
 
-    exclude_shlibs = d.getVar('EXCLUDE_FROM_SHLIBS', False)
+    exclude_shlibs = bb.utils.to_boolean(d.getVar('EXCLUDE_FROM_SHLIBS', False), False)
     if exclude_shlibs:
         bb.note("not generating shlibs")
         return
