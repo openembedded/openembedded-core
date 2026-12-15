@@ -9,11 +9,7 @@ require xorg-lib-common.inc
 LICENSE = "BSD-1-Clause AND HPND AND HPND-sell-variant AND ISC AND MIT"
 LIC_FILES_CHKSUM = "file://COPYING;md5=8f2a1d92c4a50eedcf7c12672b908851"
 
-DEPENDS += "xorgproto \
-            xtrans \
-            libxcb \
-            xorgproto-native \
-            "
+DEPENDS += "xorgproto xtrans libxcb"
 
 PROVIDES = "virtual/libx11"
 
