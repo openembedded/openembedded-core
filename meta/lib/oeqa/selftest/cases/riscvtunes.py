@@ -174,3 +174,29 @@ class RiscvTunesTests(OESelftestTestCase):
                 if tune == 'riscv64gc':
                     # The features of the existing tunes must not change
                     self.assertEqual(features, ['+m', '+a', '+f', '+d', '+c', '+zicsr', '+zifencei'])
+
+    def test_riscv_target_gcc_defaults(self):
+        """
+        Check that gcc built to run on the target is configured to default to
+        the -march and -mabi of the tune, as it isn't always passed
+        TUNE_CCARGS there.
+        """
+        expected_abi = {
+            'riscv64gc': 'lp64d',
+            'riscv64nf': 'lp64',
+            'rva20u64': 'lp64d',
+            'rva22u64': 'lp64d',
+            'rva23u64': 'lp64d',
+            'riscv32gc': 'ilp32d',
+        }
+        for tune, abi in expected_abi.items():
+            with self.subTest(tune=tune):
+                # Only variables are checked here, so the riscv32 tunes can
+                # use the same machine
+                self.write_config(self._machine_config() + 'DEFAULTTUNE = "%s"\n' % tune)
+                v = get_bb_vars(['EXTRA_OECONF', 'TUNE_CCARGS'], 'gcc')
+                oeconf = v['EXTRA_OECONF'].split()
+                # The defaults match what the cross compiler is passed
+                self.assertIn('--with-arch=' + v['TUNE_CCARGS'].split('-march=')[1].split()[0], oeconf)
+                self.assertIn('--with-abi=' + abi, oeconf)
+                self.assertIn('-mabi=' + abi, v['TUNE_CCARGS'].split())
