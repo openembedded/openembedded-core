@@ -6,4 +6,4 @@ SRC_URI = "file://file1"
 
 S = "${UNPACKDIR}"
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True

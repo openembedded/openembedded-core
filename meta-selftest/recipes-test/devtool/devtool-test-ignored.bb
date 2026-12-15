@@ -7,4 +7,4 @@ SRC_URI = "file://${BPN}.tar.gz \
 
 S = "${UNPACKDIR}/${BPN}"
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True

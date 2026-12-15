@@ -9,5 +9,5 @@ SRC_URI:append:class-native = " file://file3"
 
 S = "${UNPACKDIR}"
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 BBCLASSEXTEND = "native"

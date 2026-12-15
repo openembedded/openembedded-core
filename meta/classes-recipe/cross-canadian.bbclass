@@ -11,7 +11,7 @@
 
 # SDK packages are built either explicitly by the user,
 # or indirectly via dependency.  No need to be in 'world'.
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 NATIVESDKLIBC ?= "libc-glibc"
 LIBCOVERRIDE = ":${NATIVESDKLIBC}"
 CLASSOVERRIDE = "class-cross-canadian"

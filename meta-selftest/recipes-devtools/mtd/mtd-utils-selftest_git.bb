@@ -72,4 +72,4 @@ BBCLASSEXTEND = "native nativesdk"
 # git/.compr.c.dep:47: *** missing separator.  Stop.
 PARALLEL_MAKE = ""
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True

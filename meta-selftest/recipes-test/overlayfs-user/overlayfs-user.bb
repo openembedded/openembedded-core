@@ -3,7 +3,7 @@ DESCRIPTION = "Contains an overlayfs configuration"
 LICENSE = "MIT"
 
 INHIBIT_DEFAULT_DEPS = "1"
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 
 inherit_defer ${@bb.utils.contains("DISTRO_FEATURES", "overlayfs", "overlayfs", "", d)}
 include test_recipe.inc

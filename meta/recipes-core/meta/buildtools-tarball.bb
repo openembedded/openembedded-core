@@ -50,7 +50,7 @@ SDK_TITLE = "Build tools"
 
 RDEPENDS = "${TOOLCHAIN_HOST_TASK}"
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 
 inherit populate_sdk
 inherit toolchain-scripts-base

@@ -14,7 +14,7 @@ SRC_URI = "gitsm://git.yoctoproject.org/git-submodule-test;branch=master;protoco
 UPSTREAM_CHECK_COMMITS = "1"
 RECIPE_NO_UPDATE_REASON = "This recipe is used to test devtool upgrade feature"
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 
 do_test_git_as_user() {
     cd ${S}

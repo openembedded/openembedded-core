@@ -16,7 +16,7 @@ PR = "r5"
 
 S = "${UNPACKDIR}/pv-${PV}"
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 
 inherit autotools
 

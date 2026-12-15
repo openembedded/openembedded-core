@@ -6,7 +6,7 @@ LICENSE = "MIT"
 
 inherit allarch deploy
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 INHIBIT_DEFAULT_DEPS = "1"
 
 SYSROOT_DIRS += "${sysconfdir}/pki"

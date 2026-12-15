@@ -23,4 +23,4 @@ python do_package_index() {
     generate_index_files(d)
 }
 addtask do_package_index before do_build
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True

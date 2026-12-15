@@ -94,7 +94,7 @@ IMAGE_OUTPUT_MANIFEST_DIR = "${WORKDIR}/deploy-image-output-manifest"
 IMAGE_OUTPUT_MANIFEST = "${IMAGE_OUTPUT_MANIFEST_DIR}/manifest.json"
 
 # Images are generally built explicitly, do not need to be part of world.
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 
 USE_DEVFS ?= "1"
 USE_DEPMOD ?= "1"

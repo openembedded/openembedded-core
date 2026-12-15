@@ -5,7 +5,7 @@ INHIBIT_DEFAULT_DEPS = "1"
 
 SRC_URI += "file://test.awk"
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 do_install() {
     install -d ${D}${bindir}
     # was not able to make ownership preservation check

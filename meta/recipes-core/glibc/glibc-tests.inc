@@ -1,4 +1,4 @@
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 
 # handle PN differences
 FILESEXTRAPATHS:prepend := "${THISDIR}/glibc:"

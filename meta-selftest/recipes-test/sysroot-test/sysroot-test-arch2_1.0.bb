@@ -12,4 +12,4 @@ do_install() {
 	echo "# test ${TESTSTRING}" > ${D}${includedir}/sysroot-test.h
 }
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True

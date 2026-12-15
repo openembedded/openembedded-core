@@ -10,7 +10,7 @@ SRC_URI[md5sum] = "9365d86bd884222b4bf1039b5a9ed1bd"
 
 S = "${UNPACKDIR}/pv-${PV}"
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 
 inherit autotools
 

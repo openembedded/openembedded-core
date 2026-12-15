@@ -8,7 +8,7 @@ S = "${UNPACKDIR}"
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 # This bbclass requires KERNEL_CLASSES += "kernel-fit-extra-artifacts"
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 
 DEPENDS += "\
     u-boot-tools-native dtc-native \
