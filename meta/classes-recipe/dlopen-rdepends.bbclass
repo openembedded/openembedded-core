@@ -66,6 +66,7 @@ python package_generate_dlopen_deps() {
         if pkg.endswith("-dbg"):
             continue
 
+        found = set()
         for f in files:
             # Skip symlinks, inspect executables and shared libraries.
             if cpath.islink(f):
@@ -85,14 +86,17 @@ python package_generate_dlopen_deps() {
                         # soname list contains alternatives; find the first available provider
                         for soname in dep["soname"]:
                             if soname in shlibs:
-                                package, version = list(shlibs[soname].values())[0]
                                 dependency = dep_map[dep.get("priority", "required")]
-                                bb.note(f"{pkg}: adding {dependency} on {package} via .note.dlopen")
-                                d.appendVar(f"{dependency}:{pkg}", f" {package} (>= {version})")
+                                found.add((dependency, soname))
                                 break
                         else:
                             bb.warn(f"cannot find any provider for dlopen dependency: {dep}")
                 except oe.qa.NotELFFileError as e:
                     bb.note(f"Cannot extract ELF notes: {e}")
                     pass
+
+        for dependency, soname in found:
+            package, version = list(shlibs[soname].values())[0]
+            bb.note(f"{pkg}: adding {dependency} on {package} via .note.dlopen")
+            d.appendVar(f"{dependency}:{pkg}", f" {package} (>= {version})")
 }
