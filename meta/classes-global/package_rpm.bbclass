@@ -322,7 +322,7 @@ python write_specfile () {
 
             file_list = []
             walk_files(root, file_list, conffiles)
-            if not file_list and localdata.getVar('ALLOW_EMPTY', False) != "1":
+            if not file_list and not bb.utils.to_boolean(localdata.getVar('ALLOW_EMPTY', False)):
                 bb.note("Not creating empty RPM package for %s" % splitname)
             else:
                 spec_files_top.append('%files')
@@ -414,7 +414,7 @@ python write_specfile () {
         # Now process files
         file_list = []
         walk_files(root, file_list, conffiles)
-        if not file_list and localdata.getVar('ALLOW_EMPTY', False) != "1":
+        if not file_list and not bb.utils.to_boolean(localdata.getVar('ALLOW_EMPTY', False)):
             bb.note("Not creating empty RPM package for %s" % splitname)
         else:
             spec_files_bottom.append('%%files -n %s' % splitname)

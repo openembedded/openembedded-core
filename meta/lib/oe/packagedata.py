@@ -342,7 +342,7 @@ fi
             allow_empty = d.getVar('ALLOW_EMPTY')
         os.chdir(pkgdestpkg)
         g = glob('*')
-        if g or allow_empty == "1":
+        if g or bb.utils.to_boolean(allow_empty):
             # Symlinks needed for reverse lookups (from the final package name)
             subdata_sym = pkgdatadir + "/runtime-reverse/%s" % pkgval
             oe.path.relsymlink(subdata_file, subdata_sym, True)

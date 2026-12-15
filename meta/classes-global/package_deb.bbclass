@@ -98,7 +98,7 @@ def deb_write_pkg(pkg, d):
         cleanupcontrol(root)
         from glob import glob
         g = glob('*')
-        if not g and localdata.getVar('ALLOW_EMPTY', False) != "1":
+        if not g and not bb.utils.to_boolean(localdata.getVar('ALLOW_EMPTY', False)):
             bb.note("Not creating empty archive for %s-%s-%s" % (pkg, localdata.getVar('PKGV'), localdata.getVar('PKGR')))
             return
 
