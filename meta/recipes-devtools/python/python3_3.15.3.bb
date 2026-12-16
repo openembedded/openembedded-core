@@ -38,6 +38,12 @@ inherit upstream-stable-release-point
 CVE_PRODUCT = "python:python python_software_foundation:python cpython"
 
 CVE_STATUS[CVE-2026-19672] = "fixed-version: Fixed from version 3.15.0"
+CVE_STATUS[CVE-2026-103995] = "cpe-stable-backport: Fixed from version 3.15.3"
+CVE_STATUS[CVE-2026-107784] = "cpe-stable-backport: Fixed from version 3.15.3"
+CVE_STATUS[CVE-2026-115559] = "cpe-stable-backport: Fixed from version 3.15.3"
+CVE_STATUS[CVE-2026-115791] = "cpe-stable-backport: Fixed from version 3.15.3"
+CVE_STATUS[CVE-2026-116566] = "cpe-stable-backport: Fixed from version 3.15.3"
+CVE_STATUS[CVE-2026-16052] = "cpe-stable-backport: Fixed from version 3.15.3"
 
 PYTHON_MAJMIN = "3.15"
 
