@@ -264,6 +264,20 @@ class BitbakeLayers(OESelftestTestCase):
         self.assertEqual(second_rev_2, second_rev_1, "Revision should not be updated: '{}'".format(second_rev_2))
         self.assertEqual(second_desc_2, second_desc_1, "Describe should not be updated: '{}'".format(second_desc_2))
 
+    def test_meta_skeleton_test_is_detected(self):
+        """
+        Temporarily add meta-skeleton to our layers and check that
+        the single test_skeleton_test in there is properly detected by oe-selftest.
+        The goal is to verify that all a layer has to do to add additional tests
+        to oe-selftest is create the expected directory layout and add a new
+        class inheriting OESelftestTestCase and a function.
+        """
+        meta_skeleton_path = os.path.join(get_bb_var("COREBASE"), "meta-skeleton")
+        runCmd('bitbake-layers add-layer %s' % meta_skeleton_path)
+        result = runCmd('oe-selftest --list-tests')
+        runCmd('bitbake-layers remove-layer meta-skeleton')
+        self.assertIn("skeleton_test.SkeletonTest.test_skeleton_test", result.output)
+
 class BitbakeConfigBuild(OESelftestTestCase):
     def test_enable_disable_fragments(self):
         self.assertEqual(get_bb_var('SELFTEST_FRAGMENT_VARIABLE'), None)
