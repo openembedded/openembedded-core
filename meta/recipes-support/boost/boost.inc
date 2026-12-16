@@ -147,12 +147,14 @@ BJAM_TOOLS   = "--ignore-site-config \
 		"
 
 # use PARALLEL_MAKE to speed up the build
+# pch=off: precompiled headers break cross builds
 BOOST_PARALLEL_MAKE = "${@oe.utils.parallel_make_argument(d, '-j%d')}"
 BJAM_OPTS    = '${BOOST_PARALLEL_MAKE} -d+2 -q \
 		${BJAM_TOOLS} \
 		-sBOOST_BUILD_USER_CONFIG=${WORKDIR}/user-config.jam \
 		${PACKAGECONFIG_CONFARGS} \
 		--build-dir=${B} \
+		pch=off \
 		${BJAM_EXTRA}'
 
 # Native compilation of bzip2 isn't working
