@@ -7,9 +7,8 @@ LICENSE = "BSL-1.0"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=e4224ccaecb14d942c71d31bef20d78c"
 
 SRC_URI = "git://github.com/boostorg/build;protocol=https;branch=master;tag=boost-${PV} \
-           file://add-python-numpy-include-feature.patch \
            file://python-glibc.patch"
-SRCREV = "05b6b638b54e1f013fb8b281f5020e337be31363"
+SRCREV = "257f09ad9c3b1b8f2c69d36088f1d9fd35ab748c"
 PE = "1"
 
 UPSTREAM_CHECK_GITTAGREGEX = "boost-(?P<pver>(\d+(\.\d+)+))"
