@@ -216,7 +216,7 @@ def check_connectivity(d):
                 msg += "    If your ISP or network is blocking the above URL,\n"
                 msg += "    try with another domain name, for example by setting:\n"
                 msg += "    CONNECTIVITY_CHECK_URIS = \"https://www.example.com/\""
-                msg += "    You could also set BB_NO_NETWORK = \"1\" to disable network\n"
+                msg += "    You could also set BB_NO_NETWORK = True to disable network\n"
                 msg += "    access if all required sources are on local disk.\n"
             else:
                 msg = "%s.\n%s" % (err, msg)

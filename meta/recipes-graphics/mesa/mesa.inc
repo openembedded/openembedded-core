@@ -284,7 +284,7 @@ python __anonymous() {
         fullp = mlprefix + p + "-mesa" + suffix
         d.appendVar("RRECOMMENDS:" + fullp, " ${MLPREFIX}mesa-megadriver" + suffix)
 
-    d.setVar("DEBIAN_NOAUTONAME:%slibopencl-mesa%s" % (mlprefix, suffix), "1")
+    d.setVar("DEBIAN_NOAUTONAME:%slibopencl-mesa%s" % (mlprefix, suffix), True)
 
     if 'glvnd' in pkgconfig:
         for p in ("libegl", "libglx"):
@@ -299,7 +299,7 @@ python __anonymous() {
                 continue
             fullp = mlprefix + p[1] + "-mesa" + suffix
             pkgs = " " + " ".join(mlprefix + x + suffix for x in p[1:])
-            d.setVar("DEBIAN_NOAUTONAME:" + fullp, "1")
+            d.setVar("DEBIAN_NOAUTONAME:" + fullp, True)
             d.appendVar("RREPLACES:" + fullp, pkgs)
             d.appendVar("RPROVIDES:" + fullp, pkgs)
             d.appendVar("RCONFLICTS:" + fullp, pkgs)
@@ -307,7 +307,7 @@ python __anonymous() {
             # For -dev, the first element is both the Debian and original name
             fullp = mlprefix + p[1] + "-mesa-dev" + suffix
             pkgs = " " + mlprefix + p[1] + "-dev" + suffix
-            d.setVar("DEBIAN_NOAUTONAME:" + fullp, "1")
+            d.setVar("DEBIAN_NOAUTONAME:" + fullp, True)
             d.appendVar("RREPLACES:" + fullp, pkgs)
             d.appendVar("RPROVIDES:" + fullp, pkgs)
             d.appendVar("RCONFLICTS:" + fullp, pkgs)

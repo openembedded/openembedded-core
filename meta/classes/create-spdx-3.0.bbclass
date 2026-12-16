@@ -45,19 +45,19 @@ SPDX_INCLUDE_VEX[doc] = "Controls what VEX information is in the output. Set to 
     including those already fixed upstream (warning: This can be large and \
     slow)."
 
-SPDX_INCLUDE_TIMESTAMPS ?= "0"
+SPDX_INCLUDE_TIMESTAMPS ?= False
 SPDX_INCLUDE_TIMESTAMPS[doc] = "Include time stamps in SPDX output. This is \
     useful if you want to know when artifacts were produced and when builds \
     occurred, but will result in non-reproducible SPDX output"
 
-SPDX_INCLUDE_KERNEL_CONFIG ??= "0"
-SPDX_INCLUDE_KERNEL_CONFIG[doc] = "If set to '1', the .config file for the kernel will be parsed \
+SPDX_INCLUDE_KERNEL_CONFIG ??= False
+SPDX_INCLUDE_KERNEL_CONFIG[doc] = "If set to True, the .config file for the kernel will be parsed \
 and each CONFIG_* value will be included in the Build.build_parameter list as DictionaryEntry \
-items. Set to '0' to disable exporting kernel configuration to improve performance or reduce \
+items. Set to False to disable exporting kernel configuration to improve performance or reduce \
 SPDX document size."
 
-SPDX_INCLUDE_PACKAGECONFIG ??= "0"
-SPDX_INCLUDE_PACKAGECONFIG[doc] = "If set to '1', each PACKAGECONFIG feature is recorded in the \
+SPDX_INCLUDE_PACKAGECONFIG ??= False
+SPDX_INCLUDE_PACKAGECONFIG[doc] = "If set to True, each PACKAGECONFIG feature is recorded in the \
 build_Build object's build_parameter list as a DictionaryEntry with key \
 'PACKAGECONFIG:<feature>' and value 'enabled' or 'disabled'"
 
@@ -206,11 +206,11 @@ SPDX_DEPLOY_ARTIFACTS_DIR[doc] = "The directory recipe specific directory \
     this is DEPLOY_DIR). A :task- override *must* be used to set this value so \
     that it is scoped to a specific task."
 
-SPDX_DEPLOY_ALLOW_EMPTY = "0"
-SPDX_DEPLOY_ALLOW_EMPTY[doc] = "If set to '1', SPDX deploy task is allowed to \
+SPDX_DEPLOY_ALLOW_EMPTY = False
+SPDX_DEPLOY_ALLOW_EMPTY[doc] = "If set to True, SPDX deploy task is allowed to \
     have no output artifacts. A SPDX document will still be produced, but it \
     will have no output files. This must always be set with a task override, \
-    e.g.: SPDX_DEPLOY_ALLOW_EMPTY:task-deploy = '1'"
+    e.g.: SPDX_DEPLOY_ALLOW_EMPTY:task-deploy = True"
 
 IMAGE_CLASSES:append = " create-spdx-image-3.0"
 SDK_CLASSES += "create-spdx-sdk-3.0"

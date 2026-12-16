@@ -43,7 +43,7 @@ RUST_ALTERNATE_EXE_PATH_NATIVE = "${STAGING_BINDIR_NATIVE}/llvm-config"
 
 # We don't want to use bitbakes vendoring because the rust sources do their
 # own vendoring.
-CARGO_DISABLE_BITBAKE_VENDORING = "1"
+CARGO_DISABLE_BITBAKE_VENDORING = True
 
 # Explicit CARGO_HOME avoids cargo caching in the shared source tree
 CARGO_HOME = "${WORKDIR}/cargo_home"

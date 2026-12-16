@@ -30,7 +30,7 @@ do_install[noexec] = True
 
 do_compile() {
 	if [ "${@d.getBool('UBOOT_SIGN_ENABLE')}" = "False" ] && [ "${@bb.utils.to_boolean(d.getVar('FIT_GENERATE_KEYS'), False)}" = "True" ]; then
-		bbwarn "FIT_GENERATE_KEYS is set to 1 even though UBOOT_SIGN_ENABLE is set to False. The keys will not be generated as they won't be used."
+		bbwarn "FIT_GENERATE_KEYS is set to True even though UBOOT_SIGN_ENABLE is set to False. The keys will not be generated as they won't be used."
 	fi
 
 	if [ "${@d.getBool('UBOOT_SIGN_ENABLE')}" = "True" ] && [ "${@bb.utils.to_boolean(d.getVar('FIT_GENERATE_KEYS'), False)}" = "True" ]; then

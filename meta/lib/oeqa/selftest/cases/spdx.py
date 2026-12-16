@@ -180,7 +180,7 @@ class SPDX30Check(SPDX3CheckBase, OESelftestTestCase):
 
             SPDX_INCLUDE_BUILD_VARIABLES = True
             SPDX_INCLUDE_BITBAKE_PARENT_BUILD = True
-            SPDX_INCLUDE_TIMESTAMPS = "1"
+            SPDX_INCLUDE_TIMESTAMPS = True
 
             SPDX_PRETTY = True
             """
@@ -326,7 +326,7 @@ class SPDX30Check(SPDX3CheckBase, OESelftestTestCase):
             task="do_create_spdx",
             extraconf="""\
                 INHERIT += "create-spdx"
-                SPDX_INCLUDE_KERNEL_CONFIG = "1"
+                SPDX_INCLUDE_KERNEL_CONFIG = True
                 """,
         )
 
@@ -348,7 +348,7 @@ class SPDX30Check(SPDX3CheckBase, OESelftestTestCase):
             "tar",
             "{DEPLOY_DIR_SPDX}/{SSTATE_PKGARCH}/builds/build-tar.spdx.json",
             extraconf="""\
-                SPDX_INCLUDE_PACKAGECONFIG = "1"
+                SPDX_INCLUDE_PACKAGECONFIG = True
                 """,
         )
 

@@ -70,7 +70,7 @@ class TestExport(OESelftestTestCase):
         features += 'TEST_SERVER_IP = "192.168.7.1"\n'
         features += 'TEST_TARGET_IP = "192.168.7.1"\n'
         features += 'TEST_SUITES = "ping"\n'
-        features += 'TEST_EXPORT_SDK_ENABLED = "1"\n'
+        features += 'TEST_EXPORT_SDK_ENABLED = True\n'
         features += 'TEST_EXPORT_SDK_PACKAGES = "nativesdk-tar"\n'
         self.write_config(features)
 
@@ -160,7 +160,7 @@ TEST_RUNQEMUPARAMS += " slirp"
 
         features = '''
 IMAGE_CLASSES:append = " testimage image-combined-dbg"
-IMAGE_GEN_DEBUGFS = "1"
+IMAGE_GEN_DEBUGFS = True
 IMAGE_FSTYPES_DEBUGFS:append = " tar.zst"
 DISTRO_FEATURES:append = " ptest"
 IMAGE_INSTALL:append = " ptest-runner cmake-example-ptest"

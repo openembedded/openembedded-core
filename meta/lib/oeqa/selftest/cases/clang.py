@@ -37,7 +37,7 @@ class ClangFamilyBase(OESelftestTestCase):
 
     def setUp(self):
         super().setUp()
-        self.write_config('CLANG_ENABLE_TESTSUITE = "1"')
+        self.write_config('CLANG_ENABLE_TESTSUITE = True')
         self.target_arch = get_bb_var("TARGET_ARCH")
         self.tmpdir = get_bb_var("TMPDIR")
         arches = [a for a in self.ALL_ARCHS if a != self.target_arch]
@@ -45,7 +45,7 @@ class ClangFamilyBase(OESelftestTestCase):
 
     def build_core_image(self):
         features = [
-            'CLANG_ENABLE_TESTSUITE = "1"',
+            'CLANG_ENABLE_TESTSUITE = True',
             'IMAGE_FEATURES += "ssh-server-openssh"',
             'CORE_IMAGE_EXTRA_INSTALL += "{}"'.format(" ".join(self.DEFAULT_PACKAGES))
         ]

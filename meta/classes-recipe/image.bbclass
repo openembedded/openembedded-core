@@ -43,7 +43,7 @@ IMAGE_FEATURES[type] = "list"
 IMAGE_FEATURES[validitems] += "read-only-rootfs read-only-rootfs-delayed-postinsts stateless-rootfs empty-root-password allow-empty-password allow-root-login serial-autologin-root post-install-logging overlayfs-etc"
 
 # Generate companion debugfs?
-IMAGE_GEN_DEBUGFS ?= "0"
+IMAGE_GEN_DEBUGFS ?= False
 
 # These packages will be installed as additional into debug rootfs
 IMAGE_INSTALL_DEBUGFS ?= ""
@@ -97,7 +97,7 @@ IMAGE_OUTPUT_MANIFEST = "${IMAGE_OUTPUT_MANIFEST_DIR}/manifest.json"
 EXCLUDE_FROM_WORLD = True
 
 USE_DEVFS ?= "1"
-USE_DEPMOD ?= "1"
+USE_DEPMOD ?= True
 
 PID = "${@os.getpid()}"
 

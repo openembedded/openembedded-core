@@ -44,7 +44,7 @@ EXTRA_OECONF = " --disable-auto-validation \
 LDFLAGS += "-lz"
 
 # dhcp needs .la so keep them
-REMOVE_LIBTOOL_LA = "0"
+REMOVE_LIBTOOL_LA = False
 
 USERADD_PACKAGES = "${PN}"
 USERADD_PARAM:${PN} = "--system --home ${localstatedir}/cache/bind --no-create-home \

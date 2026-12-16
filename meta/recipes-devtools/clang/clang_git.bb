@@ -80,7 +80,7 @@ EXTRA_OECMAKE += "-DLLVM_ENABLE_ASSERTIONS=OFF \
 # ("operand out of range" from gas); use the heuristic ranking instead.
 EXTRA_OECMAKE:append:powerpc = " -DCLANGD_DECISION_FOREST=OFF"
 
-CLANG_ENABLE_TESTSUITE ??= "0"
+CLANG_ENABLE_TESTSUITE ??= False
 CLANG_TESTSUITE_FLAGS = "\
                   -DCLANG_INCLUDE_TESTS=ON \
                   -DLLVM_INCLUDE_TESTS=ON \

@@ -23,7 +23,7 @@ FILES:kernel-vmlinux = ""
 ALLOW_EMPTY:kernel-vmlinux = True
 DESCRIPTION:kernel-vmlinux = "Kernel vmlinux meta package"
 
-SPDX_DEPLOY_ALLOW_EMPTY:task-deploy = "1"
+SPDX_DEPLOY_ALLOW_EMPTY:task-deploy = True
 
 INHIBIT_DEFAULT_DEPS = True
 

@@ -26,7 +26,7 @@ TEST_SERVER_IP ?= ""
 
 require conf/testexport.conf
 
-TEST_EXPORT_SDK_ENABLED ?= "0"
+TEST_EXPORT_SDK_ENABLED ?= False
 
 TEST_EXPORT_DEPENDS = ""
 TEST_EXPORT_DEPENDS += "${@'testexport-tarball:do_populate_sdk' if bb.utils.to_boolean(d.getVar('TEST_EXPORT_SDK_ENABLED'), False) else ''}"

@@ -6,7 +6,7 @@
 
 # This class removes libtool .la files after do_install
 
-REMOVE_LIBTOOL_LA ?= "1"
+REMOVE_LIBTOOL_LA ?= True
 
 remove_libtool_la() {
 	if [ "${@bb.utils.to_boolean(d.getVar('REMOVE_LIBTOOL_LA'), True)}" = "True" ]; then

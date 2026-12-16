@@ -21,7 +21,7 @@ FILES:${KERNEL_PACKAGE_NAME}-devicetree = " \
 FILES:${KERNEL_PACKAGE_NAME}-image-zimage-bundle = "/${KERNEL_IMAGEDEST}/zImage-*.dtb.bin"
 
 # Generate kernel+devicetree bundle
-KERNEL_DEVICETREE_BUNDLE ?= "0"
+KERNEL_DEVICETREE_BUNDLE ?= False
 
 # dtc flags passed via DTC_FLAGS env variable
 KERNEL_DTC_FLAGS ?= ""

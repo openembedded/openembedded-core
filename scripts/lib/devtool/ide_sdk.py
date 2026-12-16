@@ -416,7 +416,7 @@ class RecipeImage:
         # already provide, to avoid duplicate/conflicting settings.
         lines = []
         if not self.base_image_gen_debugfs:
-            lines.append('IMAGE_GEN_DEBUGFS = "1"')
+            lines.append('IMAGE_GEN_DEBUGFS = True')
         if nfs == 'rootfs':
             if 'tar' not in self.base_image_fstypes:
                 lines.append('IMAGE_FSTYPES:append = " tar"')

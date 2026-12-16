@@ -47,7 +47,7 @@ FILES:fontconfig-utils = "${bindir}/* ${libexecdir}/*"
 RPROVIDES:fontconfig-utils = "libfontconfig-utils"
 RREPLACES:fontconfig-utils = "libfontconfig-utils"
 RCONFLICTS:fontconfig-utils = "libfontconfig-utils"
-DEBIAN_NOAUTONAME:fontconfig-utils = "1"
+DEBIAN_NOAUTONAME:fontconfig-utils = True
 
 inherit meson pkgconfig gettext
 

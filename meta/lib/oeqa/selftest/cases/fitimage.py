@@ -1498,7 +1498,7 @@ UBOOT_MKIMAGE_SIGN_ARGS = "-c 'a smart comment'"
                      3) Dumping the FIT image indicates signature values
                         are present (including for images as enabled via
                         FIT_SIGN_INDIVIDUAL)
-                        This also implies that FIT_GENERATE_KEYS = "1" works.
+                        This also implies that FIT_GENERATE_KEYS = True works.
                      4) Verify the FIT image contains the comments passed via
                         UBOOT_MKIMAGE_SIGN_ARGS once per image and per
                         configuration node.
@@ -1515,7 +1515,7 @@ UBOOT_MKIMAGE_SIGN_ARGS = "-c 'a smart comment'"
         config = """
 # Enable creation of fitImage
 UBOOT_SIGN_ENABLE = True
-FIT_GENERATE_KEYS = "1"
+FIT_GENERATE_KEYS = True
 UBOOT_SIGN_KEYDIR = "${TOPDIR}/signing-keys"
 UBOOT_SIGN_IMG_KEYNAME = "img-oe-selftest"
 UBOOT_SIGN_KEYNAME = "cfg-oe-selftest"
@@ -1528,7 +1528,7 @@ UBOOT_MKIMAGE_SIGN_ARGS = "-c 'a smart comment'"
         self.write_config(config)
         bb_vars = self._fit_get_bb_vars()
 
-        # Ensure new keys are generated and FIT_GENERATE_KEYS = "1" is tested
+        # Ensure new keys are generated and FIT_GENERATE_KEYS = True is tested
         bitbake("kernel-signing-keys-native -c compile -f")
 
         self._gen_atf_tee_dummy_images(bb_vars)

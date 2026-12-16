@@ -158,7 +158,7 @@
 # debug a remote 'production' system without having to add the debug symbols
 # and sources to remote system.  If IMAGE_FSTYPES_DEBUGFS is not defined, it
 # defaults to IMAGE_FSTYPES.
-#IMAGE_GEN_DEBUGFS = "1"
+#IMAGE_GEN_DEBUGFS = True
 #IMAGE_FSTYPES_DEBUGFS = "tar.gz"
 
 # Incremental rpm image generation, the rootfs would be totally removed

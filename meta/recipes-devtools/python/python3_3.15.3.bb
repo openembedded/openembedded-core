@@ -378,8 +378,8 @@ PACKAGESPLITFUNCS += "py_compile_py"
 
 # We want bytecode precompiled .py files (.pyc's) by default
 # but the user may set it on their own conf
-INCLUDE_PYCS ?= "1"
-INCLUDE_PYCS:class-native = "0"
+INCLUDE_PYCS ?= True
+INCLUDE_PYCS:class-native = False
 
 python(){
     import json

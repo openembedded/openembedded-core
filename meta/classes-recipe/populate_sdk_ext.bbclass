@@ -13,20 +13,20 @@ TOOLCHAIN_HOST_TASK_ESDK = " \
     meta-environment-extsdk-${MACHINE} \
     "
 
-SDK_RELOCATE_AFTER_INSTALL:task-populate-sdk-ext = "0"
+SDK_RELOCATE_AFTER_INSTALL:task-populate-sdk-ext = False
 
 SDK_EXT = ""
 SDK_EXT:task-populate-sdk-ext = "-ext"
 
 # Options are full or minimal
 SDK_EXT_TYPE ?= "full"
-SDK_INCLUDE_PKGDATA ?= "0"
-SDK_INCLUDE_TOOLCHAIN ?= "${@'1' if d.getVar('SDK_EXT_TYPE') == 'full' else '0'}"
-SDK_INCLUDE_NATIVESDK ?= "0"
+SDK_INCLUDE_PKGDATA ?= False
+SDK_INCLUDE_TOOLCHAIN ?= "${@'True' if d.getVar('SDK_EXT_TYPE') == 'full' else 'False'}"
+SDK_INCLUDE_NATIVESDK ?= False
 SDK_INCLUDE_BUILDTOOLS ?= '1'
 
 SDK_RECRDEP_TASKS ?= ""
-SDK_CUSTOM_TEMPLATECONF ?= "0"
+SDK_CUSTOM_TEMPLATECONF ?= False
 
 ESDK_LOCALCONF_ALLOW ?= ""
 ESDK_LOCALCONF_REMOVE ?= "CONF_VERSION \
@@ -419,7 +419,7 @@ def write_local_conf(d, baseoutpath, derivative, core_meta_subdir, uninative_che
         import oe.prservice
         #dump meta info of tables
         localdata = d.createCopy()
-        localdata.setVar('PRSERV_DUMPOPT_COL', "1")
+        localdata.setVar('PRSERV_DUMPOPT_COL', True)
         localdata.setVar('PRSERV_DUMPDIR', os.path.join(baseoutpath, 'conf'))
         localdata.setVar('PRSERV_DUMPFILE', '${PRSERV_DUMPDIR}/prserv.inc')
 
