@@ -702,6 +702,13 @@ PACKAGES =+ "${PN}-amphion-vpu-license ${PN}-amphion-vpu \
              ${PN}-qcom-aic100 ${PN}-qcom-qdu100 \
              ${PN}-qcom-venus-1.8 ${PN}-qcom-venus-4.2 ${PN}-qcom-venus-5.2 ${PN}-qcom-venus-5.4 ${PN}-qcom-venus-6.0 \
              ${PN}-qcom-vpu \
+             ${PN}-qcom-vpu-ar50lt-p1 \
+             ${PN}-qcom-vpu-20-p1 ${PN}-qcom-vpu-20-p4 \
+             ${PN}-qcom-vpu-30-p1 ${PN}-qcom-vpu-30-p4 \
+             ${PN}-qcom-vpu-33-p2 ${PN}-qcom-vpu-33-p4 \
+             ${PN}-qcom-vpu-35-p4 ${PN}-qcom-vpu-36-p4 \
+             ${PN}-qcom-vpu-40-p1 ${PN}-qcom-vpu-40-p2 \
+             ${PN}-qcom-vpu-50-p2 \
              ${PN}-qcom-adreno-a2xx ${PN}-qcom-adreno-a3xx ${PN}-qcom-adreno-a4xx ${PN}-qcom-adreno-a530 \
              ${PN}-qcom-adreno-a612 ${PN}-qcom-adreno-a623 ${PN}-qcom-adreno-a630 ${PN}-qcom-adreno-a640 \
              ${PN}-qcom-adreno-a650 ${PN}-qcom-adreno-a660 ${PN}-qcom-adreno-a663 \
@@ -2439,6 +2446,18 @@ LICENSE:${PN}-qcom-venus-5.2 = "LicenseRef-Firmware-qcom"
 LICENSE:${PN}-qcom-venus-5.4 = "LicenseRef-Firmware-qcom"
 LICENSE:${PN}-qcom-venus-6.0 = "LicenseRef-Firmware-qcom"
 LICENSE:${PN}-qcom-vpu = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-ar50lt-p1 = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-20-p1 = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-20-p4 = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-30-p1 = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-30-p4 = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-33-p2 = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-33-p4 = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-35-p4 = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-36-p4 = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-40-p1 = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-40-p2 = "LicenseRef-Firmware-qcom"
+LICENSE:${PN}-qcom-vpu-50-p2 = "LicenseRef-Firmware-qcom"
 LICENSE:${PN}-qcom-adreno-a2xx = "LicenseRef-Firmware-qcom AND LicenseRef-Firmware-qcom-yamato"
 LICENSE:${PN}-qcom-adreno-a3xx = "LicenseRef-Firmware-qcom"
 LICENSE:${PN}-qcom-adreno-a4xx = "LicenseRef-Firmware-qcom"
@@ -2600,11 +2619,20 @@ FILES:${PN}-qcom-venus-4.2 = "${firmwaredir}/qcom/venus-4.2/*"
 FILES:${PN}-qcom-venus-5.2 = "${firmwaredir}/qcom/venus-5.2/*"
 FILES:${PN}-qcom-venus-5.4 = "${firmwaredir}/qcom/venus-5.4/*"
 FILES:${PN}-qcom-venus-6.0 = "${firmwaredir}/qcom/venus-6.0/*"
-FILES:${PN}-qcom-vpu = " \
-    ${firmwaredir}/qcom/vpu/* \
-    ${firmwaredir}/qcom/vpu-1.0/* \
-    ${firmwaredir}/qcom/vpu-2.0/* \
-"
+FILES:${PN}-qcom-vpu-ar50lt-p1 = "${firmwaredir}/qcom/vpu/ar50lt_p1*"
+FILES:${PN}-qcom-vpu-20-p1 = "${firmwaredir}/qcom/vpu/vpu20_p1* ${firmwaredir}/qcom/vpu-2.0/*"
+FILES:${PN}-qcom-vpu-20-p4 = "${firmwaredir}/qcom/vpu/vpu20_p4* ${firmwaredir}/qcom/vpu-1.0/*"
+FILES:${PN}-qcom-vpu-30-p1 = "${firmwaredir}/qcom/vpu/vpu30_p1*"
+FILES:${PN}-qcom-vpu-30-p4 = "${firmwaredir}/qcom/vpu/vpu30_p4*"
+FILES:${PN}-qcom-vpu-33-p2 = "${firmwaredir}/qcom/vpu/vpu33_p2*"
+FILES:${PN}-qcom-vpu-33-p4 = "${firmwaredir}/qcom/vpu/vpu33_p4*"
+FILES:${PN}-qcom-vpu-35-p4 = "${firmwaredir}/qcom/vpu/vpu35_p4*"
+FILES:${PN}-qcom-vpu-36-p4 = "${firmwaredir}/qcom/vpu/vpu36_p4*"
+FILES:${PN}-qcom-vpu-40-p1 = "${firmwaredir}/qcom/vpu/vpu40_p1*"
+FILES:${PN}-qcom-vpu-40-p2 = "${firmwaredir}/qcom/vpu/vpu40_p2*"
+FILES:${PN}-qcom-vpu-50-p2 = "${firmwaredir}/qcom/vpu/vpu50_p2*"
+# -qcom-vpu is a virtual package that depends upon all qcom-vpu packages.
+ALLOW_EMPTY:${PN}-qcom-vpu = "1"
 FILES:${PN}-qcom-adreno-a2xx = "${firmwaredir}/qcom/leia_*.fw* ${firmwaredir}/qcom/yamato_*.fw* ${firmwaredir}/qcom/a2*_*.fw*"
 FILES:${PN}-qcom-adreno-a3xx = "${firmwaredir}/qcom/a3*_*.fw* ${firmwaredir}/a300_*.fw*"
 FILES:${PN}-qcom-adreno-a4xx = "${firmwaredir}/qcom/a4*_*.fw*"
@@ -2870,6 +2898,18 @@ RDEPENDS:${PN}-qcom-venus-5.2 = "${PN}-qcom-license"
 RDEPENDS:${PN}-qcom-venus-5.4 = "${PN}-qcom-license"
 RDEPENDS:${PN}-qcom-venus-6.0 = "${PN}-qcom-license"
 RDEPENDS:${PN}-qcom-vpu = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-ar50lt-p1 = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-20-p1 = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-20-p4 = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-30-p1 = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-30-p4 = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-33-p2 = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-33-p4 = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-35-p4 = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-36-p4 = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-40-p1 = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-40-p2 = "${PN}-qcom-license"
+RDEPENDS:${PN}-qcom-vpu-50-p2 = "${PN}-qcom-license"
 RDEPENDS:${PN}-qcom-adreno-a2xx = "${PN}-qcom-license ${PN}-qcom-yamato-license"
 RDEPENDS:${PN}-qcom-adreno-a3xx = "${PN}-qcom-license"
 RDEPENDS:${PN}-qcom-adreno-a4xx = "${PN}-qcom-license"
@@ -3945,6 +3985,7 @@ RDEPENDS:${PN} += "${PN}-whence-license"
 # Make linux-firmware-ath11k depend on all of the split-out ath11k packages.
 # Make linux-firmware-ath12k depend on all of the split-out ath12k packages.
 # Make linux-firmware-qca depend on all of the split-out qca packages.
+# Make linux-firmware-qcom-vpu depend on all of the split-out qcom-vpu packages.
 # Make linux-firmware-amdgpu depend on all of the split-out amdgpu packages.
 python populate_packages:prepend () {
     firmware_pkgs = oe.utils.packages_filter_out_system(d)
@@ -3967,6 +4008,9 @@ python populate_packages:prepend () {
 
     qca_pkgs = filter(lambda x: x.find('-qca-') != -1, firmware_pkgs)
     d.appendVar('RRECOMMENDS:linux-firmware-qca', ' ' + ' '.join(qca_pkgs))
+
+    vpu_pkgs = filter(lambda x: x.find('-qcom-vpu-') != -1, firmware_pkgs)
+    d.appendVar('RRECOMMENDS:linux-firmware-qcom-vpu', ' ' + ' '.join(vpu_pkgs))
 
     amdgpu_pkgs = filter(lambda x: x.find('-amdgpu-') != -1, firmware_pkgs)
     d.appendVar('RRECOMMENDS:linux-firmware-amdgpu', ' ' + ' '.join(amdgpu_pkgs))
