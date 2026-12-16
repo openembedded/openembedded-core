@@ -809,7 +809,7 @@ kernel_do_deploy() {
 		fi
 	done
 
-	if [ ${MODULE_TARBALL_DEPLOY} = "1" ] && (grep -q -i -e '^CONFIG_MODULES=y$' .config); then
+	if [ "${@bb.utils.to_boolean(d.getVar('MODULE_TARBALL_DEPLOY'), False)}" = "True" ] && (grep -q -i -e '^CONFIG_MODULES=y$' .config); then
 		mkdir -p ${D}${root_prefix}/lib
 		if [ -n "${SOURCE_DATE_EPOCH}" ]; then
 			TAR_ARGS="--sort=name --clamp-mtime --mtime=@${SOURCE_DATE_EPOCH}"
@@ -847,7 +847,7 @@ do_create_spdx:append() {
     def create_kernel_config_spdx(d):
         if not bb.data.inherits_class("create-spdx-3.0", d):
             return
-        if d.getVar("SPDX_INCLUDE_KERNEL_CONFIG", True) != "1":
+        if not bb.utils.to_boolean(d.getVar("SPDX_INCLUDE_KERNEL_CONFIG"), False):
             return
 
         import oe.spdx30

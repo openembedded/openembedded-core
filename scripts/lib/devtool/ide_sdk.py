@@ -272,8 +272,8 @@ class RecipeImage:
                 "Parsing image recipe %s failed" % self.name)
 
         self.pn = image_d.getVar('PN')
-        self.base_image_gen_debugfs = image_d.getVar(
-            'IMAGE_GEN_DEBUGFS') == '1'
+        self.base_image_gen_debugfs = bb.utils.to_boolean(image_d.getVar(
+            'IMAGE_GEN_DEBUGFS'), False)
         self.base_image_fstypes = set(
             (image_d.getVar('IMAGE_FSTYPES') or '').split())
         self.base_image_fstypes_debugfs = image_d.getVar(

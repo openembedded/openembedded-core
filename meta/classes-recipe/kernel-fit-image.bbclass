@@ -12,7 +12,7 @@ EXCLUDE_FROM_WORLD = True
 
 DEPENDS += "\
     u-boot-tools-native dtc-native \
-    ${@'kernel-signing-keys-native' if d.getVar('FIT_GENERATE_KEYS') == '1' else ''} \
+    ${@'kernel-signing-keys-native' if bb.utils.to_boolean(d.getVar('FIT_GENERATE_KEYS'), False) else ''} \
 "
 
 python () {

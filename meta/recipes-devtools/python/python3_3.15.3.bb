@@ -356,7 +356,7 @@ py_package_preprocess () {
 # Compile the .py files in PKGDEST to .pyc. This is done during do_package so the .pyc files
 # are always packaged with the .py.
 py_compile_py() {
-        if [ "${INCLUDE_PYCS}" != "0" ]; then
+        if [ "${@bb.utils.to_boolean(d.getVar('INCLUDE_PYCS'), True)}" = "True" ]; then
             bbnote Compiling python bytecode...
             # Need to do each package individually so we can strip the correct path prefix
             for dir in $(find ${PKGDEST} -type d -maxdepth 1); do
@@ -413,7 +413,7 @@ python(){
     d.setVar('RPROVIDES:class-native', ' '.join(rprovides))
 
     # Then work on the target
-    include_pycs = d.getVar('INCLUDE_PYCS')
+    include_pycs = bb.utils.to_boolean(d.getVar('INCLUDE_PYCS'), True)
 
     packages = d.getVar('PACKAGES').split()
     pn = d.getVar('PN')

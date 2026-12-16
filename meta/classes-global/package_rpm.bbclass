@@ -246,7 +246,7 @@ python write_specfile () {
     spec_files_top = []
     spec_files_bottom = []
 
-    extra_pkgdata = (d.getVar("RPM_EXTRA_PKGDATA") or "0") == "1"
+    extra_pkgdata = bb.utils.to_boolean(d.getVar("RPM_EXTRA_PKGDATA"), False)
 
     for pkg in packages.split():
         localdata = bb.data.createCopy(d)

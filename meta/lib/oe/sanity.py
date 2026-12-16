@@ -28,7 +28,7 @@ def sanity_conf_update(fn, lines, version_var_name, new_version):
         f.write(''.join(lines))
 
 def raise_sanity_error(msg, d, network_error=False):
-    if d.getVar("SANITY_USE_EVENTS") == "1":
+    if bb.utils.to_boolean(d.getVar("SANITY_USE_EVENTS"), False):
         try:
             bb.event.fire(bb.event.SanityCheckFailed(msg, network_error), d)
         except TypeError:

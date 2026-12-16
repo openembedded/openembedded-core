@@ -64,8 +64,8 @@ def license_create_sdk_manifest(d, sysroot, pkgdata_dir, rootfs):
     import oe.packagedata
     from oe.sdk import sdk_list_installed_packages
 
-    build_images_from_feeds = d.getVar('BUILD_IMAGES_FROM_FEEDS')
-    if build_images_from_feeds == "1":
+    build_images_from_feeds = bb.utils.to_boolean(d.getVar('BUILD_IMAGES_FROM_FEEDS'), False)
+    if build_images_from_feeds:
         return 0
 
     pkg_dic = {}
@@ -87,8 +87,8 @@ python license_create_manifest() {
     import oe.packagedata
     from oe.rootfs import image_list_installed_packages
 
-    build_images_from_feeds = d.getVar('BUILD_IMAGES_FROM_FEEDS')
-    if build_images_from_feeds == "1":
+    build_images_from_feeds = bb.utils.to_boolean(d.getVar('BUILD_IMAGES_FROM_FEEDS'), False)
+    if build_images_from_feeds:
         return 0
 
     pkg_dic = {}

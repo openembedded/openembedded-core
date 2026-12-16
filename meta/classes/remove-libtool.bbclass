@@ -9,7 +9,7 @@
 REMOVE_LIBTOOL_LA ?= "1"
 
 remove_libtool_la() {
-	if [ "${REMOVE_LIBTOOL_LA}" != "0" ]; then
+	if [ "${@bb.utils.to_boolean(d.getVar('REMOVE_LIBTOOL_LA'), True)}" = "True" ]; then
 		find "${D}" -ignore_readdir_race -name "*.la" -delete
 	fi
 }

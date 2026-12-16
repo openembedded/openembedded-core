@@ -29,7 +29,7 @@ def walk_error(err):
 
 
 def set_timestamp_now(d, o, prop):
-    if d.getVar("SPDX_INCLUDE_TIMESTAMPS") == "1":
+    if bb.utils.to_boolean(d.getVar("SPDX_INCLUDE_TIMESTAMPS"), False):
         setattr(o, prop, datetime.now(timezone.utc))
     else:
         # Doing this helps to validated that the property actually exists, and
@@ -1256,7 +1256,7 @@ def create_spdx(d):
             sorted(build_inputs) + debug_source_ids,
         )
 
-    if d.getVar("SPDX_INCLUDE_PACKAGECONFIG", True) != "0":
+    if bb.utils.to_boolean(d.getVar("SPDX_INCLUDE_PACKAGECONFIG"), True):
         packageconfig = (d.getVar("PACKAGECONFIG") or "").split()
         all_features = set((d.getVarFlags("PACKAGECONFIG") or {}).keys())
         blacklisted_features = {"doc"}
@@ -1905,9 +1905,9 @@ def create_deploy_spdx(d, spdxdeploydir, artifactsdir, artifacts):
         files.add(f)
 
     if not files:
-        if (
-            d.getVar("SPDX_DEPLOY_ALLOW_EMPTY:task-" + d.getVar("BB_CURRENTTASK")) or ""
-        ) != "1":
+        if not bb.utils.to_boolean(
+            d.getVar("SPDX_DEPLOY_ALLOW_EMPTY:task-" + d.getVar("BB_CURRENTTASK")), False
+        ):
             bb.fatal(f"No deployed artifacts found in {artifactsdir}")
             return
 

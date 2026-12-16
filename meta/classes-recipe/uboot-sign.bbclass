@@ -174,7 +174,7 @@ UBOOT_FIT_UBOOT_LOADADDRESS ?= "${UBOOT_LOADADDRESS}"
 UBOOT_FIT_UBOOT_ENTRYPOINT ?= "${UBOOT_ENTRYPOINT}"
 
 
-DEPENDS:append = " ${@'kernel-signing-keys-native' if d.getVar('FIT_GENERATE_KEYS') == '1' else ''}"
+DEPENDS:append = " ${@'kernel-signing-keys-native' if bb.utils.to_boolean(d.getVar('FIT_GENERATE_KEYS'), False) else ''}"
 
 python() {
     # We need u-boot-tools-native if we're creating a U-Boot fitImage

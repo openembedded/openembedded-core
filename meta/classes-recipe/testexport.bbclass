@@ -29,7 +29,7 @@ require conf/testexport.conf
 TEST_EXPORT_SDK_ENABLED ?= "0"
 
 TEST_EXPORT_DEPENDS = ""
-TEST_EXPORT_DEPENDS += "${@bb.utils.contains('TEST_EXPORT_SDK_ENABLED', '1', 'testexport-tarball:do_populate_sdk', '', d)}"
+TEST_EXPORT_DEPENDS += "${@'testexport-tarball:do_populate_sdk' if bb.utils.to_boolean(d.getVar('TEST_EXPORT_SDK_ENABLED'), False) else ''}"
 TEST_EXPORT_LOCK = "${TMPDIR}/testimage.lock"
 
 addtask testexport
@@ -164,7 +164,7 @@ def copy_needed_files(d, tc):
         testexport_create_tarball(d, "testexport_packages_%s.tar.gz" % d.getVar("MACHINE"), export_pkg_dir)
 
     # Copy SDK
-    if d.getVar("TEST_EXPORT_SDK_ENABLED") == "1":
+    if bb.utils.to_boolean(d.getVar("TEST_EXPORT_SDK_ENABLED"), False):
         sdk_deploy = d.getVar("SDK_DEPLOY")
         tarball_name = "%s.sh" % d.getVar("TEST_EXPORT_SDK_NAME")
         tarball_path = os.path.join(sdk_deploy, tarball_name)

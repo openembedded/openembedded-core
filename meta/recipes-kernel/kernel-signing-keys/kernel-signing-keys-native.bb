@@ -29,11 +29,11 @@ do_configure[noexec] = True
 do_install[noexec] = True
 
 do_compile() {
-	if [ "${@d.getBool('UBOOT_SIGN_ENABLE')}" = "False" ] && [ "${FIT_GENERATE_KEYS}" = "1" ]; then
+	if [ "${@d.getBool('UBOOT_SIGN_ENABLE')}" = "False" ] && [ "${@bb.utils.to_boolean(d.getVar('FIT_GENERATE_KEYS'), False)}" = "True" ]; then
 		bbwarn "FIT_GENERATE_KEYS is set to 1 even though UBOOT_SIGN_ENABLE is set to False. The keys will not be generated as they won't be used."
 	fi
 
-	if [ "${@d.getBool('UBOOT_SIGN_ENABLE')}" = "True" ] && [ "${FIT_GENERATE_KEYS}" = "1" ]; then
+	if [ "${@d.getBool('UBOOT_SIGN_ENABLE')}" = "True" ] && [ "${@bb.utils.to_boolean(d.getVar('FIT_GENERATE_KEYS'), False)}" = "True" ]; then
 
 		# Generate keys to sign configuration nodes, only if they don't already exist
 		if [ ! -f "${UBOOT_SIGN_KEYDIR}/${UBOOT_SIGN_KEYNAME}".key ] || \

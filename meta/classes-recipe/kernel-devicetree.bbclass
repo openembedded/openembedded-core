@@ -8,7 +8,7 @@
 python () {
     if not bb.data.inherits_class('nopackages', d):
         d.appendVar("PACKAGES", " ${KERNEL_PACKAGE_NAME}-devicetree")
-        if d.getVar('KERNEL_DEVICETREE_BUNDLE') == '1':
+        if bb.utils.to_boolean(d.getVar('KERNEL_DEVICETREE_BUNDLE'), False):
             d.appendVar("PACKAGES", " ${KERNEL_PACKAGE_NAME}-image-zimage-bundle")
 }
 
@@ -45,7 +45,7 @@ get_real_dtb_path_in_kernel () {
 }
 
 kernel_do_configure:append() {
-	if [ "${KERNEL_DEVICETREE_BUNDLE}" = "1" ]; then
+	if [ "${@bb.utils.to_boolean(d.getVar('KERNEL_DEVICETREE_BUNDLE'), False)}" = "True" ]; then
 		if echo ${KERNEL_IMAGETYPE_FOR_MAKE} | grep -q 'zImage'; then
 			case "${ARCH}" in
 				"arm")
@@ -108,7 +108,7 @@ kernel_do_deploy:append() {
 			ln -sf $dtb_base_name.$dtb_ext $deployDir/$dtb_base_name-${KERNEL_DTB_LINK_NAME}.$dtb_ext
 		fi
 		for type in ${KERNEL_IMAGETYPE_FOR_MAKE}; do
-			if [ "$type" = "zImage" ] && [ "${KERNEL_DEVICETREE_BUNDLE}" = "1" ]; then
+			if [ "$type" = "zImage" ] && [ "${@bb.utils.to_boolean(d.getVar('KERNEL_DEVICETREE_BUNDLE'), False)}" = "True" ]; then
 				cat ${D}/${KERNEL_IMAGEDEST}/$type \
 					$deployDir/$dtb_base_name.$dtb_ext \
 					> $deployDir/$type-$dtb_base_name.$dtb_ext${KERNEL_DTB_BIN_EXT}

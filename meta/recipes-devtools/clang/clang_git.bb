@@ -86,7 +86,7 @@ CLANG_TESTSUITE_FLAGS = "\
                   -DLLVM_INCLUDE_TESTS=ON \
 "
 
-EXTRA_OECMAKE:append:class-target = " ${@bb.utils.contains('CLANG_ENABLE_TESTSUITE', '1', d.getVar('CLANG_TESTSUITE_FLAGS'), '', d)}"
+EXTRA_OECMAKE:append:class-target = " ${@d.getVar('CLANG_TESTSUITE_FLAGS') if bb.utils.to_boolean(d.getVar('CLANG_ENABLE_TESTSUITE'), False) else ''}"
 
 DEPENDS = "llvm-tblgen-native llvm-native llvm binutils zlib zstd libffi libxml2 libxml2-native"
 DEPENDS:append:class-target = " ${@bb.utils.contains('TC_CXX_RUNTIME', 'llvm', 'compiler-rt libcxx', '', d)}"
@@ -107,7 +107,7 @@ clang_lit_target_python() {
 }
 
 do_configure:append:class-target() {
-    if [ "${CLANG_ENABLE_TESTSUITE}" = "1" ]; then
+    if [ "${@bb.utils.to_boolean(d.getVar('CLANG_ENABLE_TESTSUITE'), False)}" = "True" ]; then
         clang_lit_target_python
     fi
 }

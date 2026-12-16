@@ -106,8 +106,7 @@ class Rootfs(object, metaclass=ABCMeta):
         pass
 
     def _setup_dbg_rootfs(self, package_paths):
-        gen_debugfs = self.d.getVar('IMAGE_GEN_DEBUGFS') or '0'
-        if gen_debugfs != '1':
+        if not bb.utils.to_boolean(self.d.getVar('IMAGE_GEN_DEBUGFS'), False):
            return
 
         bb.note("  Renaming the original rootfs...")
@@ -250,7 +249,7 @@ class Rootfs(object, metaclass=ABCMeta):
 
         self._run_ldconfig()
 
-        if self.d.getVar('USE_DEPMOD') != "0":
+        if bb.utils.to_boolean(self.d.getVar('USE_DEPMOD'), True):
             self._generate_kernel_module_deps()
 
         self._cleanup()
