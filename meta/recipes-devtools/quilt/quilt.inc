@@ -59,8 +59,8 @@ do_install:append:class-native () {
 }
 
 # The tests need to run as a non-root user, so pull in the ptest user
-DEPENDS:append:class-target = "${@bb.utils.contains('PTEST_ENABLED', '1', ' ptest-runner', '', d)}"
-PACKAGE_WRITE_DEPS += "${@bb.utils.contains('PTEST_ENABLED', '1', 'ptest-runner', '', d)}"
+DEPENDS:append:class-target = "${@' ptest-runner' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
+PACKAGE_WRITE_DEPS += "${@'ptest-runner' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 do_install_ptest() {
 	install ${UNPACKDIR}/test.sh ${D}${PTEST_PATH}

@@ -17,7 +17,7 @@ inherit cmake ptest
 
 FILES:${PN}-dev += "${datadir}/utf8cpp/cmake"
 
-EXTRA_OECMAKE += "${@bb.utils.contains('PTEST_ENABLED', '1', '-DUTF8CPP_ENABLE_TESTS=ON', '', d)}"
+EXTRA_OECMAKE += "${@'-DUTF8CPP_ENABLE_TESTS=ON' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 do_install_ptest(){
 	install -d ${D}${PTEST_PATH}/tests/test_data

@@ -56,7 +56,7 @@ LDFLAGS += " -L${B}/rsvg"
 BUILD_LDFLAGS += " -ldl"
 
 PACKAGECONFIG ??= "gdkpixbuf gdkpixbuf-loader \
-                   ${@bb.utils.contains('PTEST_ENABLED', '1', 'apitest', '', d)} \
+                   ${@'apitest' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''} \
                    ${@'vala' if d.getBool('GI_DATA_ENABLED') else ''}"
 
 PACKAGECONFIG[avif] = "-Davif=enabled,-Davif=disabled,dav1d"

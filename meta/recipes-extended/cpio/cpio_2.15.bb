@@ -70,8 +70,8 @@ do_install_ptest_base:append() {
 }
 
 # The tests need to run as a non-root user, so pull in the ptest user
-DEPENDS:append:class-target = " ${@bb.utils.contains('PTEST_ENABLED', '1', 'ptest-runner', '', d)}"
-PACKAGE_WRITE_DEPS:append:class-target = " ${@bb.utils.contains('PTEST_ENABLED', '1', 'ptest-runner', '', d)}"
+DEPENDS:append:class-target = " ${@'ptest-runner' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
+PACKAGE_WRITE_DEPS:append:class-target = " ${@'ptest-runner' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 RDEPENDS:${PN}-ptest += "coreutils file"
 

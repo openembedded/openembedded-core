@@ -137,6 +137,6 @@ do_install_ptest_base[postfuncs] += "do_install_ptest_cargo"
 
 python () {
     # Remove all '*ptest_cargo' tasks when ptest is not enabled
-    if not(d.getVar('PTEST_ENABLED') == "1"):
+    if not bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False):
         bb.build.deltask('do_compile_ptest_cargo', d)
 }

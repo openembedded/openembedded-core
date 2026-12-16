@@ -144,7 +144,7 @@ python native_virtclass_handler () {
     for varname in ["RDEPENDS", "RRECOMMENDS", "RSUGGESTS", "RPROVIDES", "RREPLACES"]:
         d.setVarFilter(varname, "native_filter(val, '" + pn + "', '" + bpn + "')")
 
-    # We need to handle things like ${@bb.utils.contains('PTEST_ENABLED', '1', '${PN}-ptest', '', d)}
+    # We need to handle things like ${@'${PN}-ptest' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}
     # and not pass ${PN}-test since in the native case it would be ignored. This does mean we ignore
     # anonymous python derived PACKAGES entries.
     for pkg in re.split(r"\${@(?:{.*?}|.)+?}|\s", d.getVar("PACKAGES", False)):

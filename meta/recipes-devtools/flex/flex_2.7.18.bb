@@ -6,7 +6,7 @@ SECTION = "devel"
 LICENSE = "BSD-3-Clause AND LGPL-2.0-or-later"
 LICENSE:${PN}-libfl = "BSD-3-Clause"
 
-DEPENDS = "${@bb.utils.contains('PTEST_ENABLED', '1', 'bison-native flex-native', '', d)}"
+DEPENDS = "${@'bison-native flex-native' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 BBCLASSEXTEND = "native nativesdk"
 
 LIC_FILES_CHKSUM = "file://COPYING;md5=2bd5c4986acf2ffb98ed66dc59d8e967 \
@@ -38,7 +38,7 @@ EXTRA_OECONF += "ac_cv_path_M4=${M4} ac_cv_func_reallocarray=no"
 # instead of the target/SDK path that configure hardcodes into config_for_build.h.
 EXTRA_OEMAKE += "m4=${STAGING_BINDIR_NATIVE}/m4 M4=${STAGING_BINDIR_NATIVE}/m4"
 
-EXTRA_OEMAKE += "${@bb.utils.contains('PTEST_ENABLED', '1', 'FLEX=${STAGING_BINDIR_NATIVE}/flex', '', d)}"
+EXTRA_OEMAKE += "${@'FLEX=${STAGING_BINDIR_NATIVE}/flex' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 do_install:append:class-native() {
 	create_wrapper ${D}/${bindir}/flex M4=${M4}

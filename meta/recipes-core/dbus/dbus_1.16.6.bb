@@ -34,7 +34,7 @@ EXTRA_OEMESON = "-Dxml_docs=disabled \
 
 PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'audit systemd x11', d)} \
                    message-bus traditional-activation user-session \
-                  ${@bb.utils.contains('PTEST_ENABLED', '1', 'tests', '', d)} \
+                  ${@'tests' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''} \
                   "
 PACKAGECONFIG:class-native = ""
 PACKAGECONFIG:class-nativesdk = ""

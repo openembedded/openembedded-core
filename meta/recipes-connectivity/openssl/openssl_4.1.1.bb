@@ -39,7 +39,7 @@ PACKAGECONFIG[fips] = "enable-fips"
 B = "${WORKDIR}/build"
 do_configure[cleandirs] = "${B}"
 
-EXTRA_OECONF = "${@bb.utils.contains('PTEST_ENABLED', '1', '', 'no-tests', d)}"
+EXTRA_OECONF = "${@'' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else 'no-tests'}"
 
 #| ./libcrypto.so: undefined reference to `getcontext'
 #| ./libcrypto.so: undefined reference to `setcontext'

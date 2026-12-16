@@ -141,7 +141,7 @@ do_install_ptest() {
 	cat ${UNPACKDIR}/disable-tests >>${D}${PTEST_PATH}/tests/data/DISABLED
 }
 
-DEPENDS:append:class-target = "${@bb.utils.contains('PTEST_ENABLED', '1', ' openssl-native', '', d)}"
+DEPENDS:append:class-target = "${@' openssl-native' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 RDEPENDS:${PN}-ptest += " \
 	locale-base-en-us \
