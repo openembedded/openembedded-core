@@ -27,7 +27,7 @@ do_configure:prepend() {
     ( cd ${S} && po/update-potfiles )
 }
 
-PTEST_ENABLED:libc-musl = "0"
+PTEST_ENABLED:libc-musl = False
 
 EXTRA_OECONF = "--enable-skill --disable-modern-top"
 
