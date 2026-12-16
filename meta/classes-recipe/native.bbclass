@@ -47,7 +47,7 @@ STAGING_BINDIR_CROSS = "${STAGING_BINDIR_NATIVE}"
 TOOLCHAIN_OPTIONS = ""
 
 # Don't build ptest natively
-PTEST_ENABLED = "0"
+PTEST_ENABLED = False
 
 # Don't use site files for native builds
 export CONFIG_SITE = "${COREBASE}/meta/site/native"
