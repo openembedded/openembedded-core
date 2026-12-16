@@ -189,14 +189,10 @@ def check_connectivity(d):
     test_uris = (d.getVar('CONNECTIVITY_CHECK_URIS') or "").split()
     retval = ""
 
-    bbn = d.getVar('BB_NO_NETWORK')
-    if bbn not in (None, '0', '1'):
-        return 'BB_NO_NETWORK should be "0" or "1", but it is "%s"' % bbn
-
     # Only check connectivity if network enabled and the
     # CONNECTIVITY_CHECK_URIS are set
-    network_enabled = not (bbn == '1')
     check_enabled = len(test_uris)
+    network_enabled = not bb.utils.to_boolean(d.getVar('BB_NO_NETWORK'), False)
     if check_enabled and network_enabled:
         # Take a copy of the data store and unset MIRRORS and PREMIRRORS
         data = bb.data.createCopy(d)
