@@ -64,10 +64,10 @@
 # DEBUG_BUILD = True
 #
 # Uncomment this to disable the stripping of the installed binaries
-# INHIBIT_PACKAGE_STRIP = "1"
+# INHIBIT_PACKAGE_STRIP = True
 #
 # Uncomment this to disable the split of the debug information into -dbg files
-# INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+# INHIBIT_PACKAGE_DEBUG_SPLIT = True
 #
 # When splitting debug information, the following controls the results of the
 # file splitting.
