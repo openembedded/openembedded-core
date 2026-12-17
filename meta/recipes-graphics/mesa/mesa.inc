@@ -236,6 +236,9 @@ PACKAGECONFIG[video-codecs] = "-Dvideo-codecs=${VIDEO_CODECS}, -Dvideo-codecs=''
 
 PACKAGECONFIG[teflon] = "-Dteflon=true, -Dteflon=false"
 
+# ExecuTorch backend for NPU drivers, provided by meta-python-ai.
+PACKAGECONFIG[torx] = "-Dtorx=true, -Dtorx=false, executorch"
+
 # llvmpipe is slow if compiled with -fomit-frame-pointer (e.g. -O2)
 FULL_OPTIMIZATION:append = " -fno-omit-frame-pointer"
 
@@ -255,6 +258,7 @@ RPROVIDES:libgles2-mesa += "libgles3-mesa"
 RPROVIDES:libgles2-mesa-dev += "libgles3-mesa-dev"
 
 RDEPENDS:libopencl-mesa += "${@bb.utils.contains('PACKAGECONFIG', 'opencl', 'mesa-libclc', '', d)}"
+RDEPENDS:python3-torx += "${@bb.utils.contains('PACKAGECONFIG', 'torx', 'libtorx python3-ctypes', '', d)}"
 
 PACKAGES =+ "libegl-mesa libegl-mesa-dev \
              libgallium \
@@ -266,6 +270,7 @@ PACKAGES =+ "libegl-mesa libegl-mesa-dev \
              libgles2-mesa libgles2-mesa-dev \
              libopencl-mesa \
              libteflon \
+             libtorx python3-torx \
              mesa-megadriver mesa-vulkan-drivers \
              mesa-tools \
             "
@@ -359,6 +364,8 @@ FILES:libglapi-dev = "${libdir}/libglapi.*"
 FILES:libgles1-mesa-dev = "${libdir}/libGLESv1*.* ${includedir}/GLES ${libdir}/pkgconfig/glesv1*.pc"
 FILES:libgles2-mesa-dev = "${libdir}/libGLESv2.* ${includedir}/GLES2 ${includedir}/GLES3 ${libdir}/pkgconfig/glesv2.pc"
 FILES:libteflon = "${libdir}/libteflon.so"
+FILES:libtorx = "${libdir}/libtorx.so"
+FILES:python3-torx = "${PYTHON_SITEPACKAGES_DIR}/torx"
 # catch all to get all the tools and data
 FILES:${PN}-tools = "${bindir} ${datadir}"
 ALLOW_EMPTY:${PN}-tools = True
