@@ -109,8 +109,9 @@ CONFFILES:${PN} = "${sysconfdir}/kea/kea-ctrl-agent.conf \
 # The sysvinit scripts use setpriv to drop privileges
 RDEPENDS:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'sysvinit', 'util-linux-setpriv', '', d)}"
 
+# kea-shell is a Python script importing the modules in this package
 PACKAGES =+ "${PN}-python"
-FILES:${PN}-python = "${PYTHON_SITEPACKAGES_DIR}"
+FILES:${PN}-python = "${PYTHON_SITEPACKAGES_DIR} ${sbindir}/kea-shell"
 RDEPENDS:${PN}-python = "python3"
 
 FILES:${PN} += "${libdir}/hooks/*.so"
