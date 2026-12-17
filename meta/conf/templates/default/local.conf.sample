@@ -118,7 +118,7 @@ MACHINE ??= "qemux86-64"
 #  "tools-testapps"       - add useful testing tools (ts_print, aplay, arecord etc.)
 #  "allow-empty-password" - allow users to have an empty password
 #  "empty-root-password"  - the root user has no password set
-#  "allow-root-login      - the root user can login
+#  "allow-root-login"     - the root user can login
 # There are other features that can be used here too, see
 # meta/classes-recipe/image.bbclass and
 # meta/classes-recipe/core-image.bbclass for more details.
