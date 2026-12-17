@@ -81,6 +81,7 @@ SRC_URI = "${BASEURI} \
 	   file://0030-CVE-2026-115455.patch \
 	   file://0031-arm-Limit-NEON-vector-misalignment-handling-to-vecto.patch \
 	   file://0032-arm-Make-parsecpu.awk-output-independent-of-the-awk-.patch \
+	   file://0032-ext-dce-Mark-all-spanned-hard-registers-live-for-mul.patch \
 "
 
 UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
