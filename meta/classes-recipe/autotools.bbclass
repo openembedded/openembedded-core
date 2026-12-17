@@ -5,7 +5,7 @@
 #
 
 def get_autotools_dep(d):
-    if d.getVar('INHIBIT_AUTOTOOLS_DEPS'):
+    if bb.utils.to_boolean(d.getVar('INHIBIT_AUTOTOOLS_DEPS'), False):
         return ''
 
     pn = d.getVar('PN')

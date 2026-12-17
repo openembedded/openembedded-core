@@ -10,7 +10,7 @@ IMAGE_TYPEDEP:container = "tar.bz2"
 
 python __anonymous() {
     if "container" in d.getVar("IMAGE_FSTYPES") and \
-       d.getVar("IMAGE_CONTAINER_NO_DUMMY") != "1" and \
+       not bb.utils.to_boolean(d.getVar("IMAGE_CONTAINER_NO_DUMMY"), False) and \
        "linux-dummy" not in d.getVar("PREFERRED_PROVIDER_virtual/kernel"):
         msg = '"container" is in IMAGE_FSTYPES, but ' \
               'PREFERRED_PROVIDER_virtual/kernel is not "linux-dummy". ' \

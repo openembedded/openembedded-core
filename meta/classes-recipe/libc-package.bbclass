@@ -18,25 +18,25 @@ GLIBC_INTERNAL_USE_BINARY_LOCALE ?= "ondevice"
 GLIBC_SPLIT_LC_PACKAGES ?= "0"
 
 python __anonymous () {
-    enabled = d.getVar("ENABLE_BINARY_LOCALE_GENERATION")
+    enabled = bb.utils.to_boolean(d.getVar("ENABLE_BINARY_LOCALE_GENERATION"), False)
 
     pn = d.getVar("PN")
     if pn.endswith("-initial"):
         enabled = False
 
-    if enabled and int(enabled):
+    if enabled:
         import re
 
         target_arch = d.getVar("TARGET_ARCH")
         binary_arches = d.getVar("BINARY_LOCALE_ARCHES") or ""
-        use_cross_localedef = d.getVar("LOCALE_GENERATION_WITH_CROSS-LOCALEDEF") or ""
+        use_cross_localedef = bb.utils.to_boolean(d.getVar("LOCALE_GENERATION_WITH_CROSS-LOCALEDEF"), False)
 
         for regexp in binary_arches.split(" "):
             r = re.compile(regexp)
 
             if r.match(target_arch):
                 depends = d.getVar("DEPENDS")
-                if use_cross_localedef == "1" :
+                if use_cross_localedef:
                     depends = "%s cross-localedef-native" % depends
                 else:
                     depends = "%s qemu-native" % depends
@@ -226,8 +226,7 @@ python package_do_split_gconvs () {
 
     def output_locale_binary_rdepends(name, pkgname, locale, encoding):
         dep = legitimize_package_name('%s-binary-localedata-%s' % (bpn, name))
-        lcsplit = d.getVar('GLIBC_SPLIT_LC_PACKAGES')
-        if lcsplit and int(lcsplit):
+        if bb.utils.to_boolean(d.getVar('GLIBC_SPLIT_LC_PACKAGES'), False):
             d.appendVar('PACKAGES', ' ' + dep)
             d.setVar('ALLOW_EMPTY:%s' % dep, True)
         d.setVar('RDEPENDS:%s' % pkgname, mlprefix + dep)
@@ -242,8 +241,8 @@ python package_do_split_gconvs () {
         gconvpath = oe.path.join(treedir, "iconvdata")
         outputpath = oe.path.join(treedir, binary_locales_dir)
 
-        use_cross_localedef = d.getVar("LOCALE_GENERATION_WITH_CROSS-LOCALEDEF") or "0"
-        if use_cross_localedef == "1":
+        use_cross_localedef = bb.utils.to_boolean(d.getVar("LOCALE_GENERATION_WITH_CROSS-LOCALEDEF"), False)
+        if use_cross_localedef:
             target_arch = d.getVar('TARGET_ARCH')
             locale_arch_options = { \
                 "arc":     " --uint32-align=4 --little-endian ", \
@@ -367,8 +366,7 @@ python package_do_split_gconvs () {
         bb.build.exec_func("do_collect_bins_from_locale_tree", d)
 
     if use_bin in ('compile', 'precompiled'):
-        lcsplit = d.getVar('GLIBC_SPLIT_LC_PACKAGES')
-        if lcsplit and int(lcsplit):
+        if bb.utils.to_boolean(d.getVar('GLIBC_SPLIT_LC_PACKAGES'), False):
             do_split_packages(d, binary_locales_dir, file_regex=r'^(.*/LC_\w+)', \
                 output_pattern=bpn+'-binary-localedata-%s', \
                 description='binary locale definition for %s', recursive=True,

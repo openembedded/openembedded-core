@@ -49,10 +49,10 @@ maybe_make32() {
 	# We probably don't need to build 32-bit binaries.
 	make32=false
 	if [ "${SITEINFO_BITS}" = "64" ]; then
-		case "${NO32LIBS}" in
-		0)	make32=true
+		case "${@bb.utils.to_boolean(d.getVar('NO32LIBS') or None)}" in
+		False)	make32=true
 			;;
-		1)	make32=false
+		True)	make32=false
 			;;
 		*)	# If unset, build 32-bit if we think we can.
 			if [ -e "/usr/include/gnu/stubs-32.h" ]; then

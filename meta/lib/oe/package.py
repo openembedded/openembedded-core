@@ -1382,7 +1382,7 @@ def populate_packages(d):
     bb.utils.mkdirhier(outdir)
     os.chdir(dvar)
 
-    autodebug = not (d.getVar("NOAUTOPACKAGEDEBUG") or False)
+    autodebug = not bb.utils.to_boolean(d.getVar("NOAUTOPACKAGEDEBUG"), False)
 
     split_source_package = (d.getVar('PACKAGE_DEBUG_SPLIT_STYLE') == 'debug-with-srcpkg')
 

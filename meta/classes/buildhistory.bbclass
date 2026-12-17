@@ -842,7 +842,7 @@ END
 python buildhistory_eventhandler() {
     if (e.data.getVar('BUILDHISTORY_FEATURES') or "").strip():
         if isinstance(e, bb.event.BuildCompleted):
-            if e.data.getVar("BUILDHISTORY_COMMIT") == "1":
+            if bb.utils.to_boolean(e.data.getVar("BUILDHISTORY_COMMIT"), False):
                 bb.note("Writing buildhistory")
                 bb.build.exec_func("buildhistory_write_sigs", d)
                 import time

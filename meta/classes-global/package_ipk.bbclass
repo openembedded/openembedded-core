@@ -85,7 +85,7 @@ def ipk_write_pkg(pkg, d):
         basedir = os.path.join(os.path.dirname(root))
         arch = localdata.getVar('PACKAGE_ARCH')
 
-        if localdata.getVar('IPK_HIERARCHICAL_FEED', False) == "1":
+        if bb.utils.to_boolean(localdata.getVar('IPK_HIERARCHICAL_FEED', False), False):
             # Spread packages across subdirectories so each isn't too crowded
             if pkgname.startswith('lib'):
                 pkg_prefix = 'lib' + pkgname[3]

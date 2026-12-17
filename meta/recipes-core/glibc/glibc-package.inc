@@ -271,7 +271,7 @@ stash_locale_package_cleanup() {
 }
 
 python populate_packages:prepend () {
-    if d.getVar('DEBIAN_NAMES'):
+    if bb.utils.to_boolean(d.getVar('DEBIAN_NAMES'), False):
         pkgs = d.getVar('PACKAGES').split()
         bpn = d.getVar('BPN')
         prefix = d.getVar('MLPREFIX') or ""

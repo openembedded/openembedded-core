@@ -128,6 +128,6 @@ RDEPENDS:${PN}-dev += "${@bb.utils.contains("PACKAGECONFIG", "wayland", "wayland
 python populate_packages:prepend () {
     import os.path
 
-    if (d.getVar('DEBIAN_NAMES')):
+    if bb.utils.to_boolean(d.getVar('DEBIAN_NAMES'), False):
         d.setVar(d.expand('PKG:${PN}'), '${MLPREFIX}libgtk-4.0')
 }

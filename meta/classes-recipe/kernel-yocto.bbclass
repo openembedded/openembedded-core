@@ -356,14 +356,14 @@ do_patch() {
 	cd ${S}
 
 	check_git_config
-	if [ "${KERNEL_DEBUG_TIMESTAMPS}" != "1" ]; then
+	if [ "${@bb.utils.to_boolean(d.getVar('KERNEL_DEBUG_TIMESTAMPS'), False)}" != "True" ]; then
 		reproducible_git_committer_author
 	fi
 	meta_dir=$(kgit --meta)
 	(cd ${meta_dir}; ln -sf patch.queue series)
 	if [ -f "${meta_dir}/series" ]; then
 		kgit_extra_args=""
-		if [ "${KERNEL_DEBUG_TIMESTAMPS}" != "1" ]; then
+		if [ "${@bb.utils.to_boolean(d.getVar('KERNEL_DEBUG_TIMESTAMPS'), False)}" != "True" ]; then
 		    kgit_extra_args="--commit-sha author"
 		fi
 		kgit-s2q --gen -v $kgit_extra_args --patches .kernel-meta/
@@ -441,7 +441,7 @@ do_kernel_checkout() {
 		rm -f .gitignore
 		git init
 		check_git_config
-		if [ "${KERNEL_DEBUG_TIMESTAMPS}" != "1" ]; then
+		if [ "${@bb.utils.to_boolean(d.getVar('KERNEL_DEBUG_TIMESTAMPS'), False)}" != "True" ]; then
 			reproducible_git_committer_author
 		fi
 		git add .

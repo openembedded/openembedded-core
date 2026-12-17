@@ -164,6 +164,6 @@ python populate_packages:prepend () {
 
     do_split_packages(d, printmodules_root, r'^libprintbackend-(.*)\.so$', 'gtk3-printbackend-%s', 'GTK printbackend module for %s')
 
-    if (d.getVar('DEBIAN_NAMES')):
+    if bb.utils.to_boolean(d.getVar('DEBIAN_NAMES'), False):
         d.setVar(d.expand('PKG:${PN}'), '${MLPREFIX}libgtk-3.0')
 }

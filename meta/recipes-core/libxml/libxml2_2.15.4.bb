@@ -50,7 +50,7 @@ EXTRA_OECONF:class-nativesdk = "--without-legacy --with-c14n --with-zlib"
 
 python populate_packages:prepend () {
     # autonamer would call this libxml2-2, but we don't want that
-    if d.getVar('DEBIAN_NAMES'):
+    if bb.utils.to_boolean(d.getVar('DEBIAN_NAMES'), False):
         d.setVar('PKG:libxml2', '${MLPREFIX}libxml2')
 }
 

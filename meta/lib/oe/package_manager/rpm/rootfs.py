@@ -27,8 +27,8 @@ class PkgRootfs(Rootfs):
                         self.d.getVar('TARGET_VENDOR')
                         )
 
-        self.inc_rpm_image_gen = self.d.getVar('INC_RPM_IMAGE_GEN')
-        if self.inc_rpm_image_gen != "1":
+        self.inc_rpm_image_gen = bb.utils.to_boolean(self.d.getVar('INC_RPM_IMAGE_GEN'), False)
+        if not self.inc_rpm_image_gen:
             bb.utils.remove(self.image_rootfs, True)
         else:
             self.pm.recovery_packaging_data()
@@ -42,7 +42,7 @@ class PkgRootfs(Rootfs):
     old installed manifest.
     '''
     def _create_incremental(self, pkgs_initial_install):
-        if self.inc_rpm_image_gen == "1":
+        if self.inc_rpm_image_gen:
 
             pkgs_to_install = list()
             for pkg_type in pkgs_initial_install:
@@ -79,7 +79,7 @@ class PkgRootfs(Rootfs):
         if self.progress_reporter:
             self.progress_reporter.next_stage()
 
-        if self.inc_rpm_image_gen == "1":
+        if self.inc_rpm_image_gen:
             self._create_incremental(pkgs_to_install)
 
         if self.progress_reporter:
@@ -117,7 +117,7 @@ class PkgRootfs(Rootfs):
 
         execute_pre_post_process(self.d, rpm_post_process_cmds)
 
-        if self.inc_rpm_image_gen == "1":
+        if self.inc_rpm_image_gen:
             self.pm.backup_packaging_data()
 
         if self.progress_reporter:

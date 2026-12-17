@@ -131,7 +131,7 @@ python __anonymous () {
         d.setVar('PKG:%s-image-%s' % (kname,typelower), '%s-image-%s-${KERNEL_VERSION_PKG_NAME}' % (kname, typelower))
         d.setVar('ALLOW_EMPTY:%s-image-%s' % (kname, typelower), True)
 
-        if d.getVar('KERNEL_IMAGETYPE_SYMLINK') == '1':
+        if bb.utils.to_boolean(d.getVar('KERNEL_IMAGETYPE_SYMLINK'), False):
             d.prependVar('pkg_postinst:%s-image-%s' % (kname,typelower), """set +e
 if [ -n "$D" ]; then
     ln -sf %s-${KERNEL_VERSION} $D/${KERNEL_IMAGEDEST}/%s > /dev/null 2>&1
@@ -364,7 +364,7 @@ KERNEL_DEBUG_TIMESTAMPS ??= "0"
 kernel_do_compile() {
 	unset CFLAGS CPPFLAGS CXXFLAGS LDFLAGS MACHINE
 
-	if [ "${KERNEL_DEBUG_TIMESTAMPS}" != "1" ]; then
+	if [ "${@bb.utils.to_boolean(d.getVar('KERNEL_DEBUG_TIMESTAMPS'), False)}" != "True" ]; then
 		# kernel sources do not use do_unpack, so SOURCE_DATE_EPOCH may not
 		# be set....
 		if [ "${SOURCE_DATE_EPOCH}" = "" -o "${SOURCE_DATE_EPOCH}" = "0" ]; then
@@ -414,7 +414,7 @@ addtask transform_kernel after do_compile before do_install
 do_compile_kernelmodules() {
 	unset CFLAGS CPPFLAGS CXXFLAGS LDFLAGS MACHINE
 
-	if [ "${KERNEL_DEBUG_TIMESTAMPS}" != "1" ]; then
+	if [ "${@bb.utils.to_boolean(d.getVar('KERNEL_DEBUG_TIMESTAMPS'), False)}" != "True" ]; then
 		# kernel sources do not use do_unpack, so SOURCE_DATE_EPOCH may not
 		# be set....
 		if [ "${SOURCE_DATE_EPOCH}" = "" -o "${SOURCE_DATE_EPOCH}" = "0" ]; then
@@ -851,7 +851,7 @@ kernel_do_deploy() {
 		if [ -n "${KERNEL_IMAGE_LINK_NAME}" ] ; then
 			ln -sf $baseName${KERNEL_IMAGE_BIN_EXT} $deployDir/$imageType-${KERNEL_IMAGE_LINK_NAME}${KERNEL_IMAGE_BIN_EXT}
 		fi
-		if [ "${KERNEL_IMAGETYPE_SYMLINK}" = "1" ] ; then
+		if [ "${@bb.utils.to_boolean(d.getVar('KERNEL_IMAGETYPE_SYMLINK'), False)}" = "True" ] ; then
 			ln -sf $baseName${KERNEL_IMAGE_BIN_EXT} $deployDir/$imageType
 		fi
 	done
