@@ -66,13 +66,13 @@ KERNELDEV_SOURCE_SPINE ?= "block certs crypto fs include init io_uring ipc kerne
 
 KERNEL_BUILD_ROOT = "${nonarch_base_libdir}/modules/"
 
-# Set to "1" to package the tree as kernel-devsrc-<kernel version>, so the
+# Set to True to package the tree as kernel-devsrc-<kernel version>, so the
 # trees of two kernel versions can be installed side by side. kernel-devsrc
 # then only holds the /usr/src/kernel link and depends on the version it
 # points at, like the kernel's own kernel-image/kernel-modules packages.
 # Installing or upgrading kernel-devsrc moves the link to that version, and
 # anything that looks for kernel-devsrc by name still finds it.
-KERNELDEV_VERSIONED_PACKAGE ?= ""
+KERNELDEV_VERSIONED_PACKAGE ?= False
 
 # The 'build' level: what is needed to build out of tree modules against the
 # kernel ('make scripts prepare' on target), and what kernel-devsrc has
@@ -590,12 +590,12 @@ FILES:${PN} = "${KERNEL_BUILD_ROOT} ${KERNEL_SRC_PATH} /usr/src/kernel-source-*.
 
 # The versioned tree (KERNELDEV_VERSIONED_PACKAGE). It is ahead of ${PN} in
 # PACKAGES, so it takes everything but the /usr/src/kernel link.
-PACKAGES =+ "${@'${PN}-tree' if d.getVar('KERNELDEV_VERSIONED_PACKAGE') == '1' else ''}"
+PACKAGES =+ "${@'${PN}-tree' if d.getBool('KERNELDEV_VERSIONED_PACKAGE') else ''}"
 PKG:${PN}-tree = "${PN}-${@legitimize_package_name(d.getVar('KERNEL_VERSION') or '')}"
 FILES:${PN}-tree = "${KERNEL_BUILD_ROOT} /usr/src/kernel-source-*.tar.bz2"
 RDEPENDS:${PN}-tree = "${@bb.utils.contains('PACKAGECONFIG', 'build', '${KERNELDEV_BUILD_RDEPENDS}', '', d)}"
 SKIP_FILEDEPS:${PN}-tree = "${SKIP_FILEDEPS:${PN}}"
-RDEPENDS:${PN} += "${@'${PN}-tree (= ${EXTENDPKGV})' if d.getVar('KERNELDEV_VERSIONED_PACKAGE') == '1' else ''}"
+RDEPENDS:${PN} += "${@'${PN}-tree (= ${EXTENDPKGV})' if d.getBool('KERNELDEV_VERSIONED_PACKAGE') else ''}"
 
 # Added to RDEPENDS:${PN} by the 'build' PACKAGECONFIG
 KERNELDEV_BUILD_RDEPENDS = "bc python3-core flex bison ${TCLIBC}-utils gawk"
