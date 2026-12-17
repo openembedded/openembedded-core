@@ -44,10 +44,11 @@ SRC_URI =  "${GLIBC_GIT_URI};branch=${SRCBRANCH};name=glibc \
            file://etc/ld.so.conf \
            file://generate-supported.mk \
            file://makedbs.sh \
+           file://GLIBC.cross-building;subdir=${BP} \
+           file://GLIBC.cross-testing;subdir=${BP} \
            \
            ${NATIVESDKFIXES} \
            file://0008-yes-within-the-path-sets-wrong-config-variables.patch \
-           file://0009-eglibc-Cross-building-and-testing-instructions.patch \
            file://0011-eglibc-Resolve-__fpscr_values-on-SH4.patch \
            file://0012-eglibc-Forward-port-cross-locale-generation-support.patch \
            file://0013-localedef-add-to-archive-uses-a-hard-coded-locale-pa.patch \
