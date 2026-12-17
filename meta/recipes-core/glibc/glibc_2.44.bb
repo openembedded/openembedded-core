@@ -44,7 +44,6 @@ SRC_URI =  "${GLIBC_GIT_URI};branch=${SRCBRANCH};name=glibc \
            file://etc/ld.so.conf \
            file://generate-supported.mk \
            file://makedbs.sh \
-           file://GLIBC.cross-building;subdir=${BP} \
            file://GLIBC.cross-testing;subdir=${BP} \
            \
            ${NATIVESDKFIXES} \
