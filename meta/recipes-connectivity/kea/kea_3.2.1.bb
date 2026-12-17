@@ -22,7 +22,7 @@ SRC_URI = "https://ftp.isc.org/isc/kea/${PV}/${BP}.tar.xz \
            "
 SRC_URI[sha256sum] = "3478220be62b3aa361a2c7f97d5d2989b934f7864e82d4bd17056e1e208b9735"
 
-inherit meson pkgconfig systemd update-rc.d upstream-version-is-even python3-dir
+inherit meson pkgconfig systemd update-rc.d upstream-version-is-even python3-dir useradd
 
 EXTRA_OEMESON += "-Dcrypto=openssl -Drunstatedir=${runtimedir} -Dkrb5=disabled -Dnetconf=disabled"
 
@@ -31,6 +31,10 @@ INITSCRIPT_PARAMS = "defaults 30"
 
 SYSTEMD_SERVICE:${PN} = "kea-dhcp4.service kea-dhcp6.service kea-dhcp-ddns.service"
 SYSTEMD_AUTO_ENABLE = "disable"
+
+# The systemd services run the daemons as this unprivileged user
+USERADD_PACKAGES = "${PN}"
+USERADD_PARAM:${PN} = "--system --home-dir ${localstatedir}/lib/kea --no-create-home --shell /bin/false --user-group kea"
 
 DEBUG_OPTIMIZATION:remove:mips = " -Og"
 DEBUG_OPTIMIZATION:append:mips = " -O"
@@ -76,6 +80,12 @@ do_install:append() {
             -e 's,@LOCALSTATEDIR@,${localstatedir},g' -e 's,@SYSCONFDIR@,${sysconfdir},g' \
             ${D}${systemd_system_unitdir}/kea-dhcp*service
     fi
+
+    # The daemons run as kea and the config-write control command rewrites
+    # the config file, or writes a new one, in ${sysconfdir}/kea
+    chown root:kea ${D}${sysconfdir}/kea ${D}${sysconfdir}/kea/*.conf
+    chmod 0770 ${D}${sysconfdir}/kea
+    chmod 0660 ${D}${sysconfdir}/kea/*.conf
 
     sed -i -e "s:${B}:@abs_top_builddir_placeholder@:g" \
            -e "s:${S}:@abs_top_srcdir_placeholder@:g" \
