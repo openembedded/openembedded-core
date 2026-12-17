@@ -28,7 +28,7 @@ require ${BPN}-crates.inc
 RUST_TEST_ARGS = "--skip policy::tests::signature"
 
 CARGO_BUILD_FLAGS += "--no-default-features --features crypto-openssl"
-CARGO_INSTALL_LIBRARIES = "1"
+CARGO_INSTALL_LIBRARIES = True
 
 do_compile:prepend () {
 	# rpm-sequoia.pc is generated in the source directory

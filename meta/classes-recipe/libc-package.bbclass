@@ -15,7 +15,7 @@
 
 GLIBC_INTERNAL_USE_BINARY_LOCALE ?= "ondevice"
 
-GLIBC_SPLIT_LC_PACKAGES ?= "0"
+GLIBC_SPLIT_LC_PACKAGES ?= False
 
 python __anonymous () {
     enabled = bb.utils.to_boolean(d.getVar("ENABLE_BINARY_LOCALE_GENERATION"), False)

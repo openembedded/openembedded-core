@@ -119,7 +119,7 @@ ${PN}-rsh ${PN}-rshd"
 # for them to avoid the confliction between the dbg package
 # of inetutils and netkit.
 PACKAGES =+ "${PN}-tftpd-dbg ${PN}-telnetd-dbg ${PN}-rshd-dbg"
-NOAUTOPACKAGEDEBUG = "1"
+NOAUTOPACKAGEDEBUG = True
 
 ALTERNATIVE_PRIORITY = "79"
 ALTERNATIVE:${PN} = "whois dnsdomainname"

@@ -359,7 +359,7 @@ python do_devshell:prepend () {
     os.environ["LDFLAGS"] = ''
 }
 
-KERNEL_DEBUG_TIMESTAMPS ??= "0"
+KERNEL_DEBUG_TIMESTAMPS ??= False
 
 kernel_do_compile() {
 	unset CFLAGS CPPFLAGS CXXFLAGS LDFLAGS MACHINE

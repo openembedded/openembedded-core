@@ -27,20 +27,20 @@ inherit uboot-config
 require conf/image-fitimage.conf
 
 # Enable use of a U-Boot fitImage
-UBOOT_FITIMAGE_ENABLE ?= "0"
+UBOOT_FITIMAGE_ENABLE ?= False
 
-# Signature activation - this requires UBOOT_FITIMAGE_ENABLE = "1"
-SPL_SIGN_ENABLE ?= "0"
+# Signature activation - this requires UBOOT_FITIMAGE_ENABLE = True
+SPL_SIGN_ENABLE ?= False
 
 # Sign the FIT configuration in the SPL signing flow. Configuration
 # signatures bind the selected images and boot metadata together.
-SPL_SIGN_CONF ?= "1"
+SPL_SIGN_CONF ?= True
 
 # Legacy compatibility knob for per-image signatures in the SPL FIT path.
 # Individual image signatures do not protect the configuration metadata
 # which selects and parameterizes the boot images.
 # INSECURE, use at your own risk
-SPL_SIGN_INDIVIDUAL ?= "0"
+SPL_SIGN_INDIVIDUAL ?= False
 
 # Default value for deployment filenames.
 UBOOT_DTB_IMAGE ?= "u-boot-${MACHINE}-${PV}-${PR}.dtb"
@@ -86,7 +86,7 @@ UBOOT_FIT_HASH_ALG ?= "sha256"
 UBOOT_FIT_SIGN_ALG ?= "rsa3072"
 
 # Generate keys for signing U-Boot fitImage
-UBOOT_FIT_GENERATE_KEYS ?= "0"
+UBOOT_FIT_GENERATE_KEYS ?= False
 
 # Size of private keys in number of bits
 UBOOT_FIT_SIGN_NUMBITS ?= "3072"
@@ -108,13 +108,13 @@ UBOOT_FIT_ADDRESS_CELLS ?= "1"
 # ARM Trusted Firmware(ATF) is a reference implementation of secure world
 # software for Arm A-Profile architectures, (Armv8-A and Armv7-A), including
 # an Exception Level 3 (EL3) Secure Monitor.
-UBOOT_FIT_ARM_TRUSTED_FIRMWARE ?= "0"
+UBOOT_FIT_ARM_TRUSTED_FIRMWARE ?= False
 UBOOT_FIT_ARM_TRUSTED_FIRMWARE_IMAGE ?= "bl31.bin"
 
 # A Trusted Execution Environment(TEE) is an environment for executing code,
 # in which those executing the code can have high levels of trust in the asset
 # management of that surrounding environment.
-UBOOT_FIT_TEE ?= "0"
+UBOOT_FIT_TEE ?= False
 UBOOT_FIT_TEE_IMAGE ?= "tee-raw.bin"
 
 # User specific settings
@@ -328,7 +328,7 @@ deploy_spl_dtb() {
 
 do_uboot_generate_rsa_keys() {
 	if [ "${@bb.utils.to_boolean(d.getVar('SPL_SIGN_ENABLE'), False)}" = "False" ] && [ "${@bb.utils.to_boolean(d.getVar('UBOOT_FIT_GENERATE_KEYS'), False)}" = "True" ]; then
-		bbwarn "UBOOT_FIT_GENERATE_KEYS is set to 1 eventhough SPL_SIGN_ENABLE is set to 0. The keys will not be generated as they won't be used."
+		bbwarn "UBOOT_FIT_GENERATE_KEYS is set to True eventhough SPL_SIGN_ENABLE is set to False. The keys will not be generated as they won't be used."
 	fi
 
 	if [ "${@bb.utils.to_boolean(d.getVar('SPL_SIGN_ENABLE'), False)}" = "True" ] && [ "${@bb.utils.to_boolean(d.getVar('UBOOT_FIT_GENERATE_KEYS'), False)}" = "True" ]; then
@@ -670,7 +670,7 @@ EOF
 
 	if [ "${@bb.utils.to_boolean(d.getVar('SPL_SIGN_ENABLE'), False)}" = "True" ] ; then
 		if [ "${@bb.utils.to_boolean(d.getVar('SPL_SIGN_CONF'), False)}" != "True" ] && [ "${@bb.utils.to_boolean(d.getVar('SPL_SIGN_INDIVIDUAL'), False)}" != "True" ] ; then
-			bbfatal "SPL_SIGN_ENABLE=1 requires SPL_SIGN_CONF=1 or SPL_SIGN_INDIVIDUAL=1"
+			bbfatal "SPL_SIGN_ENABLE = True requires SPL_SIGN_CONF = True or SPL_SIGN_INDIVIDUAL = True"
 		fi
 
 		if [ "${@bb.utils.to_boolean(d.getVar('SPL_SIGN_CONF'), False)}" != "True" ] ; then
@@ -678,7 +678,7 @@ EOF
 		fi
 
 		if [ "${@bb.utils.to_boolean(d.getVar('SPL_SIGN_INDIVIDUAL'), False)}" = "True" ] ; then
-			bbwarn "SPL_SIGN_INDIVIDUAL=1 is enabled for compatibility only. It is INSECURE. Individual image signatures do not replace configuration signing."
+			bbwarn "SPL_SIGN_INDIVIDUAL = True is enabled for compatibility only. It is INSECURE. Individual image signatures do not replace configuration signing."
 		fi
 
 		if [ -n "${SPL_DTB_BINARY}" ] ; then

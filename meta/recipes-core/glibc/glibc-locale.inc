@@ -15,8 +15,8 @@ INHIBIT_DEFAULT_DEPS = False
 # killer which used to effectively break i18n on machines with < 128MB RAM.
 
 # default to disabled
-ENABLE_BINARY_LOCALE_GENERATION ?= "0"
-ENABLE_BINARY_LOCALE_GENERATION:pn-nativesdk-glibc-locale = "1"
+ENABLE_BINARY_LOCALE_GENERATION ?= False
+ENABLE_BINARY_LOCALE_GENERATION:pn-nativesdk-glibc-locale = True
 
 #enable locale generation on these arches
 # BINARY_LOCALE_ARCHES is a space separated list of regular expressions
@@ -24,7 +24,7 @@ BINARY_LOCALE_ARCHES ?= "arc arm.* aarch64 i[3-6]86 x86_64 powerpc mips mips64 r
 
 # set "1" to use cross-localedef for locale generation
 # set "0" for qemu emulation of native localedef for locale generation
-LOCALE_GENERATION_WITH_CROSS-LOCALEDEF = "1"
+LOCALE_GENERATION_WITH_CROSS-LOCALEDEF = True
 
 PROVIDES = "virtual/libc-locale"
 

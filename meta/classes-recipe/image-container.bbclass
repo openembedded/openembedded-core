@@ -17,7 +17,7 @@ python __anonymous() {
               'Unless a particular kernel is needed, using linux-dummy will ' \
               'prevent a kernel from being built, which can reduce ' \
               'build times. If you don\'t want to use "linux-dummy", set ' \
-              '"IMAGE_CONTAINER_NO_DUMMY" to "1".'
+              '"IMAGE_CONTAINER_NO_DUMMY" to True.'
 
         # Raising skip recipe was Paul's clever idea. It causes the error to
         # only be shown for the recipes actually requested to build, rather

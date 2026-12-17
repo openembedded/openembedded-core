@@ -25,8 +25,8 @@ do_configure () {
 	:
 }
 
-NO32LIBS ??= "1"
-NO32LIBS:class-nativesdk = "1"
+NO32LIBS ??= True
+NO32LIBS:class-nativesdk = True
 
 PSEUDO_EXTRA_OPTS ?= "--enable-force-async --without-passwd-fallback --enable-epoll --enable-xattr"
 
@@ -69,7 +69,7 @@ maybe_make32() {
 		fi
 	else
 		bbnote "Building/installing only 64-bit libpseudo.so for ${PN}."
-		bbnote "If you need to run 32-bit executables, ensure that NO32LIBS is set to 0."
+		bbnote "If you need to run 32-bit executables, ensure that NO32LIBS is set to False."
 	fi
 }
 maybe_make32[vardepsexclude] = "SITEINFO_BITS"

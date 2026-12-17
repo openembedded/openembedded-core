@@ -19,7 +19,7 @@ BUILDHISTORY_DIR_PACKAGE = "${BUILDHISTORY_DIR}/packages/${MULTIMACH_TARGET_SYS}
 BUILDHISTORY_DIR_SDK = "${BUILDHISTORY_DIR}/sdk/${SDK_NAME}${SDK_EXT}/${IMAGE_BASENAME}"
 BUILDHISTORY_IMAGE_FILES ?= "/etc/passwd /etc/group"
 BUILDHISTORY_SDK_FILES ?= "conf/local.conf conf/bblayers.conf conf/auto.conf conf/locked-sigs.inc conf/devtool.conf"
-BUILDHISTORY_COMMIT ?= "1"
+BUILDHISTORY_COMMIT ?= True
 BUILDHISTORY_COMMIT_AUTHOR ?= "buildhistory <buildhistory@${DISTRO}>"
 BUILDHISTORY_PUSH_REPO ?= ""
 BUILDHISTORY_TAG ?= "build"
@@ -855,7 +855,7 @@ python buildhistory_eventhandler() {
                 stop=time.time()
                 bb.note("Writing buildhistory took: %s seconds" % round(stop-start))
             else:
-                bb.note("No commit since BUILDHISTORY_COMMIT != '1'")
+                bb.note("No commit since BUILDHISTORY_COMMIT is not True")
 }
 
 addhandler buildhistory_eventhandler

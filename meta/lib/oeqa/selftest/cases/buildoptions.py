@@ -22,7 +22,7 @@ class ImageOptionsTests(OESelftestTestCase):
         if image_pkgtype != 'rpm':
             self.skipTest('Not using RPM as main package format')
         bitbake("-c clean core-image-minimal")
-        self.write_config('INC_RPM_IMAGE_GEN = "1"')
+        self.write_config('INC_RPM_IMAGE_GEN = True')
         self.append_config('IMAGE_FEATURES += "ssh-server-openssh"')
         bitbake("core-image-minimal")
         log_data_file = os.path.join(get_bb_var("WORKDIR", "core-image-minimal"), "temp/log.do_rootfs")

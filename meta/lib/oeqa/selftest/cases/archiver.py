@@ -190,7 +190,7 @@ class Archiver(OESelftestTestCase):
 
         features = 'INHERIT += "archiver"\n'
         features += 'ARCHIVER_MODE[src] = "original"\n'
-        features += 'BB_GIT_SHALLOW = "1"\n'
+        features += 'BB_GIT_SHALLOW = True\n'
         features += 'BB_GENERATE_SHALLOW_TARBALLS = True\n'
         features += 'DL_DIR = "${TOPDIR}/downloads-shallow"\n'
         self.write_config(features)
@@ -354,7 +354,7 @@ class Archiver(OESelftestTestCase):
         features += 'ARCHIVER_MODE[mirror] = "combined"\n'
         features += 'BB_GENERATE_MIRROR_TARBALLS = True\n'
         features += 'COPYLEFT_LICENSE_INCLUDE = "*"\n'
-        features += 'BB_GIT_SHALLOW = "1"\n'
+        features += 'BB_GIT_SHALLOW = True\n'
         features += 'BB_GENERATE_SHALLOW_TARBALLS = True\n'
         features += 'DL_DIR = "${TOPDIR}/downloads-shallow"\n'
         self.write_config(features)

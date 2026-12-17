@@ -11,7 +11,7 @@ SRC_URI = "git://gn.googlesource.com/gn;protocol=https;branch=main \
 SRCREV = "7a47910abe409c182157155f733ce531710787b0"
 PV = "0+git"
 
-BB_GIT_SHALLOW = ""
+BB_GIT_SHALLOW = False
 
 B = "${WORKDIR}/build"
 

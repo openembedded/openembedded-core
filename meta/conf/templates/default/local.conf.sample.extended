@@ -35,14 +35,14 @@
 # packages at build time using qemu-native. Disabling it (by setting it to 0)
 # will save some build time at the expense of breaking i18n on devices with
 # less than 128MB RAM.
-#ENABLE_BINARY_LOCALE_GENERATION = "1"
+#ENABLE_BINARY_LOCALE_GENERATION = True
 
 # If GLIBC_SPLIT_LC_PACKAGES is set to a non-zero value, convert
 # glibc-binary-localedata-XX-YY to be a meta package depending on
 # glibc-binary-localedata-XX-YY-lc-address and so on. This enables
 # saving quite some space if someone doesn't need LC_COLLATE for
 # example.
-#GLIBC_SPLIT_LC_PACKAGES = "1"
+#GLIBC_SPLIT_LC_PACKAGES = True
 
 # Set GLIBC_GENERATE_LOCALES to the locales you wish to generate should you not
 # wish to perform the time-consuming step of generating all LIBC locales.
@@ -125,7 +125,7 @@
 #
 # Default is to not build 32 bit libs on 64 bit systems, uncomment this
 # if you need the 32 bits libs
-#NO32LIBS = "0"
+#NO32LIBS = False
 
 # Uncomment the following lines to enable multilib builds
 #require conf/multilib.conf
@@ -163,10 +163,10 @@
 
 # Incremental rpm image generation, the rootfs would be totally removed
 # and re-created in the second generation by default, but with
-# INC_RPM_IMAGE_GEN = "1", the rpm based rootfs would be kept, and will
+# INC_RPM_IMAGE_GEN = True, the rpm based rootfs would be kept, and will
 # do update(remove/add some pkgs) on it.  NOTE: This is not suggested
 # when you want to create a productive rootfs
-#INC_RPM_IMAGE_GEN = "1"
+#INC_RPM_IMAGE_GEN = True
 
 # This is a list of packages that require a commercial license to ship
 # product. If shipped as part of an image these packages may have
@@ -334,7 +334,7 @@
 # shared webhosting service or transferred to a Windows machine which may have
 # problems with directories containing multiple thousands of files.
 #
-# If the IPK_HIERARCHICAL_FEED variable is set to "1", packages will be split
+# If the IPK_HIERARCHICAL_FEED variable is set to True, packages will be split
 # between subdirectories in a similar way to how Debian package feeds are
 # organised. In the hierarchical feed, package files are written to
 # <outdir>/<arch>/<pkg_prefix>/<pkg_subdir>, where pkg_prefix is the first
@@ -348,7 +348,7 @@
 # If IPK_HIERARCHICAL_FEED is unset or set to any other value, the traditional
 # feed layout is used where package files are placed in <outdir>/<arch>/.
 #
-#IPK_HIERARCHICAL_FEED = "1"
+#IPK_HIERARCHICAL_FEED = True
 #
 
 #

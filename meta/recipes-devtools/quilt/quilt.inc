@@ -20,7 +20,7 @@ SRC_URI[sha256sum] = "555ddffde22da3c86d1caf5a9c1fb8a152ac2b84730437bd39cc08849c
 
 inherit autotools-brokensep ptest
 
-INHIBIT_AUTOTOOLS_DEPS:class-native = "1"
+INHIBIT_AUTOTOOLS_DEPS:class-native = True
 PATCHTOOL:class-native = "patch"
 
 CLEANBROKEN = True

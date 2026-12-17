@@ -15,7 +15,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=de10de48642ab74318e893a61105afbb \
 SECTION = "base"
 
 # Whether to split the suid apps into a seperate binary
-BUSYBOX_SPLIT_SUID ?= "1"
+BUSYBOX_SPLIT_SUID ?= True
 
 CFLAGS:append:toolchain-clang = " -DBB_GLOBAL_CONST=''"
 export EXTRA_CFLAGS = "${CFLAGS}"
