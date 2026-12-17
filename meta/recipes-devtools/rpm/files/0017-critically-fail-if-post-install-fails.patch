@@ -1,4 +1,4 @@
-From 390841ea7870408826fbddacf50f07a70778a22b Mon Sep 17 00:00:00 2001
+From 67a3c97c9ac652e52d14b590e16132bc3ef4ee8c Mon Sep 17 00:00:00 2001
 From: Adam Duskett <adam.duskett@amarulasolutions.com>
 Date: Thu, 30 Jul 2026 12:48:24 +0200
 Subject: [PATCH] critically fail if post-install fails
@@ -17,7 +17,7 @@ Signed-off-by: Adam Duskett <adam.duskett@amarulasolutions.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/lib/rpmscript.cc b/lib/rpmscript.cc
-index 97bd8da62..a354d944c 100644
+index e7db4c659..315a7e43a 100644
 --- a/lib/rpmscript.cc
 +++ b/lib/rpmscript.cc
 @@ -60,7 +60,7 @@ static const struct scriptInfo_s scriptInfo[] = {
@@ -29,6 +29,3 @@ index 97bd8da62..a354d944c 100644
      { RPMSCRIPT_POSTUN, "postun", 0,
  	RPMTAG_POSTUN, RPMTAG_POSTUNPROG, RPMTAG_POSTUNFLAGS,
  	0, },
--- 
-2.55.0
-

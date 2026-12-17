@@ -1,4 +1,4 @@
-From b956b03412ff099c7bf2858ece95f856ebbb10f5 Mon Sep 17 00:00:00 2001
+From c1e6d83ae49cb63aa3b0c2bacfacaf0466a16b8a Mon Sep 17 00:00:00 2001
 From: Sumanth Gavini <sumanth.gavini@windriver.com>
 Date: Thu, 19 Nov 2026 13:44:22 +0000
 Subject: [PATCH] lib/headerfmt.cc: Remove format module
@@ -37,6 +37,3 @@ index a188d052b..132cb02da 100644
  
  	rasprintf(&tval, fmtbuf.c_str(), val);
  	free(val);
--- 
-2.54.0
-

@@ -45,7 +45,7 @@ SRC_URI = "git://github.com/rpm-software-management/rpm;protocol=https;branch=rp
            "
 
 PE = "1"
-SRCREV = "f832c7e69945248dd5bcfcacfd10c176ee300fa2"
+SRCREV = "2522d6d20aea9e2e3c9ea12c6f1e4ab8410b125f"
 
 DEPENDS = "lua libgcrypt file popt xz bzip2 elfutils python3 sqlite3 zstd scdoc-native"
 DEPENDS:append:class-native = " file-replacement-native"
