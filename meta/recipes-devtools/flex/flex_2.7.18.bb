@@ -14,7 +14,6 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=2bd5c4986acf2ffb98ed66dc59d8e967 \
 
 SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/flex-${PV}.tar.gz \
            file://run-ptest \
-           file://0001-tests-add-a-target-for-building-tests-without-runnin.patch \
            file://0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch \
            "
 
@@ -56,7 +55,7 @@ RDEPENDS:${PN} += "m4"
 RDEPENDS:${PN}-ptest += "bash gawk make"
 
 do_compile_ptest() {
-	oe_runmake -C ${B}/tests buildtests
+	oe_runmake -C ${B}/tests $(makefile-getvar ${B}/tests/Makefile TESTS)
 }
 
 do_install_ptest() {
