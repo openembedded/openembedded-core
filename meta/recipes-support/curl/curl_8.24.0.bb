@@ -122,10 +122,9 @@ do_install_ptest() {
 	cp ${S}/tests/*.p[lmy] ${D}${PTEST_PATH}/tests/
 
 	install -d ${D}${PTEST_PATH}/tests/libtest
-	for name in $(makefile-getvar ${B}/tests/libtest/Makefile noinst_PROGRAMS noinst_LTLIBRARIES); do
+	for name in $(makefile-getvar ${B}/tests/libtest/Makefile noinst_PROGRAMS); do
 		${B}/libtool --mode=install install ${B}/tests/libtest/$name ${D}${PTEST_PATH}/tests/libtest
 	done
-	rm -f ${D}${PTEST_PATH}/tests/libtest/libhostname.la
 
 	install -d ${D}${PTEST_PATH}/tests/server
 	for name in $(makefile-getvar ${B}/tests/server/Makefile noinst_PROGRAMS); do
