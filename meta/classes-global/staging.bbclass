@@ -502,15 +502,15 @@ python extend_recipe_sysroot() {
         c = setscenedeps[dep].pn
         if c not in installed:
             continue
-        taskhash = setscenedeps[dep].taskhash
-        taskmanifest = depdir + "/" + c + "." + taskhash
+        unihash = setscenedeps[dep].unihash
+        taskmanifest = depdir + "/" + c + "." + unihash
 
         if os.path.exists(depdir + "/" + c):
             lnk = os.readlink(depdir + "/" + c)
-            if lnk == c + "." + taskhash and os.path.exists(depdir + "/" + c + ".complete"):
+            if lnk == c + "." + unihash and os.path.exists(depdir + "/" + c + ".complete"):
                 continue
             else:
-                bb.note("%s exists in sysroot, but is stale (%s vs. %s), removing." % (c, lnk, c + "." + taskhash))
+                bb.note("%s exists in sysroot, but is stale (%s vs. %s), removing." % (c, lnk, c + "." + unihash))
                 sstate_clean_manifest(depdir + "/" + lnk, d, canrace=True, prefix=workdir)
                 os.unlink(depdir + "/" + c)
                 if os.path.lexists(depdir + "/" + c + ".complete"):
@@ -524,18 +524,18 @@ python extend_recipe_sysroot() {
         c = setscenedeps[dep].pn
         if c not in installed:
             continue
-        taskhash = setscenedeps[dep].taskhash
-        taskmanifest = depdir + "/" + c + "." + taskhash
+        unihash = setscenedeps[dep].unihash
+        taskmanifest = depdir + "/" + c + "." + unihash
 
         if os.path.exists(depdir + "/" + c):
             lnk = os.readlink(depdir + "/" + c)
-            if lnk == c + "." + taskhash and os.path.exists(depdir + "/" + c + ".complete"):
+            if lnk == c + "." + unihash and os.path.exists(depdir + "/" + c + ".complete"):
                 msg_exists.append(c)
                 continue
 
         msg_adding.append(c)
 
-        os.symlink(c + "." + taskhash, depdir + "/" + c)
+        os.symlink(c + "." + unihash, depdir + "/" + c)
 
         manifest, d2 = oe.sstatesig.find_sstate_manifest(c, setscenedeps[dep].fn, "populate_sysroot", d, multilibs)
         if d2 is not d:
