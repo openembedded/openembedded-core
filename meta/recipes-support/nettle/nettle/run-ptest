@@ -6,29 +6,19 @@ failed=0
 all=0
 
 for f in *-test; do
-    case "$f" in
-        "sha1-huge-test")
-            echo "SKIP: $f (long run time)"
+    "./$f"
+    case "$?" in
+        0)
+            echo "PASS: $f"
+            all=$((all + 1))
             ;;
-        "symbols-test")
-            echo "SKIP: $f (needs static libraries)"
+        77)
+            echo "SKIP: $f"
             ;;
         *)
-            "./$f"
-            case "$?" in
-                0)
-                    echo "PASS: $f"
-                    all=$((all + 1))
-                    ;;
-                77)
-                    echo "SKIP: $f"
-                    ;;
-                *)
-                    echo "FAIL: $f"
-                    failed=$((failed + 1))
-                    all=$((all + 1))
-                    ;;
-            esac
+            echo "FAIL: $f"
+            failed=$((failed + 1))
+            all=$((all + 1))
             ;;
     esac
 done

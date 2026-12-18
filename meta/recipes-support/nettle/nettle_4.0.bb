@@ -23,7 +23,7 @@ SRC_URI[sha256sum] = "3addbc00da01846b232fb3bc453538ea5468da43033f21bb345cb1e907
 
 UPSTREAM_CHECK_REGEX = "nettle-(?P<pver>\d+(\.\d+)+)\.tar"
 
-inherit autotools ptest multilib_header lib_package
+inherit autotools ptest ptest-skip-executable multilib_header lib_package
 
 EXTRA_OECONF = "--disable-openssl --enable-ld-version-script"
 # configure checks for the OpenSSL headers even with --disable-openssl,
@@ -63,5 +63,9 @@ do_install_ptest() {
 }
 
 RDEPENDS:${PN}-ptest += "${PN}-bin"
+
+PTEST_SKIP_EXECUTABLE_BASEDIR = "${PTEST_PATH}/testsuite"
+PTEST_SKIP_EXECUTABLE[sha1-huge-test] = "Long run time"
+PTEST_SKIP_EXECUTABLE[symbols-test] = "Needs static libraries"
 
 BBCLASSEXTEND = "native nativesdk"
