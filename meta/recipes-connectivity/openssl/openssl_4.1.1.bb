@@ -216,7 +216,6 @@ OPENSSL_PTEST_SKIP ?= ""
 OPENSSL_PTEST_SKIP:append:libc-musl = " -test_threads"
 
 PTEST_BUILD_HOST_FILES += "configdata.pm"
-PTEST_BUILD_HOST_PATTERN = "perl_version ="
 do_install_ptest() {
 	install -m644 ${S}/Configure ${B}/configdata.pm ${D}${PTEST_PATH}
 	cp -rf ${S}/Configurations ${S}/external ${D}${PTEST_PATH}/
