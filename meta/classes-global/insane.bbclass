@@ -1286,7 +1286,7 @@ python do_package_qa () {
     taskdepdata = d.getVar("BB_TASKDEPDATA", False)
     taskdeps = set()
     for dep in taskdepdata:
-        taskdeps.add(taskdepdata[dep][0])
+        taskdeps.add(taskdepdata[dep].pn)
 
     for package in packages:
         skip = set((d.getVar('INSANE_SKIP') or "").split() +

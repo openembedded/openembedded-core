@@ -131,8 +131,8 @@ python cross_add_do_populate_sysroot_deps () {
     taskdepdata = d.getVar("BB_TASKDEPDATA", False)
     pn = d.getVar("PN")
     deps = {
-        dep[0]:dep[6] for dep in taskdepdata.values() if
-            dep[1] == current_task and dep[0] != pn
+        dep.pn:dep.unihash for dep in taskdepdata.values() if
+            dep.taskname == current_task and dep.pn != pn
     }
 
     d.setVar("HASHEQUIV_EXTRA_SIGDATA", "\n".join("%s: %s" % (k, deps[k]) for k in sorted(deps.keys())))
