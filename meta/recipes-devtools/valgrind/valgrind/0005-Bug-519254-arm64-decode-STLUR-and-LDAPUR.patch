@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 0125320cabfb2cb6fb27099b575de36f9a1d160d Mon Sep 17 00:00:00 2001
 From: Tyler Baker <tyler.baker@oss.qualcomm.com>
 Date: Thu, 3 Dec 2026 00:23:56 +0000
-Subject: [PATCH 2/2] Bug 519254 - arm64: decode STLUR and LDAPUR
+Subject: [PATCH] Bug 519254 - arm64: decode STLUR and LDAPUR
 
 With RETAA and RETAB decoded, the same ld.so dies next on an FEAT_LRCPC2
 unscaled-offset store-release:
@@ -38,7 +38,7 @@ Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
  create mode 100644 none/tests/arm64/lrcpc2.vgtest
 
 diff --git a/VEX/priv/guest_arm64_toIR.c b/VEX/priv/guest_arm64_toIR.c
-index 048b68b6b..9d995371f 100644
+index 048b68b..9d99537 100644
 --- a/VEX/priv/guest_arm64_toIR.c
 +++ b/VEX/priv/guest_arm64_toIR.c
 @@ -7096,6 +7096,52 @@ Bool dis_ARM64_load_store(/*MB_OUT*/DisResult* dres, UInt insn,
@@ -95,7 +95,7 @@ index 048b68b6b..9d995371f 100644
        prefetch operation) which are not allowed by the documentation.
        This should be looked into. */
 diff --git a/none/tests/arm64/Makefile.am b/none/tests/arm64/Makefile.am
-index b7b48f775..1f50f9097 100644
+index b7b48f7..1f50f90 100644
 --- a/none/tests/arm64/Makefile.am
 +++ b/none/tests/arm64/Makefile.am
 @@ -25,6 +25,7 @@ EXTRA_DIST = \
@@ -116,7 +116,7 @@ index b7b48f775..1f50f9097 100644
  if BUILD_ARMV8_CRC_TESTS
 diff --git a/none/tests/arm64/lrcpc2.c b/none/tests/arm64/lrcpc2.c
 new file mode 100644
-index 000000000..f753b8261
+index 0000000..f753b82
 --- /dev/null
 +++ b/none/tests/arm64/lrcpc2.c
 @@ -0,0 +1,77 @@
@@ -199,7 +199,7 @@ index 000000000..f753b8261
 +}
 diff --git a/none/tests/arm64/lrcpc2.stdout.exp b/none/tests/arm64/lrcpc2.stdout.exp
 new file mode 100644
-index 000000000..d7fd42388
+index 0000000..d7fd423
 --- /dev/null
 +++ b/none/tests/arm64/lrcpc2.stdout.exp
 @@ -0,0 +1,14 @@
@@ -219,7 +219,7 @@ index 000000000..d7fd42388
 +stlur/ldapur [sp, #8]    fedcba9876543210
 diff --git a/none/tests/arm64/lrcpc2.vgtest b/none/tests/arm64/lrcpc2.vgtest
 new file mode 100644
-index 000000000..eb6216772
+index 0000000..eb62167
 --- /dev/null
 +++ b/none/tests/arm64/lrcpc2.vgtest
 @@ -0,0 +1,2 @@

@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 0b3a2d8b5ea58def6c5b91d81117b7b9c625e556 Mon Sep 17 00:00:00 2001
 From: Tyler Baker <tyler.baker@oss.qualcomm.com>
 Date: Thu, 3 Dec 2026 07:43:46 +0000
-Subject: [PATCH 1/2] Bug 519254 - arm64: decode RETAA and RETAB
+Subject: [PATCH] Bug 519254 - arm64: decode RETAA and RETAB
 
 With -mbranch-protection=pac-ret and Armv8.3-A or later, GCC returns
 through RETAA or RETAB instead of AUTIASP; RET. OpenEmbedded builds
@@ -41,7 +41,7 @@ Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
  create mode 100644 none/tests/arm64/pac_ret.vgtest
 
 diff --git a/VEX/priv/guest_arm64_toIR.c b/VEX/priv/guest_arm64_toIR.c
-index a4770b86e..048b68b6b 100644
+index a4770b8..048b68b 100644
 --- a/VEX/priv/guest_arm64_toIR.c
 +++ b/VEX/priv/guest_arm64_toIR.c
 @@ -7476,6 +7476,20 @@ Bool dis_ARM64_branch_etc(/*MB_OUT*/DisResult* dres, UInt insn,
@@ -66,7 +66,7 @@ index a4770b86e..048b68b6b 100644
     /* sf 011 010 1 imm19 Rt   CBNZ Xt|Wt, (PC + sxTo64(imm19 << 2))
        sf 011 010 0 imm19 Rt   CBZ  Xt|Wt, (PC + sxTo64(imm19 << 2))
 diff --git a/none/tests/arm64/Makefile.am b/none/tests/arm64/Makefile.am
-index 3d31aa08c..b7b48f775 100644
+index 3d31aa0..b7b48f7 100644
 --- a/none/tests/arm64/Makefile.am
 +++ b/none/tests/arm64/Makefile.am
 @@ -25,6 +25,7 @@ EXTRA_DIST = \
@@ -89,7 +89,7 @@ index 3d31aa08c..b7b48f775 100644
    check_PROGRAMS += crc32
 diff --git a/none/tests/arm64/pac_ret.c b/none/tests/arm64/pac_ret.c
 new file mode 100644
-index 000000000..c489974db
+index 0000000..c489974
 --- /dev/null
 +++ b/none/tests/arm64/pac_ret.c
 @@ -0,0 +1,36 @@
@@ -131,7 +131,7 @@ index 000000000..c489974db
 +}
 diff --git a/none/tests/arm64/pac_ret.stdout.exp b/none/tests/arm64/pac_ret.stdout.exp
 new file mode 100644
-index 000000000..29567877e
+index 0000000..2956787
 --- /dev/null
 +++ b/none/tests/arm64/pac_ret.stdout.exp
 @@ -0,0 +1,2 @@
@@ -139,7 +139,7 @@ index 000000000..29567877e
 +retab 42
 diff --git a/none/tests/arm64/pac_ret.vgtest b/none/tests/arm64/pac_ret.vgtest
 new file mode 100644
-index 000000000..dbdab8e09
+index 0000000..dbdab8e
 --- /dev/null
 +++ b/none/tests/arm64/pac_ret.vgtest
 @@ -0,0 +1,2 @@

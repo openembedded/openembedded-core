@@ -29,7 +29,7 @@ SRC_URI = "https://sourceware.org/pub/valgrind/valgrind-${PV}.tar.bz2 \
            file://0005-Bug-519254-arm64-decode-STLUR-and-LDAPUR.patch \
            "
 
-SRC_URI[sha256sum] = "9f7a18d128f05d3a80fea53e6953f34aad7200a425ceaee46099a8a798a7dd9c"
+SRC_URI[sha256sum] = "7e3b7a78a2a98bb66152568307c6ada34fa792f5a284d4b684b8dabae508edcb"
 UPSTREAM_CHECK_REGEX = "valgrind-(?P<pver>\d+(\.\d+)+)\.tar"
 
 COMPATIBLE_HOST = '(i.86|x86_64|arm|aarch64|mips|powerpc|powerpc64|riscv64).*-linux'
