@@ -23,14 +23,15 @@ SRC_URI = "${GNUPG_MIRROR}/libgcrypt/libgcrypt-${PV}.tar.bz2 \
            file://0004-tests-Makefile.am-fix-undefined-reference-to-pthread.patch \
            file://0001-tests-Fix-link-errors-for-t-thread-local.patch \
            file://no-native-gpg-error.patch \
-           file://no-bench-slope.patch \
            file://run-ptest \
            "
 SRC_URI[sha256sum] = "e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd"
 
 BINCONFIG = "${bindir}/libgcrypt-config"
 
-inherit autotools texinfo binconfig-disabled pkgconfig ptest upstream-stable-release-point
+inherit autotools texinfo binconfig-disabled pkgconfig ptest ptest-skip-executable upstream-stable-release-point
+
+PTEST_SKIP_EXECUTABLE[bench-slope] = "Aborts intermittently on the autobuilder"
 
 require recipes-support/gnupg/drop-unknown-suffix.inc
 
