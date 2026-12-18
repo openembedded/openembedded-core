@@ -505,7 +505,7 @@ def create_packages_dir(d, subrepo_dir, deploydir, taskname, filterbydependencie
     start = None
     for dep in taskdepdata:
         data = taskdepdata[dep]
-        if data[1] == mytaskname and data[0] == pn:
+        if data.taskname == mytaskname and data.pn == pn:
             start = dep
             break
     if start is None:
@@ -521,8 +521,8 @@ def create_packages_dir(d, subrepo_dir, deploydir, taskname, filterbydependencie
     while start:
         next = []
         for dep2 in start:
-            for dep in taskdepdata[dep2][3]:
-                if include_self or taskdepdata[dep][0] != pn:
+            for dep in taskdepdata[dep2].deps:
+                if include_self or taskdepdata[dep].pn != pn:
                     if "do_" + taskname in dep:
                         pkgdeps.add(dep)
                 elif dep not in seen:
@@ -531,10 +531,10 @@ def create_packages_dir(d, subrepo_dir, deploydir, taskname, filterbydependencie
         start = next
 
     for dep in pkgdeps:
-        c = taskdepdata[dep][0]
-        manifest, d2 = oe.sstatesig.find_sstate_manifest(c, taskdepdata[dep][2], taskname, d, multilibs)
+        c = taskdepdata[dep].pn
+        manifest, d2 = oe.sstatesig.find_sstate_manifest(c, taskdepdata[dep].fn, taskname, d, multilibs)
         if not manifest:
-            bb.fatal("No manifest generated from: %s in %s" % (c, taskdepdata[dep][2]))
+            bb.fatal("No manifest generated from: %s in %s" % (c, taskdepdata[dep].fn))
         if not os.path.exists(manifest):
             continue
         with open(manifest, "r") as f:

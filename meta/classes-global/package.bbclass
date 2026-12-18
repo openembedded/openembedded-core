@@ -255,8 +255,8 @@ python package_get_auto_pr() {
         if d.getVar("BB_RUNTASK") != "do_package":
             taskdepdata = d.getVar("BB_TASKDEPDATA", False)
             for dep in taskdepdata:
-                if taskdepdata[dep][1] == "do_package" and taskdepdata[dep][0] == pn:
-                    return taskdepdata[dep][6]
+                if taskdepdata[dep].taskname == "do_package" and taskdepdata[dep].pn == pn:
+                    return taskdepdata[dep].unihash
         return None
 
     # Support per recipe PRSERV_HOST
@@ -283,7 +283,7 @@ python package_get_auto_pr() {
         bb.warn('Task %s requested do_package unihash, but it was not available.' % d.getVar('BB_RUNTASK'))
         #taskdepdata = d.getVar("BB_TASKDEPDATA", False)
         #for dep in taskdepdata:
-        #    bb.warn('%s:%s = %s' % (taskdepdata[dep][0], taskdepdata[dep][1], taskdepdata[dep][6]))
+        #    bb.warn('%s:%s = %s' % (taskdepdata[dep].pn, taskdepdata[dep].taskname, taskdepdata[dep].unihash))
         return
 
     if d.getVar('PRSERV_LOCKDOWN'):

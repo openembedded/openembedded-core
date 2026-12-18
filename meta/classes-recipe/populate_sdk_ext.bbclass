@@ -55,9 +55,9 @@ def get_sdk_install_targets(d, images_only=False):
         tasklist = bb.build.tasksbetween('do_image_complete', 'do_build', d)
         tasklist.remove('do_build')
         for v in depd.values():
-            if v[1] in tasklist:
-                if v[0] not in sdk_install_targets:
-                    sdk_install_targets += ' {}'.format(v[0])
+            if v.taskname in tasklist:
+                if v.pn not in sdk_install_targets:
+                    sdk_install_targets += ' {}'.format(v.pn)
 
     if not images_only:
         if bb.utils.to_boolean(d.getVar('SDK_INCLUDE_PKGDATA'), False):
