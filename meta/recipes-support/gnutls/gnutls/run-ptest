@@ -29,46 +29,6 @@ rjob() {
     esac
 }
 
-is_disallowed() {
-    # grep -w treats '-' as a word boundary, so tests whose names also appear in
-    # others e.g. "mini-dtls-hello-verify" in "mini-dtls-hello-verify-48" are
-    # unintentionally skipped as well. Make it more precise by checking if
-    # test_disallowlist is in '<anything> <test_case> <anything>' for each test
-    # case, which should also be faster than running grep or another process
-    # each time.
-    case " ${test_disallowlist} " in
-    *" $1 "*) return 0 ;;
-    esac
-    return 1
-}
-
-# TODO
-# This list should probably be in a external file
-# Testcases defined here either take very long time (dtls-stress)
-# or are dependent on local files (certs, etc) in local file system
-# currently not exported to target.
-
-test_disallowlist=""
-test_disallowlist="${test_disallowlist} @EXTRA_TEST_DISALLOWLIST@"
-test_disallowlist="${test_disallowlist} compress-cert-conf"
-test_disallowlist="${test_disallowlist} dtls-stress"
-test_disallowlist="${test_disallowlist} handshake-large-cert"
-test_disallowlist="${test_disallowlist} id-on-xmppAddr"
-test_disallowlist="${test_disallowlist} mini-dtls-hello-verify-48"
-test_disallowlist="${test_disallowlist} mini-x509-cas"
-test_disallowlist="${test_disallowlist} pkcs12_simple"
-test_disallowlist="${test_disallowlist} protocol-set-allowlist"
-test_disallowlist="${test_disallowlist} psk-file"
-test_disallowlist="${test_disallowlist} rawpk-api"
-test_disallowlist="${test_disallowlist} set_pkcs12_cred"
-test_disallowlist="${test_disallowlist} system-override-curves-allowlist"
-test_disallowlist="${test_disallowlist} system-override-hash"
-test_disallowlist="${test_disallowlist} system-override-sig"
-test_disallowlist="${test_disallowlist} system-override-sig-tls"
-test_disallowlist="${test_disallowlist} system-prio-file"
-test_disallowlist="${test_disallowlist} tls12-ffdhe"
-test_disallowlist="${test_disallowlist} x509cert-tl"
-
 LOG=${PWD}/tests.log
 cd tests
 max_njobs=$(grep -c ^processor /proc/cpuinfo)
@@ -79,9 +39,6 @@ set +e
 for t in *; do
     [ -x $t ] || continue
     [ -f $t ] || continue
-
-    is_disallowed ${t}
-    [ $? -eq 0 ] && continue
 
     rjob ${t} ${LOG} &
     one=1

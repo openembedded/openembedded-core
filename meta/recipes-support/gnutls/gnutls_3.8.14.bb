@@ -26,7 +26,7 @@ SRC_URI = "https://www.gnupg.org/ftp/gcrypt/gnutls/v${SHRT_VER}/gnutls-${PV}.tar
 
 SRC_URI[sha256sum] = "7e2d258071f5db9620aa7ff34259331d004f7beafa3eb18560cfaf60acfbf02a"
 
-inherit autotools texinfo pkgconfig gettext lib_package gtk-doc ptest
+inherit autotools texinfo pkgconfig gettext lib_package gtk-doc ptest ptest-skip-executable
 
 PACKAGECONFIG ??= "libidn ${@bb.utils.filter('DISTRO_FEATURES', 'seccomp', d)}"
 PACKAGECONFIG:append:class-native = " p11-kit"
@@ -85,23 +85,42 @@ do_install:append:class-target() {
         fi
 }
 
-EXTRA_TEST_DISALLOWLIST ?= ""
+PTEST_SKIP_EXECUTABLE_BASEDIR = "${PTEST_PATH}/tests"
 
-EXTRA_TEST_DISALLOWLIST:riscv64 = "\
-    dtls-rehandshake-anon \
-    dtls-rehandshake-cert \
-    dtls-rehandshake-cert-2 \
-    mini-loss-time \
-    mini-record-2 \
-    record-retvals \
-    rng-op-key \
-    rng-op-nonce \
-    rng-op-random \
-"
+# Need test data files from the source tree
+PTEST_SKIP_EXECUTABLE[handshake-large-cert] = "Needs test data files"
+PTEST_SKIP_EXECUTABLE[id-on-xmppAddr] = "Needs test data files"
+PTEST_SKIP_EXECUTABLE[mini-x509-cas] = "Needs test data files"
+PTEST_SKIP_EXECUTABLE[pkcs12_simple] = "Needs test data files"
+PTEST_SKIP_EXECUTABLE[psk-file] = "Needs test data files"
+PTEST_SKIP_EXECUTABLE[rawpk-api] = "Needs test data files"
+PTEST_SKIP_EXECUTABLE[set_pkcs12_cred] = "Needs test data files"
+PTEST_SKIP_EXECUTABLE[system-prio-file] = "Needs test data files"
+PTEST_SKIP_EXECUTABLE[x509cert-tl] = "Needs test data files"
 
-do_install_ptest_base:append() {
-    sed -i 's:@EXTRA_TEST_DISALLOWLIST@:${EXTRA_TEST_DISALLOWLIST}:g' ${D}${PTEST_PATH}/run-ptest
-}
+# Only run upstream from wrapper scripts
+PTEST_SKIP_EXECUTABLE[compress-cert-conf] = "Needs a wrapper script and brotli"
+PTEST_SKIP_EXECUTABLE[protocol-set-allowlist] = "Needs a wrapper script"
+PTEST_SKIP_EXECUTABLE[system-override-curves-allowlist] = "Needs a wrapper script"
+PTEST_SKIP_EXECUTABLE[system-override-hash] = "Needs a wrapper script"
+PTEST_SKIP_EXECUTABLE[system-override-sig] = "Needs a wrapper script"
+PTEST_SKIP_EXECUTABLE[system-override-sig-tls] = "Needs a wrapper script"
+
+# Long run time [YOCTO #16162]
+PTEST_SKIP_EXECUTABLE[dtls-stress] = "Long run time"
+PTEST_SKIP_EXECUTABLE[mini-dtls-hello-verify-48] = "Long run time"
+PTEST_SKIP_EXECUTABLE[tls12-ffdhe] = "Long run time"
+
+# Over 60s each under QEMU on riscv64 [YOCTO #16162]
+PTEST_SKIP_EXECUTABLE[dtls-rehandshake-anon] = "${@ptest_skip_executable_if('riscv64', 'Too slow on riscv64', d)}"
+PTEST_SKIP_EXECUTABLE[dtls-rehandshake-cert] = "${@ptest_skip_executable_if('riscv64', 'Too slow on riscv64', d)}"
+PTEST_SKIP_EXECUTABLE[dtls-rehandshake-cert-2] = "${@ptest_skip_executable_if('riscv64', 'Too slow on riscv64', d)}"
+PTEST_SKIP_EXECUTABLE[mini-loss-time] = "${@ptest_skip_executable_if('riscv64', 'Too slow on riscv64', d)}"
+PTEST_SKIP_EXECUTABLE[mini-record-2] = "${@ptest_skip_executable_if('riscv64', 'Too slow on riscv64', d)}"
+PTEST_SKIP_EXECUTABLE[record-retvals] = "${@ptest_skip_executable_if('riscv64', 'Too slow on riscv64', d)}"
+PTEST_SKIP_EXECUTABLE[rng-op-key] = "${@ptest_skip_executable_if('riscv64', 'Too slow on riscv64', d)}"
+PTEST_SKIP_EXECUTABLE[rng-op-nonce] = "${@ptest_skip_executable_if('riscv64', 'Too slow on riscv64', d)}"
+PTEST_SKIP_EXECUTABLE[rng-op-random] = "${@ptest_skip_executable_if('riscv64', 'Too slow on riscv64', d)}"
 
 PACKAGES =+ "${PN}-dane ${PN}-openssl ${PN}-xx ${PN}-fips"
 
