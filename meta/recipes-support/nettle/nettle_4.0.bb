@@ -55,11 +55,18 @@ do_install_ptest() {
 
         # Install a symlink for dlopen-test
         ln -sr ${D}${libdir}/libnettle.so.*.* ${D}${PTEST_PATH}/libnettle.so
-        # These examples are needed for pkcs1-conv-test
-        install ${B}/examples/rsa-sign ${B}/examples/rsa-verify ${D}${PTEST_PATH}/testsuite/
-        # Fix build-time relative paths
-        sed -i -e 's|../tools/|${bindir}/|g' ${D}${PTEST_PATH}/testsuite/*-test
-        sed -i -e 's|../examples/|./|g' ${D}${PTEST_PATH}/testsuite/*-test
+
+        # The tools tests run ./<tool> and ../examples/rsa-*
+        install -d ${D}${PTEST_PATH}/tools ${D}${PTEST_PATH}/examples
+        cd ${B}/tools
+        for t in $(makefile-getvar Makefile TS_ALL); do
+                install ${S}/tools/$t ${D}${PTEST_PATH}/tools/
+        done
+        for t in $(makefile-getvar Makefile TARGETS); do
+                [ -e ${D}${bindir}/$t ] || bbfatal "$t is not installed in ${bindir}"
+                ln -s ${bindir}/$t ${D}${PTEST_PATH}/tools/$t
+        done
+        install ${B}/examples/rsa-sign ${B}/examples/rsa-verify ${D}${PTEST_PATH}/examples/
 }
 
 RDEPENDS:${PN}-ptest += "${PN}-bin"
