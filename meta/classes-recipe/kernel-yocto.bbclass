@@ -596,8 +596,8 @@ python do_kernel_configcheck() {
     s = d.getVar('S')
 
     # if KMETA isn't set globally by a recipe using this routine, use kgit to
-    # locate or create the meta directory. Otherwise, kconf_check is not
-    # passed a valid meta-series for processing
+    # locate or create the meta directory. The audit results are written to
+    # its cfg/ directory.
     kmeta = d.getVar("KMETA")
     if not kmeta or not os.path.exists('{}/{}'.format(s,kmeta)):
         kmeta = kernel_tools_output(['kgit', '--meta'], "configcheck failed", cwd=d.getVar('S')).rstrip()
