@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = "\
 
 DEPENDS += "git-replacement-native"
 
-SRCREV = "96a8d58bcd260f104c193a81b727818424d7b263"
+SRCREV = "f014472539e4f0499328de5143761414b80da1af"
 PV = "0.3+git"
 
 inherit native
