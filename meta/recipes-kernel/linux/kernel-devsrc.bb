@@ -481,6 +481,13 @@ kernel_devsrc_install_build() {
         sed -i 's,/usr/bin/env python2,/usr/bin/env python3,' "$ss"
         sed -i 's,/usr/bin/python$,/usr/bin/env python3,' "$ss"
     done
+
+    # v6.19+ kernels can run scripts/jobserver-exec during the build (e.g.
+    # gzip via pigz, clang LTO). It imports
+    # tools/lib/python and leaves a __pycache__ in the shared source. The
+    # .pyc files embed TMPDIR paths (buildpaths QA) and are regenerated on
+    # target, so don't ship them.
+    find $kerneldir/build -type d -name __pycache__ -prune -exec rm -rf {} +
 }
 
 # The 'source' level: the curated spine plus the files the kernel build read,
@@ -504,7 +511,8 @@ kernel_devsrc_install_source() {
 # The files of the whole source tree, NUL separated, for 'full' and
 # 'tarball'. Run from ${S}. The git metadata and kernel-meta are left out.
 kernel_devsrc_tree_files() {
-    find . -type d -name '.git*' -prune -o -type d -name '.kernel-meta' -prune -o -type f -print0
+    find . -type d -name '.git*' -prune -o -type d -name '.kernel-meta' -prune \
+        -o -type d -name __pycache__ -prune -o -type f -print0
 }
 
 # The 'full' level: the whole source tree, without the git metadata.
