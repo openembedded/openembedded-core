@@ -376,6 +376,9 @@ INSANE_SKIP:${MLPREFIX}mesa-megadriver += "dev-so"
 # OpenCL ICDs package also ship correspondig .so files, there is no -dev package
 INSANE_SKIP:libopencl-mesa += "dev-so"
 
+# Rusticl is written in Rust, see cargo_common.bbclass about the 32-bit time API
+INSANE_SKIP:append = "${@bb.utils.contains('PACKAGECONFIG', 'opencl', ' 32bit-time', '', d)}"
+
 # Fix upgrade path from mesa to mesa-megadriver
 RREPLACES:mesa-megadriver = "mesa"
 RCONFLICTS:mesa-megadriver = "mesa"
