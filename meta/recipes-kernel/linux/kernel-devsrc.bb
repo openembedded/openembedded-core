@@ -30,7 +30,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 # The flags choose what goes in the kernel-devsrc tree:
 #   build:  what is needed to build out of tree modules against the kernel
-#           ('make scripts prepare' on target). The default, and what
+#           ('make modules_prepare' on target). The default, and what
 #           kernel-devsrc has always been.
 #   source: the source needed to debug a kernel built for a specific
 #           MACHINE, see KERNELDEV_SOURCE_SPINE. No runtime dependencies,
@@ -75,7 +75,7 @@ KERNEL_BUILD_ROOT = "${nonarch_base_libdir}/modules/"
 KERNELDEV_VERSIONED_PACKAGE ?= False
 
 # The 'build' level: what is needed to build out of tree modules against the
-# kernel ('make scripts prepare' on target), and what kernel-devsrc has
+# kernel ('make modules_prepare' on target), and what kernel-devsrc has
 # always contained.
 kernel_devsrc_install_build() {
     kerneldir=${D}${KERNEL_BUILD_ROOT}${KERNEL_VERSION}
@@ -112,10 +112,9 @@ kernel_devsrc_install_build() {
         # be dealt with.
         # cp -a scripts $kerneldir/build
 
-        # although module.lds can be regenerated on target via 'make modules_prepare'
-        # there are several places where 'makes scripts prepare' is done, and that won't
-        # regenerate the file. So we copy it onto the target as a migration to using
-        # modules_prepare
+        # 'make modules_prepare' regenerates module.lds on target. It is still
+        # copied so that trees prepared with the older 'make scripts prepare'
+        # have it (v5.10+).
         cp -a --parents scripts/module.lds $kerneldir/build/ 2>/dev/null || :
 
         if [ -d arch/${ARCH}/scripts ]; then
@@ -193,7 +192,7 @@ kernel_devsrc_install_build() {
         rm $kerneldir/build/scripts/mksysmap 2>/dev/null || :
 
         # tools/include is needed by the archscripts host tools that
-        # 'make scripts prepare' rebuilds on target (e.g. x86 vdso2c) and
+        # 'make modules_prepare' rebuilds on target (e.g. x86 vdso2c) and
 	# not checked against objtool as it previously was.
         cp -a --parents tools/include/* $kerneldir/build/
 
@@ -215,7 +214,7 @@ kernel_devsrc_install_build() {
             cp -a --parents $(find tools/arch/${ARCH}/ -type f) $kerneldir/build/
         fi
 
-        # For v5.2+ when BTF is enabled, scripts prepare may rebuild the
+        # For v5.2+ when BTF is enabled, modules_prepare may rebuild the
         # resolve_btfids host tool. Copy the minimal sources it needs instead
         # of coupling this recipe to a specific kernel CONFIG_ symbol.
         cp -a --parents tools/bpf/resolve_btfids/* $kerneldir/build/ 2>/dev/null || :
@@ -610,7 +609,7 @@ KERNELDEV_BUILD_RDEPENDS += "gcc-plugins libmpc-dev"
 # 5.13+ needs grep for powerpc
 KERNELDEV_BUILD_RDEPENDS:append:powerpc = " grep"
 # With the whole tree as well ('full', or 'tarball' unpacked on target), more
-# than 'make scripts prepare' can be built: a whole kernel, modules_install,
+# than 'make modules_prepare' can be built: a whole kernel, modules_install,
 # compressed images and modules, module signing.
 KERNELDEV_FULL_BUILD_RDEPENDS = "perl kmod cpio tar gzip xz zstd lz4 openssl"
 KERNELDEV_BUILD_RDEPENDS += "${@bb.utils.contains_any('PACKAGECONFIG', 'full tarball', '${KERNELDEV_FULL_BUILD_RDEPENDS}', '', d)}"
