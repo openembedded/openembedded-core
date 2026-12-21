@@ -31,6 +31,7 @@ SRC_URI += "\
            file://migrator.patch \
            file://distributor.patch \
            file://CVE-2026-118598.patch \
+           file://CVE-2026-118599.patch \
            "
 SRC_URI[archive.sha256sum] = "458222a8694cfc914e7a2d6de9879067001a8d65e00a907d96112059c67ad446"
 
