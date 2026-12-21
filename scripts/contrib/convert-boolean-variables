@@ -146,17 +146,20 @@ FLAGS_GENERIC = (
     "[unexport]",
 )
 
-_COMMON_RE = (r"\s+"
-              r"(?P<op>[^\s]*=)"
-              r"\s+"
-              r"(\"|')(?P<val>[^\"]+)\"")
+_COMMON_RE = (r"\s*"
+              r"(?P<op>(?:\?\?|\?|:|\+|\.)?=)"
+              r"\s*"
+              r"(?P<quote>[\"'])(?P<val>[^\"']*)(?P=quote)")
 
+# Variables may have overrides, e.g. ALLOW_EMPTY:${PN} = "1"
 OLD_SYNTAX_EXACT_RE = re.compile(
-    rf"(?P<expr>{'|'.join([re.escape(expr) for expr in VARIABLES + FLAGS_SPECIFIC])})" + _COMMON_RE
+    r"\s*(?:export\s+)?"
+    rf"(?P<expr>(?:{'|'.join([re.escape(expr) for expr in VARIABLES])})(?::[^\s\[=?:+.]+)*"
+    rf"|{'|'.join([re.escape(expr) for expr in FLAGS_SPECIFIC])})" + _COMMON_RE
 )
 
 OLD_SYNTAX_FLAGS_RE = re.compile(
-    rf"(?P<expr>{'|'.join([r'[^\s]+' + re.escape(expr) for expr in FLAGS_GENERIC])})" + _COMMON_RE
+    rf"\s*(?P<expr>{'|'.join([r'[^\s]+' + re.escape(expr) for expr in FLAGS_GENERIC])})" + _COMMON_RE
 )
 
 
@@ -199,7 +202,7 @@ def old_syntax(line: str):
 def try_guess_newval(val: str):
     if val in ("y", "yes", "1", "true"):
         return "True"
-    elif val in ("n", "no", "0", "false"):
+    elif val in ("", "n", "no", "0", "false"):
         return "False"
 
     return None
