@@ -7,7 +7,7 @@ EXCLUDE_FROM_WORLD = True
 
 # remove-libtool.bbclass is inherited by default and removes all
 # .la files which for this test we specifically do not want.
-REMOVE_LIBTOOL_LA = "0"
+REMOVE_LIBTOOL_LA = False
 
 do_install() {
     install -d ${D}${libdir}/test/
