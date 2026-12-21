@@ -52,11 +52,11 @@ def conditional(variable, checkvalue, truevalue, falsevalue, d):
 def vartrue(var, iftrue, iffalse, d):
     """
     Check if the value of ``var`` (obtained using ``d``, the :term:`datastore`)
-    passed to :py:func:`oe.types.boolean` returns ``True`` and return the value
+    passed to :py:func:`bb.utils.to_boolean` returns ``True`` and return the value
     of ``iftrue`` if it does, otherwise return the value of ``iffalse``.
     """
     import oe.types
-    if oe.types.boolean(d.getVar(var)):
+    if bb.utils.to_boolean(d.getVar(var)):
         return iftrue
     else:
         return iffalse

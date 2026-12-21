@@ -919,7 +919,7 @@ def patch_path(url, fetch, unpackdir, expand=True):
 
     urldata = fetch.ud[url]
     if "apply" in urldata.parm:
-        apply = oe.types.boolean(urldata.parm["apply"])
+        apply = bb.utils.to_boolean(urldata.parm["apply"])
         if not apply:
             return
     elif ext not in (".diff", ".patch"):

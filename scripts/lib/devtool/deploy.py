@@ -706,7 +706,7 @@ def register_commands(subparsers, context):
     strip_opts.add_argument('-S', '--strip',
                                help='Strip executables prior to deploying (default: %(default)s). '
                                     'The default value of this option can be controlled by setting the strip option in the [Deploy] section to True or False.',
-                               default=oe.types.boolean(context.config.get('Deploy', 'strip', default='0')),
+                               default=bb.utils.to_boolean(context.config.get('Deploy', 'strip', default=False)),
                                action='store_true')
     strip_opts.add_argument('--no-strip', help='Do not strip executables prior to deploy', dest='strip', action='store_false')
 

@@ -131,47 +131,6 @@ def regex(value, regexflags=None):
         raise ValueError("Invalid regex value '%s': %s" %
                          (value, exc.args[0]))
 
-def boolean(value):
-    """
-    OpenEmbedded 'boolean' type.
-
-    To use this type, set a BitBake variable ``type`` flag
-    to ``boolean``, and its value depending on the expected behavior:
-
-    -  To return ``True``: ``yes``, ``y``, ``true``, ``t`` or ``1``.
-    -  To return ``False``: ``no``, ``n``, ``false``, ``f``, ``0`` or ``None``.
-
-    The variable can then be used with :py:func:`oe.data.typed_value`.
-
-    For example::
-
-        FOO = "yes"
-        FOO[type] = "boolean"
-
-    Then:
-
-    .. code-block:: python
-
-       if oe.data.typed_value("FOO", d):
-           # condition is met as FOO = "yes" so becomes "True"
-           ...
-    """
-    if value is None:
-        return False
-
-    if isinstance(value, bool):
-        return value
-
-    if not isinstance(value, str):
-        raise TypeError("boolean accepts a string, not '%s'" % type(value))
-
-    value = value.lower()
-    if value in ('yes', 'y', 'true', 't', '1'):
-        return True
-    elif value in ('no', 'n', 'false', 'f', '0'):
-        return False
-    raise ValueError("Invalid boolean value '%s'" % value)
-
 def integer(value, numberbase=10):
     """
     OpenEmbedded 'integer' type.
@@ -199,7 +158,7 @@ def integer(value, numberbase=10):
     return int(value, int(numberbase))
 
 _float = float
-def float(value, fromhex='false'):
+def float(value, fromhex=False):
     """
     OpenEmbedded 'float' type.
 
@@ -224,12 +183,12 @@ def float(value, fromhex='false'):
            ...
     """
 
-    if boolean(fromhex):
+    if bb.utils.to_boolean(fromhex):
         return _float.fromhex(value)
     else:
         return _float(value)
 
-def path(value, relativeto='', normalize='true', mustexist='false'):
+def path(value, relativeto='', normalize=True, mustexist=False):
     """
     OpenEmbedded 'path' type.
 
@@ -268,10 +227,10 @@ def path(value, relativeto='', normalize='true', mustexist='false'):
     """
     value = os.path.join(relativeto, value)
 
-    if boolean(normalize):
+    if bb.utils.to_boolean(normalize):
         value = os.path.normpath(value)
 
-    if boolean(mustexist):
+    if bb.utils.to_boolean(mustexist):
         try:
             with open(value, 'r'):
                 pass

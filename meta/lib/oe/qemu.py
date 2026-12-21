@@ -74,7 +74,7 @@ def qemu_use_kvm(kvm, target_arch):
     """
 
     use_kvm = False
-    if kvm and oe.types.boolean(kvm):
+    if kvm and bb.utils.to_boolean(kvm):
         build_arch = os.uname()[4]
         if is_x86(build_arch) and is_x86(target_arch):
             use_kvm = True

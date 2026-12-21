@@ -12,18 +12,8 @@ from unittest.case import TestCase
 import bb.data
 import oe.data
 
-# Tests for boolean variable handling (AI-generated, Claude Opus 5.5)
-
-class TestTypedValue(TestCase):
-    def test_boolean_values(self):
-        d = bb.data.init()
-        for name, value, expected in (("T", True, True), ("F", False, False),
-                                      ("S", "1", True), ("Z", "0", False)):
-            d.setVar(name, value)
-            d.setVarFlag(name, "type", "boolean")
-            self.assertIs(oe.data.typed_value(name, d), expected)
-
 class TestExport2Json(TestCase):
+    # Test boolean values work in exported json data
     def test_boolean_values(self):
         d = bb.data.init()
         d.setVar("STRVAR", "/some/path")
