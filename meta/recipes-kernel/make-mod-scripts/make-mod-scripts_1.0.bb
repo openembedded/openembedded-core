@@ -33,9 +33,7 @@ export LOCALVERSION = "${KERNEL_LOCALVERSION}"
 do_configure() {
 	unset CFLAGS CPPFLAGS CXXFLAGS LDFLAGS
 	for t in prepare scripts_basic scripts modules_prepare; do
-		oe_runmake CC="${KERNEL_CC}" LD="${KERNEL_LD}" \
-		AR="${KERNEL_AR}" OBJCOPY="${KERNEL_OBJCOPY}" \
-		STRIP="${KERNEL_STRIP}" \
+		oe_runmake ${KERNEL_TOOLCHAIN_ARGS} \
 		-C ${STAGING_KERNEL_DIR} O=${STAGING_KERNEL_BUILDDIR} $t
 	done
 }
