@@ -549,7 +549,8 @@ kernel_source_manifest() {
 		# The .cmd files of objects built with the target compiler, matching:
 		#   savedcmd_kernel/fork.o := x86_64-poky-linux-gcc -fuse-ld=bfd ...
 		#   savedcmd_kernel/fork.o := ccache x86_64-poky-linux-gcc ...
-		target_cc="^savedcmd_[^ ]+ := ([^ ]*ccache )?${HOST_PREFIX}"
+		# Kernels before v6.3 write cmd_ instead of savedcmd_.
+		target_cc="^(saved)?cmd_[^ ]+ := ([^ ]*ccache )?${HOST_PREFIX}"
 		find . -name '.*.cmd' -exec grep -l -E "$target_cc" {} + > $cmds
 
 		# Every path under ${S} they name, matching (dedup before the regex):
