@@ -2,16 +2,14 @@ SUMMARY = "Generic XKB keymap library"
 DESCRIPTION = "libxkbcommon is a keymap compiler and support library which \
 processes a reduced subset of keymaps as defined by the XKB specification."
 HOMEPAGE = "http://www.xkbcommon.org"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=70eff33050c59f900f5b83275dcf1211"
-LICENSE = "HPND AND HPND-sell-variant AND MIT AND MIT-open-group AND X11"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=3d18eb0d37827b803e36fb11c3243d88"
+LICENSE = "HPND AND HPND-sell-variant AND MIT AND MIT-open-group AND X11 AND ISC"
 
 DEPENDS = "flex-native bison-native"
 
-SRC_URI = "git://github.com/xkbcommon/libxkbcommon;protocol=https;branch=releases/v1.13;tag=xkbcommon-${PV} \
-           file://0001-tools-Fix-info-on-macOS.patch \
-           "
+SRC_URI = "git://github.com/xkbcommon/libxkbcommon;protocol=https;branch=releases/v1.13;tag=xkbcommon-${PV}"
 
-SRCREV = "d1442aaa6b635551182e83c3b55037f4c118c962"
+SRCREV = "0d62b9dd1598fae61c7432501ee038446a4f9cf8"
 
 inherit meson pkgconfig bash-completion
 
