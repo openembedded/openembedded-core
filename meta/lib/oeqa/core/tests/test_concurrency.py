@@ -80,5 +80,11 @@ class TestConcurrency(TestBase):
             self.assertEqual(count, len(seen), msg=progress)
         self.assertEqual(seen, failed)
 
+    def test_concurrent_noise(self):
+        # Output from the tests must not break the results being sent
+        statuses = self._statuses(['noise'], processes=1)
+        self.assertEqual(len(statuses), 30)
+        self.assertNotIn('UNKNOWN', statuses.values())
+
 if __name__ == '__main__':
     unittest.main()
