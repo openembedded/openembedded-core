@@ -23,6 +23,7 @@ import threading
 import time
 import io
 import json
+import select
 import subunit
 
 from queue import Queue
@@ -44,6 +45,80 @@ _all__ = [
 ]
 
 #
+# The stdout/stderr of a test process, read from a pipe separate to the one
+# the subunit results are sent on. Output written while a result is being
+# sent could otherwise land in the middle of it and break the parser.
+#
+# Before sending each result the process writes a marker to this pipe, so
+# the output up to the marker is that test's even if the process has gone
+# on to the next test by the time the parent handles the result. The marker
+# has a random part so output from the tests can't be mistaken for it.
+#
+class TestOutput:
+
+    def __init__(self, fd, marker):
+        self.fd = fd
+        self.marker = marker
+        self.buf = bytearray()
+        self.lock = threading.Lock()
+        self.eof = False
+        self.stopping = False
+        self.thread = threading.Thread(target=self._drain, daemon=True)
+        self.thread.start()
+
+    def _read(self, maxreads):
+        # Read what is in the pipe without blocking, at most maxreads times
+        # so a process writing continuously can't keep us here. Returns
+        # whether anything was read. Called with self.lock held.
+        read = False
+        for _ in range(maxreads):
+            if self.eof or not select.select([self.fd], [], [], 0)[0]:
+                break
+            data = os.read(self.fd, 65536)
+            if not data:
+                self.eof = True
+            self.buf += data
+            read = True
+        return read
+
+    def _drain(self):
+        # Keep the pipe drained so the process can't block writing to it
+        while not self.eof and not self.stopping:
+            if select.select([self.fd], [], [], 0.5)[0]:
+                with self.lock:
+                    self._read(16)
+
+    def write(self, data):
+        # Anything on the results pipe which isn't subunit, e.g. a traceback
+        # written by the process before it exits
+        with self.lock:
+            self.buf += data
+
+    def next_output(self):
+        # The output of the test whose result is being handled. The marker
+        # was written before the result was sent so it is in the pipe now.
+        with self.lock:
+            while True:
+                pos = self.buf.find(self.marker)
+                if pos != -1:
+                    output = bytes(self.buf[:pos])
+                    del self.buf[:pos + len(self.marker)]
+                    return output
+                if not self._read(16):
+                    break
+            # No marker, e.g. a result the process sent without one
+            output = bytes(self.buf)
+            self.buf.clear()
+            return output
+
+    def close(self):
+        # Processes which inherited the pipe, e.g. left behind by a test, may
+        # keep it open so don't wait for EOF
+        self.stopping = True
+        self.thread.join()
+        os.close(self.fd)
+
+#
 # Patch the version from testtools to allow access to _test_start and allow
 # computation of timing information and threading progress
 #
@@ -58,9 +133,6 @@ class BBThreadsafeForwardingResult(ThreadsafeForwardingResult):
         # here would swap sys.stdout/stderr in each reader thread, unlocked,
         # and could leave them replaced after the tests have run.
         self.outputbuf = output
-        # The process' output accumulates in outputbuf; this is how much of
-        # it was given to earlier results
-        self.outputoffset = 0
         self.finalresult = finalresult
         self.finalresult.buffer = True
         self.target = target
@@ -88,13 +160,11 @@ class BBThreadsafeForwardingResult(ThreadsafeForwardingResult):
                     test.id())
         finally:
             self.semaphore.release()
-        # The process runs its tests one at a time, so the output since the
-        # previous result is this test's. stdout and stderr share one pipe so
-        # it is all given as stderr.
-        output = self.outputbuf.getvalue()
-        self.finalresult._stderr_buffer = io.StringIO(initial_value=output[self.outputoffset:].decode("utf-8"))
+        # Only give this test's output. stdout and stderr share one pipe,
+        # separate to the results, so it is all given as stderr.
+        output = self.outputbuf.next_output()
+        self.finalresult._stderr_buffer = io.StringIO(initial_value=output.decode("utf-8", errors="replace"))
         self.finalresult._stdout_buffer = io.StringIO()
-        self.outputoffset = len(output)
         super()._add_result_with_semaphore(method, test, *args, **kwargs)
 
 class ProxyTestResult:
@@ -144,7 +214,24 @@ class ExtraResultsDecoderTestResult(ProxyTestResult):
         return method(test, *args, **kwargs)
 
 class ExtraResultsEncoderTestResult(ProxyTestResult):
+    def __init__(self, target, outputmarker=None):
+        super().__init__(target)
+        self.outputmarker = outputmarker
+
+    def _endOutput(self):
+        # The test's output goes on a separate pipe to the results. Write it
+        # out and mark its end before sending the result, see TestOutput.
+        sys.stdout.flush()
+        sys.stderr.flush()
+        if self.outputmarker:
+            os.write(sys.stdout.fileno(), self.outputmarker)
+
+    def addSkip(self, test, reason = None, **kwargs):
+        self._endOutput()
+        return self.result.addSkip(test, reason, **kwargs)
+
     def _addResult(self, method, test, *args, exception = False, **kwargs):
+        self._endOutput()
         if hasattr(test, "extraresults"):
             extras = lambda : [json.dumps(test.extraresults).encode()]
             kwargs = kwargs.copy()
@@ -235,8 +322,9 @@ class ConcurrentTestSuite(unittest.TestSuite):
                 process_result.stop()
             raise
         finally:
-            for testserver in testservers:
-                testserver[0]._stream.close()
+            for testserver, _, output in testservers:
+                testserver._stream.close()
+                output.close()
 
     def _run_test(self, testserver, process_result, queue):
         try:
@@ -266,6 +354,9 @@ def fork_for_tests(concurrency_num, suite):
         # Also clear each split list so new suite has only reference
         process_tests[:] = []
         c2pread, c2pwrite = os.pipe()
+        # The tests' stdout/stderr go on a separate pipe to the results
+        outread, outwrite = os.pipe()
+        outputmarker = b"\0oeqa-end-of-test-output-" + os.urandom(16).hex().encode() + b"\0"
         # Clear buffers before fork to avoid duplicate output
         sys.stdout.flush()
         sys.stderr.flush()
@@ -276,6 +367,7 @@ def fork_for_tests(concurrency_num, suite):
                 newbuilddir = None
                 stream = os.fdopen(c2pwrite, 'wb')
                 os.close(c2pread)
+                os.close(outread)
 
                 (builddir, newbuilddir) = suite.setupfunc("-st-" + str(ourpid), selftestdir, process_suite)
 
@@ -286,13 +378,14 @@ def fork_for_tests(concurrency_num, suite):
                 newsi = os.open(os.devnull, os.O_RDWR)
                 os.dup2(newsi, sys.stdin.fileno())
 
-                # Send stdout/stderr over the stream
-                os.dup2(c2pwrite, sys.stdout.fileno())
-                os.dup2(c2pwrite, sys.stderr.fileno())
+                # Send stdout/stderr over their own pipe, not the results stream
+                os.dup2(outwrite, sys.stdout.fileno())
+                os.dup2(outwrite, sys.stderr.fileno())
+                os.close(outwrite)
 
                 subunit_client = TestProtocolClient(stream)
                 subunit_result = AutoTimingTestResultDecorator(subunit_client)
-                unittest_result = process_suite.run(ExtraResultsEncoderTestResult(subunit_result))
+                unittest_result = process_suite.run(ExtraResultsEncoderTestResult(subunit_result, outputmarker))
                 if ourpid != os.getpid():
                     os._exit(0)
                 if newbuilddir and unittest_result.wasSuccessful():
@@ -319,9 +412,10 @@ def fork_for_tests(concurrency_num, suite):
             os._exit(0)
         else:
             os.close(c2pwrite)
+            os.close(outwrite)
             stream = os.fdopen(c2pread, 'rb')
-            # Collect stdout/stderr into an io buffer
-            output = io.BytesIO()
+            # Collect stdout/stderr from their pipe
+            output = TestOutput(outread, outputmarker)
             testserver = ProtocolTestCase(stream, passthrough=output)
             testservers.append((testserver, numtests, output))
     return testservers, totaltests
