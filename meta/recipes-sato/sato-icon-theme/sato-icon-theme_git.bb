@@ -21,7 +21,14 @@ export PKG_CONFIG = "pkg-config-native"
 FILES:${PN} += "${datadir}/icons/Sato"
 
 do_install:append() {
-	find ${D}${datadir}/icons/Sato/ -maxdepth 1 -type d -exec ln -s preferences-system.png {}/apps/preferences-desktop.png \;
-	find ${D}${datadir}/icons/Sato/ -maxdepth 1 -type d -exec ln -s file-manager.png {}/apps/system-file-manager.png \;
-	find ${D}${datadir}/icons/Sato/ -maxdepth 1 -type d -exec ln -s ../apps/terminal.png {}/places/computer.png \;
+	# The scalable directory only contains SVG files, all other sizes are PNG
+	for icondir in ${D}${datadir}/icons/Sato/*/; do
+		case $icondir in
+		*/scalable/) ext=svg ;;
+		*) ext=png ;;
+		esac
+		ln -s preferences-system.$ext ${icondir}apps/preferences-desktop.$ext
+		ln -s file-manager.$ext ${icondir}apps/system-file-manager.$ext
+		ln -s ../apps/terminal.$ext ${icondir}places/computer.$ext
+	done
 }
