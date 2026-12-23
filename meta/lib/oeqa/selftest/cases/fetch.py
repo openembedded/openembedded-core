@@ -4,12 +4,13 @@
 # SPDX-License-Identifier: MIT
 #
 
+import os
 import tempfile
 import textwrap
 import bb.tinfoil
 import oe.path
 from oeqa.selftest.case import OESelftestTestCase
-from oeqa.utils.commands import bitbake
+from oeqa.utils.commands import bitbake, get_bb_var
 
 class Fetch(OESelftestTestCase):
     def test_git_mirrors(self):
@@ -56,6 +57,23 @@ MIRRORS:forcevariable = "git://.*/.* http://downloads.yoctoproject.org/mirror/so
         self.write_config(features)
         oe.path.remove(dldir, recurse=True)
         bitbake("dbus-wait -c fetch -f")
+
+    def test_npm_fetch(self):
+        """
+        Verify that fetching and unpacking an npm:// SRC_URI works in plain
+        OE-Core without nodejs-native (meta-oe).
+        """
+        dldir = os.path.join(self.builddir, "download-npm-fetch")
+        self.track_for_cleanup(dldir)
+        self.write_config('DL_DIR = "%s"\n' % dldir)
+        oe.path.remove(dldir, recurse=True)
+
+        bitbake("npm-fetch-test -c unpack -f")
+        unpackdir = get_bb_var("UNPACKDIR", "npm-fetch-test")
+        self.assertTrue(
+            os.path.isfile(os.path.join(unpackdir, "npm", "package.json")),
+            "npm tarball was not unpacked into %s/npm" % unpackdir,
+        )
 
 
 class Dependencies(OESelftestTestCase):
@@ -108,3 +126,11 @@ class Dependencies(OESelftestTestCase):
             f = self.write_recipe(textwrap.dedent(r), tempdir)
             d = tinfoil.parse_recipe_file(f)
             self.assertIn("git-native", d.getVarFlag("do_fetch", "depends"))
+
+            r = """
+            LICENSE = "CLOSED"
+            SRC_URI = "npm://registry.npmjs.org;package=foo;version=1.0.0;sha512sum=00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            """
+            f = self.write_recipe(textwrap.dedent(r), tempdir)
+            d = tinfoil.parse_recipe_file(f)
+            self.assertNotIn("nodejs-native", d.getVarFlag("do_fetch", "depends") or "")
