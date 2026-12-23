@@ -47,3 +47,4 @@ COMPATIBLE_HOST:x86 = "null"
 
 CVE_STATUS[CVE-2026-118598] = "fixed-version: Fixed from version 51.2"
 CVE_STATUS[CVE-2026-118599] = "fixed-version: Fixed from version 51.2"
+CVE_STATUS[CVE-2026-18487] = "fixed-version: Fixed from version 51.0"
