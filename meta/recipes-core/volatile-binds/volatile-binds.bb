@@ -57,11 +57,11 @@ ${@d.getVar('VOLATILE_BINDS').replace("\\n", "\n")}
 END
 
     if [ -e "$var_lib_servicefile" ]; then
-        # The random seed, the timesyncd clock file and the state of networkd
-        # are stored under /var/lib, so ensure that those services run after
-        # the volatile /var/lib is mounted.
+        # The random seed, the timesyncd clock file, the state of networkd and
+        # the public key of the TPM are stored under /var/lib, so ensure that
+        # those services run after the volatile /var/lib is mounted.
         for service in systemd-networkd-persistent-storage systemd-random-seed \
-                systemd-timesyncd; do
+                systemd-timesyncd systemd-tpm2-setup; do
             sed -i -e "/^Before=/s/\$/ $service.service/" \
                    -e "/^WantedBy=/s/\$/ $service.service/" \
                    "$var_lib_servicefile"
