@@ -15,6 +15,7 @@ SRC_URI[archive.sha256sum] = "5013dcef9136f6f861e6529fca578af50c1f52a39219027fb5
 
 SRC_URI += "file://run-ptest \
             file://0001-tests-ssl-test-Accept-partial-input-when-the-client-.patch \
+            file://0002-date-utils-Use-the-same-clock-to-set-and-check-expir.patch \
             "
 
 PROVIDES = "libsoup-3.0"
