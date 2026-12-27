@@ -10,7 +10,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE.md;md5=4ca2d6799091aaa98a8520f1b793939b"
 
 SRC_URI = "git://github.com/KhronosGroup/Vulkan-Utility-Libraries.git;branch=main;protocol=https;tag=vulkan-sdk-${PV}"
-SRCREV = "57f01541b3959f2528f769043396e882851a7e75"
+SRCREV = "b4017aa3e6fed086b9147825265bd9e5616e5148"
 
 REQUIRED_DISTRO_FEATURES = "vulkan"
 
@@ -21,6 +21,9 @@ EXTRA_OECMAKE = "\
     "
 
 inherit cmake features_check pkgconfig
+
+FILES:${PN} += "${datadir}/vulkan"
+RDEPENDS:${PN} += "python3-core"
 
 # These recipes need to be updated in lockstep with each other:
 # glslang, vulkan-headers, vulkan-loader, vulkan-tools,
