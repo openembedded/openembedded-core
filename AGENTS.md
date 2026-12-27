@@ -1,4 +1,4 @@
-# AGENTS.md — OpenEmbedded-Core & BitBake
+# AGENTS.md — OpenEmbedded-Core
 
 Guidance for AI agents working in the `openembedded-core` repository.
 
