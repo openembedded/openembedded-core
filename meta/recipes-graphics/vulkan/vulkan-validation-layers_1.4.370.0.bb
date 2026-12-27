@@ -6,10 +6,10 @@ BUGTRACKER = "https://github.com/KhronosGroup/Vulkan-ValidationLayers"
 SECTION = "libs"
 
 LICENSE = "Apache-2.0 AND BSL-1.0 AND MIT AND BSD-2-Clause AND (Apache-2.0 WITH LLVM-exception)"
-LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=15158583155fe4efc33ea65c1370a177"
+LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=6f1a1c582a3f2aa482b2a7640c4da04d"
 
-SRC_URI = "git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;branch=vulkan-sdk-1.4.363;protocol=https;tag=vulkan-sdk-${PV}"
-SRCREV = "317cff060893783f96d4174f50491e6374eb3714"
+SRC_URI = "git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;branch=vulkan-sdk-1.4.370;protocol=https;tag=vulkan-sdk-${PV}"
+SRCREV = "8f746234a8b4db6e0f1f2c24124b9135d7a4b81f"
 
 REQUIRED_DISTRO_FEATURES = "vulkan"
 
