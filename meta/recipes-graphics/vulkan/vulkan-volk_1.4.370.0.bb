@@ -10,7 +10,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE.md;md5=cfcbdd69e15396e371f639c69acf40bf"
 
 SRC_URI = "git://github.com/zeux/volk.git;branch=master;protocol=https;tag=vulkan-sdk-${PV}"
-SRCREV = "54fc0d7a72887cbfc5b030d26897b2b40ac53fb8"
+SRCREV = "14a0f437cd0991f7615044b0664d2fc297e95363"
 
 REQUIRED_DISTRO_FEATURES = "vulkan"
 
