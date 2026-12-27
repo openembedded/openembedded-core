@@ -4,7 +4,7 @@ Guidance for AI agents working in the `openembedded-core` repository.
 
 ## Making changes
 
-- No web PR workflow. The project use **patches on mailing lists**
+- No web PR workflow. The project uses **patches on mailing lists**
   (openembedded-core@lists.openembedded.org) tracked via patchwork. Don't
   assume GitHub PR conventions apply.
 - One Git commit per logical change (e.g., one commit per recipe added/upgraded).
@@ -31,12 +31,12 @@ Guidance for AI agents working in the `openembedded-core` repository.
 
 - **Mandatory**: any AI-generated code/commit must add an `AI-Generated:`
   tag line in the commit message, placed *before* `Signed-off-by` (if present),
-  naming the tool used, e.g.:
+  naming the AI tool or framework and the specific AI model used, e.g.:
 
   ```
   component: Add the ability to ...
 
-  AI-Generated: Uses GitHub Copilot
+  AI-Generated: Copilot, GPT-5.5
   ```
 
 - Also add a code comment or other in-patch indication that the code is
