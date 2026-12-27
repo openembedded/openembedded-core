@@ -4,10 +4,10 @@ DESCRIPTION = "The project includes an assembler, binary module parser, \
 disassembler, validator, and optimizer for SPIR-V."
 HOMEPAGE = "https://github.com/KhronosGroup/SPIRV-Tools"
 SECTION = "graphics"
-LICENSE  = "Apache-2.0"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
+LICENSE  = "Apache-2.0 AND BSD-3-Clause"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=f13a56d7a3f3a23b7c32613bfa8487ad"
 
-SRCREV = "ef96ed763b43b59b33b31b362f09a02b729fa1c9"
+SRCREV = "340b4c41f92610d914abbf3754ba2354856a580f"
 SRC_URI = "git://github.com/KhronosGroup/SPIRV-Tools.git;branch=main;protocol=https;tag=vulkan-sdk-${PV} \
     file://0001-CMakeLists-Do-not-use-fno-exceptions.patch \
     "
@@ -39,7 +39,7 @@ do_compile:prepend() {
 do_install:append:class-target() {
     # Properly set _IMPORT_PREFIX in INTERFACE_LINK_LIBRARIES so that dependent
     # tools can find the right library
-    sed -i ${D}${libdir}/cmake/SPIRV-Tools/SPIRV-ToolsTarget.cmake \
+    sed -i ${D}${libdir}/cmake/SPIRV-Tools/SPIRV-ToolsTargets.cmake \
         -e 's:INTERFACE_LINK_LIBRARIES.*$:INTERFACE_LINK_LIBRARIES "\$\{_IMPORT_PREFIX\}/${baselib}":'
 }
 
