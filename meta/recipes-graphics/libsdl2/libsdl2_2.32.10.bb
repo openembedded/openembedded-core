@@ -24,6 +24,9 @@ PROVIDES = "virtual/libsdl2"
 SRC_URI = "\
     https://www.libsdl.org/release/SDL2-${PV}.tar.gz \
     file://0001-directfb-Fix-CreateRenderer-callback-signature.patch \
+    file://0002-x11-Explicitly-specify-EGL-platform.patch \
+    file://0003-wayland-Explicitly-specify-EGL-platform.patch \
+    file://0004-EGL-Ensure-the-platform-extensions-exist-before-usin.patch \
 "
 
 S = "${UNPACKDIR}/SDL2-${PV}"

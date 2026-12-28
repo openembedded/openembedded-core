@@ -1,0 +1,24 @@
+From fea9b348c3762000150c96d7747a64a883cb66b5 Mon Sep 17 00:00:00 2001
+From: Frank Praznik <frank.praznik@gmail.com>
+Date: Thu, 11 Jun 2026 12:55:49 -0400
+Subject: [PATCH] wayland: Explicitly specify EGL platform
+
+Upstream-Status: Backport [https://github.com/libsdl-org/SDL/commit/fea9b348c3762000150c96d7747a64a883cb66b5]
+Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
+---
+ src/video/wayland/SDL_waylandopengles.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/video/wayland/SDL_waylandopengles.c b/src/video/wayland/SDL_waylandopengles.c
+index 827e0b7de0880..e0af9253c9790 100644
+--- a/src/video/wayland/SDL_waylandopengles.c
++++ b/src/video/wayland/SDL_waylandopengles.c
+@@ -40,7 +40,7 @@ int Wayland_GLES_LoadLibrary(_THIS, const char *path)
+     int ret;
+     SDL_VideoData *data = (SDL_VideoData *)_this->driverdata;
+ 
+-    ret = SDL_EGL_LoadLibrary(_this, path, (NativeDisplayType) data->display, 0);
++    ret = SDL_EGL_LoadLibrary(_this, path, (NativeDisplayType) data->display, EGL_PLATFORM_WAYLAND_KHR);
+ 
+     Wayland_PumpEvents(_this);
+     WAYLAND_wl_display_flush(data->display);
