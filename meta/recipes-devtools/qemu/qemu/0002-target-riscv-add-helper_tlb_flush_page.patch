@@ -1,4 +1,4 @@
-From d43f3aa4c537e2bbb649cec6ed9fda9f21d0bf9c Mon Sep 17 00:00:00 2001
+From 115a80623fa23cc2296c602fcca303fb36890d90 Mon Sep 17 00:00:00 2001
 From: Trevor Gamblin <tgamblin@baylibre.com>
 Date: Mon, 24 Aug 2026 17:54:45 +0000
 Subject: [PATCH] target/riscv: add helper_tlb_flush_page()
@@ -16,7 +16,7 @@ Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
  2 files changed, 8 insertions(+)
 
 diff --git a/target/riscv/helper.h b/target/riscv/helper.h
-index 542b7c264..2b88888f8 100644
+index 1cffcad58..0fb082dfe 100644
 --- a/target/riscv/helper.h
 +++ b/target/riscv/helper.h
 @@ -138,6 +138,7 @@ DEF_HELPER_1(ctr_clear, void, env)
@@ -28,20 +28,23 @@ index 542b7c264..2b88888f8 100644
  DEF_HELPER_4(ctr_add_entry, void, env, tl, tl, tl)
  /* Native Debug */
 diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
-index 8039df2b4..723a45d18 100644
+index de7efc54a..ae5b5ab6c 100644
 --- a/target/riscv/tcg/op_helper.c
 +++ b/target/riscv/tcg/op_helper.c
-@@ -610,6 +610,13 @@ void helper_tlb_flush(CPURISCVState *env)
+@@ -682,6 +682,13 @@ void HELPER(tlb_flush)(CPURISCVState *env)
      }
  }
  
-+void helper_tlb_flush_page(CPURISCVState *env, target_ulong addr)
++void HELPER(tlb_flush_page)(CPURISCVState *env, target_ulong addr)
 +{
 +    if (sfence_vma_allowed(env, GETPC())) {
 +        tlb_flush_page(env_cpu(env), addr);
 +    }
 +}
 +
- void helper_tlb_flush_all(CPURISCVState *env)
+ void HELPER(tlb_flush_all)(CPURISCVState *env)
  {
      CPUState *cs = env_cpu(env);
+-- 
+2.56.1
+

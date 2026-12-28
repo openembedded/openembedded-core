@@ -43,7 +43,7 @@ SRC_URI = "https://download.qemu.org/${BPN}-${PV}.tar.xz \
 UPSTREAM_CHECK_URI = "https://www.qemu.org"
 UPSTREAM_CHECK_REGEX = "qemu-(?P<pver>\d+(\.\d+)+)\.tar"
 
-SRC_URI[sha256sum] = "2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458"
+SRC_URI[sha256sum] = "baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5"
 
 CVE_STATUS[CVE-2007-0998] = "not-applicable-config: The VNC server can expose host files uder some circumstances. We don't enable it by default."
 
@@ -83,18 +83,6 @@ do_install_ptest() {
 
 	# Don't check the file genreated by configure
 	sed -i -e "1s,#!/usr/bin/bash,#!${base_bindir}/bash," ${D}${PTEST_PATH}/tests/data/acpi/disassemble-aml.sh
-
-	# Strip the paths from the QEMU variable, we can use PATH
-	makfiles=$(find ${D}${PTEST_PATH} -name "*.mak")
-	sed -i -e "s#^QEMU=.*/qemu-#QEMU=qemu-#g" $makfiles
-
-	# Strip compiler flags as they break reproducibility
-	sed -i -e "s,^CC=.*,CC=gcc," \
-	       -e "s,^CCAS=.*,CCAS=gcc," \
-	       -e "s,^LD=.*,LD=ld," $makfiles
-
-	# Update SRC_PATH variable to the right place on target
-	sed -i -e "s#^SRC_PATH=.*#SRC_PATH=${PTEST_PATH}#g" $makfiles
 
 	# https://gitlab.com/qemu-project/qemu/-/issues/1403
 	rm ${D}${PTEST_PATH}/tests/unit/test-io-channel-command

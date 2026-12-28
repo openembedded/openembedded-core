@@ -1,4 +1,4 @@
-From cc236b32a32c4ad7374c665329ae84381f4ea793 Mon Sep 17 00:00:00 2001
+From 3b0a144b07911532aa9253d9fb92df54f6ff2ddf Mon Sep 17 00:00:00 2001
 From: Trevor Gamblin <tgamblin@baylibre.com>
 Date: Mon, 24 Aug 2026 17:55:00 +0000
 Subject: [PATCH] target/riscv: use a targeted TLB page flush for sfence.vma
@@ -26,10 +26,10 @@ Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/target/riscv/tcg/insn_trans/trans_privileged.c.inc b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-index ebbbb0117..2b1bb83bf 100644
+index e22df6fbe..4d883f3cc 100644
 --- a/target/riscv/tcg/insn_trans/trans_privileged.c.inc
 +++ b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-@@ -156,7 +156,11 @@ static bool trans_sfence_vma(DisasContext *ctx, arg_sfence_vma *a)
+@@ -180,7 +180,11 @@ static bool trans_sfence_vma(DisasContext *ctx, arg_sfence_vma *a)
  {
  #ifndef CONFIG_USER_ONLY
      decode_save_opc(ctx, 0);
@@ -42,3 +42,6 @@ index ebbbb0117..2b1bb83bf 100644
      return true;
  #endif
      return false;
+-- 
+2.56.1
+

@@ -1,4 +1,4 @@
-From 526adac7781d1a11e38ea2e9b9945a4119ada073 Mon Sep 17 00:00:00 2001
+From b9539360221cd863e87b11ddfbd1742467875af3 Mon Sep 17 00:00:00 2001
 From: Trevor Gamblin <tgamblin@baylibre.com>
 Date: Mon, 24 Aug 2026 17:54:21 +0000
 Subject: [PATCH] target/riscv: extract sfence_vma_allowed() from
@@ -16,14 +16,14 @@ Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
  1 file changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
-index 3e94005d2..8039df2b4 100644
+index f9c79fe6b..de7efc54a 100644
 --- a/target/riscv/tcg/op_helper.c
 +++ b/target/riscv/tcg/op_helper.c
-@@ -588,18 +588,25 @@ void helper_wrs_nto(CPURISCVState *env)
+@@ -660,18 +660,25 @@ void HELPER(wrs_nto)(CPURISCVState *env)
      }
  }
  
--void helper_tlb_flush(CPURISCVState *env)
+-void HELPER(tlb_flush)(CPURISCVState *env)
 +static bool sfence_vma_allowed(CPURISCVState *env, uintptr_t ra)
  {
 -    CPUState *cs = env_cpu(env);
@@ -44,10 +44,13 @@ index 3e94005d2..8039df2b4 100644
 +    return true;
 +}
 +
-+void helper_tlb_flush(CPURISCVState *env)
++void HELPER(tlb_flush)(CPURISCVState *env)
 +{
 +    if (sfence_vma_allowed(env, GETPC())) {
 +        tlb_flush(env_cpu(env));
      }
  }
  
+-- 
+2.56.1
+
