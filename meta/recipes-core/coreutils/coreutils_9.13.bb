@@ -14,11 +14,10 @@ DEPENDS:class-native = ""
 inherit autotools gettext texinfo
 
 SRC_URI = "${GNU_MIRROR}/coreutils/${BP}.tar.xz \
-           file://782a1e5bc2090212273bb731dceee2cc2a071e54.patch \
            file://remove-usr-local-lib-from-m4.patch \
            file://run-ptest \
            "
-SRC_URI[sha256sum] = "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210"
+SRC_URI[sha256sum] = "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9"
 
 CVE_PRODUCT = "gnu:coreutils"
 
