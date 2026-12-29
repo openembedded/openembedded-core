@@ -18,8 +18,8 @@ SRC_URI = "git://github.com/vim/vim.git;branch=master;protocol=https;tag=v${PV} 
            file://no-path-adjust.patch \
            "
 
-PV .= ".1563"
-SRCREV = "4828f9294bc654b5c274ec3cfbf1ca5e087910f9"
+PV .= ".1617"
+SRCREV = "4b44ea34f2a5cbd4df36c2f125d9a1936c2e086c"
 
 # Do not consider .z in x.y.z, as that is updated with every commit
 UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>\d+\.\d+)\.0"
