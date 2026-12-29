@@ -10,6 +10,15 @@ VERSION_TAG = "${@d.getVar('PV').replace('.', '_')}"
 
 SRC_URI = "${GITHUB_BASE_URI}/download/R_${VERSION_TAG}/expat-${PV}.tar.xz  \
            file://run-ptest \
+           file://CVE-2026-137951.patch \
+           file://CVE-2026-137992.patch \
+           file://CVE-2026-139881-01.patch \
+           file://CVE-2026-139881-02.patch \
+           file://CVE-2026-141595-01.patch \
+           file://CVE-2026-141595-02.patch \
+           file://CVE-2026-141596-01.patch \
+           file://CVE-2026-141596-02.patch \
+           file://CVE-2026-141596-03.patch \
            "
 
 GITHUB_BASE_URI = "https://github.com/libexpat/libexpat/releases/"
