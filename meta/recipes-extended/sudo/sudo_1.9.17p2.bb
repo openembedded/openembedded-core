@@ -14,6 +14,11 @@ SRC_URI = "https://www.sudo.ws/dist/sudo-${PV}.tar.gz \
            file://CVE-2026-82474-regression_p3.patch \
            file://CVE-2026-82474-regression_p4.patch \
            file://CVE-2026-150135.patch \
+           file://CVE-2026-149763-01.patch \
+           file://CVE-2026-149763-02.patch \
+           file://CVE-2026-155025.patch \
+           file://CVE-2026-155918-01.patch \
+           file://CVE-2026-155918-02.patch \
            "
 
 PAM_SRC_URI = "file://sudo.pam"
