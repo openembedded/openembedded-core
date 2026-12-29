@@ -27,6 +27,8 @@ DEPENDS = "ncurses"
 
 SRC_URI = "https://www.greenwoodsoftware.com/${BPN}/${BPN}-${PV}.tar.gz \
            file://run-ptest \
+           file://CVE-2026-145754.patch \
+           file://CVE-2026-158802.patch \
            "
 
 SRC_URI[sha256sum] = "d1008fb78dcae1323ddab664bcb352a61f022b1b131bd8018548e021d975ec7a"
