@@ -13,7 +13,7 @@ SRC_URI = "git://github.com/openSUSE/libsolv.git;branch=master;protocol=https;ta
            file://run-ptest \
 "
 
-SRCREV = "fa356d93545033a9962dfa99c4685e6299932922"
+SRCREV = "3256b93366b5b80d20dd200eb3eb013477aea48d"
 
 UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>\d+(\.\d+)+)"
 
