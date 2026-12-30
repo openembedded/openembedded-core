@@ -10,7 +10,7 @@ DEPENDS = "glib-2.0 glib-2.0-native lua pipewire \
     ${@bb.utils.contains("DISTRO_FEATURES", "gobject-introspection-data", "python3-native python3-lxml-native doxygen-native", "", d)} \
 "
 
-SRCREV = "98b35b54a20b601b8861c1d780a9de008dadfbf0"
+SRCREV = "e1517228aba0b604bfdc410e4ae58a5faee1deba"
 SRC_URI = "git://gitlab.freedesktop.org/pipewire/wireplumber.git;branch=0.5;protocol=https;tag=${PV} \
            file://run-ptest \
            file://90-OE-disable-session-dbus-dependent-features.lua \
