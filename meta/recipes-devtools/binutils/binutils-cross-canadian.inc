@@ -29,10 +29,20 @@ do_install () {
 	rm -f ${D}${libdir}/libiberty*
 	rm -f ${D}${libdir}/libopcodes*
 	rm -f ${D}${includedir}/*.h
-	rm -f ${D}${sysconfdir}/gprofng.rc
-	rmdir ${D}${sysconfdir} || :
 
 	cross_canadian_bindirlinks
 }
+
+PACKAGE_BEFORE_PN += "${PN}-gprofng"
+FILES:${PN}-gprofng = "\
+    ${exec_prefix}/bin/${TARGET_ARCH}*/${TARGET_ARCH}*-gprofng* \
+    ${exec_prefix}/bin/${TARGET_ARCH}*/${TARGET_ARCH}*-gp-* \
+    ${libdir}/gprofng/libgp-*.so \
+    ${sysconfdir}/gprofng.rc \
+    "
+
+RDEPENDS:${PN}-gprofng += "nativesdk-perl-module-bignum \
+                           nativesdk-perl-module-bigint \
+                           nativesdk-perl-module-math-bigint"
 
 BBCLASSEXTEND = ""
