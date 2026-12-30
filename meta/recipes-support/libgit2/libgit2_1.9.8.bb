@@ -8,7 +8,7 @@ DEPENDS = "curl openssl zlib libssh2 libgcrypt libpcre2"
 SRC_URI = "git://github.com/libgit2/libgit2.git;branch=maint/v1.9;protocol=https;tag=v${PV} \
            file://0001-cmake-mark-system-libraries-are-private-link-librari.patch"
 
-SRCREV = "49e408b3208bc3093757a1c2db938d3590f3f412"
+SRCREV = "22ebbe6b04048de51b74d4735de48503f9f3a7b6"
 
 inherit cmake
 
