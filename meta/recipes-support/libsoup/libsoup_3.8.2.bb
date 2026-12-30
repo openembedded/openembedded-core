@@ -11,10 +11,9 @@ DEPENDS = "glib-2.0 glib-2.0-native libxml2 sqlite3 libpsl nghttp2"
 
 inherit gettext gnomebase upstream-version-is-even gobject-introspection gi-docgen vala ptest-gnome ptest-skip-executable
 
-SRC_URI[archive.sha256sum] = "5013dcef9136f6f861e6529fca578af50c1f52a39219027fb5aff652d1371a04"
+SRC_URI[archive.sha256sum] = "9e15633566bf262f052a7cd5b873538df83477b966ac5c7ca9705b2d0bad9570"
 
 SRC_URI += "file://run-ptest \
-            file://0001-tests-ssl-test-Accept-partial-input-when-the-client-.patch \
             file://0002-date-utils-Use-the-same-clock-to-set-and-check-expir.patch \
             "
 
