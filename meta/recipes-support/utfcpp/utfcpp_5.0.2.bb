@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=e4224ccaecb14d942c71d31bef20d78c \
 SRC_URI = "git://github.com/nemtrif/utfcpp;protocol=https;branch=master;tag=v${PV} \
            file://run-ptest"
 
-SRCREV = "e8d9f678e249b8553a168c5b3656231745428a33"
+SRCREV = "7cfa8e2da3fe70422d36b939ff857c24f781d6d7"
 
 inherit cmake ptest
 
